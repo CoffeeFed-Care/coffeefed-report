@@ -6,9 +6,9 @@
 
 %----------------------------- Phông chữ & ngôn ngữ ------------------
 \usepackage{fontspec}
-\setmainfont{Times New Roman}
-\setsansfont{Arial}
-\setmonofont{Consolas}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{\setmonofont{TeX Gyre Cursor}}
 
 %----------------------------- Bố cục trang -------------------------
 \usepackage[a4paper,left=3cm,right=2cm,top=3.2cm,bottom=2.6cm,
