@@ -1,0 +1,44 @@
+# LaTeX / XeLaTeX / latexmk build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.loa
+*.lof
+*.log
+*.lol
+*.lot
+*.nav
+*.out
+*.ps
+*.run.xml
+*.snm
+*.synctex.gz
+*.synctex(busy)
+*.thm
+*.toc
+*.vrb
+*.xdv
+
+# Compiled PDF (bỏ comment dòng dưới nếu muốn commit file PDF)
+*.pdf
+
+# Python (cho thư mục tools/)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/

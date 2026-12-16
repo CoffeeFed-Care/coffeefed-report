@@ -1,0 +1,279 @@
+%=====================================================================
+%  BÁO CÁO ĐỒ ÁN CHUYÊN NGÀNH – COFFEEFED CARE
+%  Biên dịch bằng XeLaTeX:  latexmk -xelatex main.tex
+%=====================================================================
+\documentclass[a4paper,12pt,oneside]{report}
+
+%----------------------------- Phông chữ & ngôn ngữ ------------------
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+
+%----------------------------- Bố cục trang -------------------------
+\usepackage[a4paper,left=3cm,right=2cm,top=3.2cm,bottom=2.6cm,
+            headheight=36pt,headsep=12pt,footskip=28pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.3}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{4pt plus 1pt}
+\usepackage{indentfirst}
+
+%----------------------------- Gói chức năng ------------------------
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{images/}}
+\usepackage[table]{xcolor}
+\usepackage{array,makecell,xltabular,booktabs}
+\usepackage{caption}
+\usepackage[shortlabels]{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage[section]{placeins}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+%----------------------------- Màu sắc ------------------------------
+% Báo cáo trình bày đen trắng (chỉ hình ảnh giữ màu)
+\definecolor{primary}{gray}{0}
+\definecolor{accent}{gray}{0}
+\definecolor{headbg}{gray}{1}           % nền tiêu đề bảng: trắng
+\definecolor{groupbg}{gray}{1}          % nền dòng nhóm: trắng
+\definecolor{cover}{HTML}{1A1AAE}       % viền trang bìa (theo mẫu)
+\definecolor{rulegray}{gray}{0}
+\hypersetup{colorlinks=false,hidelinks,pdftitle={CoffeeFed Care – Báo cáo Đồ án chuyên ngành},
+            pdfauthor={Huỳnh Nhật Linh, Cao Thành Lộc, Đỗ Quang Long}}
+
+%----------------------------- Tên gọi tiếng Việt -------------------
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh mục hình ảnh}
+\renewcommand{\listtablename}{Danh mục bảng biểu}
+\renewcommand{\bibname}{Tài liệu tham khảo}
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\appendixname}{Phụ lục}
+
+%----------------------------- Tiêu đề chương/mục -------------------
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+% Tiêu đề chương: căn trái, không gạch dưới, dạng "4. Hệ thống đề xuất"
+\titleformat{\chapter}[hang]
+  {\normalfont\LARGE\bfseries\raggedright}{\thechapter.}{0.5em}{}
+\titleformat{name=\chapter,numberless}[hang]
+  {\normalfont\LARGE\bfseries\raggedright}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-10pt}{20pt}
+\titleformat{\section}{\normalfont\large\bfseries\color{primary}}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+\titleformat{\paragraph}[hang]{\normalfont\normalsize\bfseries\color{accent}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{8pt}{3pt}
+% tránh tiêu đề "mồ côi" ở cuối trang (tiêu đề luôn đi cùng nội dung/bảng phía sau)
+\usepackage{needspace}
+\pretocmd{\section}{\Needspace*{12\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace*{7\baselineskip}}{}{}
+\pretocmd{\subsubsection}{\Needspace*{6\baselineskip}}{}{}
+\pretocmd{\paragraph}{\Needspace*{4\baselineskip}}{}{}
+\urlstyle{same}
+\setlength{\emergencystretch}{2.5em}
+% cho phép xuống dòng sau dấu gạch dưới trong định danh dài (vd. password_hash)
+\DeclareRobustCommand{\_}{\textunderscore\allowbreak}
+
+%----------------------------- Mục lục & danh mục -------------------
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchapaftersnum}{.}
+\setlength{\cftchapnumwidth}{1.5em}
+\setlength{\cftsecindent}{1.5em}\setlength{\cftsecnumwidth}{2.6em}
+\setlength{\cftsubsecindent}{4.1em}\setlength{\cftsubsecnumwidth}{3.4em}
+\renewcommand{\cftfigpresnum}{Hình~}
+\renewcommand{\cftfigaftersnum}{:}
+\setlength{\cftfignumwidth}{5.4em}
+\setlength{\cftfigindent}{0pt}
+\renewcommand{\cfttabpresnum}{Bảng~}
+\renewcommand{\cfttabaftersnum}{:}
+\setlength{\cfttabnumwidth}{5.4em}
+\setlength{\cfttabindent}{0pt}
+\setlength{\cftbeforefigskip}{3pt}
+\setlength{\cftbeforetabskip}{3pt}
+\renewcommand{\cfttoctitlefont}{\LARGE\bfseries}
+\renewcommand{\cftloftitlefont}{\LARGE\bfseries}
+\renewcommand{\cftlottitlefont}{\LARGE\bfseries}
+\setlength{\cftbeforetoctitleskip}{-10pt}\setlength{\cftaftertoctitleskip}{20pt}
+\setlength{\cftbeforeloftitleskip}{-10pt}\setlength{\cftafterloftitleskip}{20pt}
+\setlength{\cftbeforelottitleskip}{-10pt}\setlength{\cftafterlottitleskip}{20pt}
+
+%----------------------------- Chú thích hình/bảng ------------------
+% Hình X.x: Tên – đặt dưới hình;  Bảng X.x: Tên – đặt trên bảng
+\captionsetup{labelsep=colon,font={small},labelfont={bf},textfont={bf},
+              justification=centering,singlelinecheck=true}
+\captionsetup[figure]{position=below,skip=6pt}
+\captionsetup[table]{position=above,skip=5pt}
+\setlength{\LTcapwidth}{\linewidth}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{0pt}
+% Nguồn: đặt phía dưới, góc phải
+\newcommand{\nguonhinh}[1]{\par\vspace{-2pt}{\raggedleft\footnotesize\textit{Nguồn: #1}\par}}
+\newcommand{\nguonbang}[1]{\par\vspace{2pt}{\raggedleft\footnotesize\textit{Nguồn: #1}\par}\vspace{8pt}}
+\newcommand{\placeholder}[1]{{\textit{(#1)}}\par}
+
+%----------------------------- Bảng biểu ----------------------------
+\renewcommand{\arraystretch}{1.35}
+\setlength{\extrarowheight}{1.5pt}
+\setlength{\tabcolsep}{5pt}
+\arrayrulecolor{rulegray}
+\newcommand{\hd}{\centering\arraybackslash\bfseries}
+\AtBeginEnvironment{xltabular}{\setstretch{1.05}}
+\keepXColumns
+
+%----------------------------- Danh sách ----------------------------
+\setlist{itemsep=2pt,parsep=0pt,topsep=4pt,leftmargin=1.6em}
+\setlist[itemize,1]{label=\textcolor{accent}{\textbullet}}
+\setlist[itemize,2]{label=\textcolor{accent}{--}}
+
+%----------------------------- Hình ---------------------------------
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{totalnumber}{4}
+
+%----------------------------- Header / footer ----------------------
+% Theo mẫu: logo + tên trường/khoa ở header; tên đồ án + "Trang X/Y" ở footer
+\usepackage{lastpage}
+\newcommand{\hfont}{\ttfamily\small}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\raisebox{-0.32\height}{\includegraphics[height=0.95cm]{logo_hcmut.png}}\hspace{0.35cm}%
+  \parbox[b]{12cm}{\hfont Trường Đại học Bách khoa, Tp. Hồ Chí Minh\\[1pt]
+  Khoa Khoa học và Kỹ thuật máy tính}}
+\fancyfoot[L]{\ttfamily\footnotesize Đồ án chuyên ngành - CoffeeFed Care - Học kỳ 261}
+\fancyfoot[R]{\ttfamily\footnotesize Trang \thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+\fancypagestyle{plain}{}  % trang mở đầu chương dùng cùng header/footer
+
+% Chương không đánh số nhưng có trong mục lục
+\newcommand{\frontchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+
+%=====================================================================
+\begin{document}
+
+%----------------------------- TRANG BÌA ----------------------------
+\begin{titlepage}
+\newgeometry{left=2.6cm,right=2.6cm,top=2.6cm,bottom=2.4cm}
+\thispagestyle{empty}
+\setstretch{1.0}\setlength{\parskip}{0pt}
+\centering
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[cover,line width=1.6pt]
+    ($(current page.north west)+(1.4cm,-1.4cm)$) rectangle ($(current page.south east)+(-1.4cm,1.4cm)$);
+\end{tikzpicture}\par
+\vspace*{1cm}
+{\large\bfseries ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\par
+TRƯỜNG ĐẠI HỌC BÁCH KHOA\par
+KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH\par}
+\vspace{1.2cm}
+\includegraphics[width=3.4cm]{logo_hcmut.png}\par
+\vspace{2cm}
+{\LARGE\bfseries BÁO CÁO\par\vspace{4pt} ĐỒ ÁN CHUYÊN NGÀNH\par}
+\vspace{0.8cm}
+{\large\bfseries COFFEEFED CARE - NỀN TẢNG ỨNG DỤNG AI SÀNG LỌC\par\vspace{3pt}
+SỨC KHỎE CÂY CÀ PHÊ LIÊN NÔNG TRẠI.\par}
+\vspace{0.3cm}
+{\normalsize\bfseries HỌC KỲ 261 NĂM HỌC 2026-2027\par}
+\vspace{0.3cm}
+\rule{\linewidth}{0.5pt}\par
+\vspace{0.35cm}
+{\small\renewcommand{\arraystretch}{1.6}%
+\begin{tabular}{@{}l@{\hspace{0.8em}}l@{}}
+  \textbf{Ngành:} & KHOA HỌC MÁY TÍNH\\
+  \textbf{GVHD:}  & PGS. TS. VÕ THỊ NGỌC CHÂU
+\end{tabular}\par}
+\vspace{0.25cm}
+\rule{\linewidth}{0.5pt}\par
+\vspace{0.4cm}
+{\small\renewcommand{\arraystretch}{1.25}%
+\begin{tabular}{@{}l@{\hspace{0.8em}}l@{\hspace{1.6em}}c@{\hspace{1.6em}}l@{}}
+  SVTH 1: & HUỲNH NHẬT LINH & -- & 2311847\\
+  SVTH 2: & CAO THÀNH LỘC   & -- & 2311942\\
+  SVTH 3: & ĐỖ QUANG LONG   & -- & 2311896
+\end{tabular}\par}
+\vfill
+{\small TP. HỒ CHÍ MINH, THÁNG 12/2026\par}
+\vspace*{0.8cm}
+\restoregeometry
+\end{titlepage}
+
+%----------------------------- PHẦN MỞ ĐẦU --------------------------
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\frontchapter{Lời cam đoan}
+Chúng tôi xin cam đoan rằng toàn bộ nội dung trong đồ án là kết quả nghiên cứu và thực hiện độc lập của nhóm, dưới sự hướng dẫn khoa học và giám sát tận tình của PGS.TS. Võ Thị Ngọc Châu. Các kết quả nghiên cứu, số liệu, phân tích, ý tưởng, thiết kế và giải pháp công nghệ được trình bày trong đồ án đều được thực hiện một cách trung thực, khách quan và chưa từng được công bố hoặc sử dụng trong bất kỳ công trình nghiên cứu nào khác.
+
+Mọi tài liệu, số liệu, hình ảnh và thông tin được tham khảo, kế thừa từ các nguồn bên ngoài đều đã được trích dẫn đầy đủ, rõ ràng trong phần Tài liệu tham khảo, đảm bảo tuân thủ các quy định về sở hữu trí tuệ và liêm chính học thuật. Ngoại trừ những nội dung đã được dẫn nguồn, toàn bộ quá trình phân tích, nghiên cứu, thiết kế và hiện thực hệ thống đều do các thành viên trong nhóm trực tiếp thực hiện.
+
+Chúng tôi cam kết chịu hoàn toàn trách nhiệm về tính chính xác, trung thực và minh bạch của toàn bộ nội dung cũng như kết quả nghiên cứu được trình bày trong đồ án. Trong trường hợp phát hiện bất kỳ hành vi sao chép, gian lận hoặc vi phạm quy chế học thuật nào, chúng tôi xin nghiêm túc chịu trách nhiệm và chấp nhận mọi hình thức xử lý theo quy định của Khoa Khoa học và Kỹ thuật Máy tính và Trường Đại học Bách khoa – Đại học Quốc gia Thành phố Hồ Chí Minh.
+
+\vspace{1.2cm}
+\hfill\begin{minipage}{6cm}\centering\textbf{Nhóm thực hiện}\end{minipage}
+
+\frontchapter{Lời cảm ơn}
+Để hoàn thành đồ án này, bên cạnh sự nỗ lực của toàn thể thành viên trong nhóm, chúng tôi đã nhận được sự hướng dẫn và hỗ trợ quý báu từ quý Thầy Cô, gia đình và bạn bè.
+
+Trước hết, chúng tôi xin gửi lời cảm ơn chân thành đến PGS.TS. Võ Thị Ngọc Châu đã tận tình hướng dẫn, định hướng và đóng góp những ý kiến quý báu trong suốt quá trình thực hiện đề tài. Những kiến thức, kinh nghiệm và sự động viên của Cô là nguồn hỗ trợ to lớn giúp nhóm vượt qua khó khăn và hoàn thiện đồ án.
+
+Chúng tôi cũng xin chân thành cảm ơn quý Thầy Cô thuộc Khoa Khoa học và Kỹ thuật Máy tính, Trường Đại học Bách khoa – Đại học Quốc gia TP. Hồ Chí Minh đã truyền đạt những kiến thức và kỹ năng nền tảng, tạo điều kiện thuận lợi để chúng tôi thực hiện đề tài.
+
+Mặc dù đã cố gắng hoàn thiện trong khả năng của mình, đồ án khó tránh khỏi những thiếu sót. Chúng tôi rất mong nhận được những ý kiến đóng góp quý báu từ quý Thầy Cô để có thể hoàn thiện đề tài tốt hơn.
+
+Một lần nữa, chúng tôi xin trân trọng cảm ơn!
+
+\vspace{1.2cm}
+\hfill\begin{minipage}{6cm}\centering\textbf{Nhóm thực hiện}\end{minipage}
+
+\frontchapter{Tóm tắt}
+Ngành cà phê Việt Nam có quy mô lớn (khoảng 716,6 nghìn ha, sản lượng cà phê nhân xấp xỉ 1,95 triệu tấn năm 2024) nhưng sản xuất chủ yếu ở quy mô hộ nhỏ, phân tán tại Tây Nguyên, trong khi hạ tầng dữ liệu ngành còn thiếu chuẩn hoá và khả năng liên thông giữa các tỉnh. Biểu hiện trên lá cà phê chịu ảnh hưởng của nhiều yếu tố chồng lấn (stress, dinh dưỡng, bóng che, độ cao, giống), trong khi ảnh và nhật ký chăm sóc nằm rải rác ở nhiều nông trại/hợp tác xã với các rào cản về quyền riêng tư và quyền kiểm soát dữ liệu chưa được giải quyết rõ ràng. Xuất phát từ thực trạng đó, đề tài đề xuất nền tảng CoffeeFed Care nhằm chuẩn hoá và số hoá vòng đời dữ liệu chăm sóc – sức khỏe cây cà phê, từ ghi nhận hiện trường đến kết luận chuyên gia và theo dõi can thiệp, có kiểm soát quyền sử dụng dữ liệu theo từng tổ chức.
+
+\medskip
+\noindent\textbf{Từ khóa:} sàng lọc sức khỏe cây cà phê, học liên kết (federated learning), quản trị dữ liệu, human-in-the-loop, nền tảng dữ liệu nông nghiệp liên nông trại
+
+\vspace{1cm}
+{\centering\large\bfseries\color{primary}ABSTRACT\par}
+\vspace{8pt}
+\textit{Vietnam’s coffee industry is large in scale, covering approximately 716.6 thousand hectares and producing nearly 1.95 million tonnes of green coffee beans in 2024. However, production remains predominantly smallholder-based and geographically fragmented across the Central Highlands, while the industry’s data infrastructure lacks standardization and interoperability across provinces. Symptoms observed on coffee leaves are influenced by multiple overlapping factors, including environmental stress, nutrient conditions, shade coverage, altitude, and plant varieties. Meanwhile, images and cultivation records are scattered across individual farms and cooperatives, with unresolved challenges regarding data privacy, ownership, and control. In response to these challenges, this project proposes CoffeeFed Care, a platform designed to standardize and digitize the entire coffee plant health and care data lifecycle, from field data collection to expert assessment and intervention monitoring, while ensuring organization-level control over data usage permissions.}
+
+\medskip
+\noindent\textbf{Keywords:} coffee plant health screening, federated learning, data governance, human-in-the-loop, cross-farm agricultural data platform
+
+%----------------------------- MỤC LỤC & DANH MỤC -------------------
+\cleardoublepage
+\phantomsection\addcontentsline{toc}{chapter}{Mục lục}
+\tableofcontents
+
+\input{viettat}
+
+\cleardoublepage
+\phantomsection\addcontentsline{toc}{chapter}{Danh mục hình ảnh}
+\listoffigures
+
+\cleardoublepage
+\phantomsection\addcontentsline{toc}{chapter}{Danh mục bảng biểu}
+\listoftables
+
+%----------------------------- NỘI DUNG CHÍNH -----------------------
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\input{noidung}
+
+\end{document}
