@@ -1,0 +1,106 @@
+\chapter*{Phụ lục}\addcontentsline{toc}{chapter}{Phụ lục}
+
+\section*{Mô tả chi tiết các thực thể và mối quan hệ trong lược đồ EERD}
+
+Phụ lục này trình bày chi tiết các nhóm thực thể cốt lõi, thuộc tính nghiệp vụ và các loại mối quan hệ trong lược đồ thực thể liên kết mở rộng (EERD) của hệ thống CoffeeFed Care (Mục 5.3.4.1).
+
+\subsection*{1. Các nhóm thực thể tiêu biểu}
+
+\noindent\textbf{a) Thực thể quản lý Người dùng và Hệ thống}
+
+\begin{itemize}
+\item \textbf{Account:} Lưu user\_id, email, email\_verified, phone\_number, password\_hash, google\_id, full\_name, gender, avatar\_object\_key, địa chỉ phức hợp (house\_number, street, ward, province), role, status, must\_change\_password, locked\_at, lock\_reason và last\_login\_at.
+\item \textbf{Expert:} Lưu tier (chuyên gia tuyến hợp tác xã hay tuyến nền tảng), is\_accepting\_cases, organization, qualification, license\_number, career\_start\_year; các lĩnh vực chuyên môn lưu ở thuộc tính đa trị specialization.
+\item \textbf{CooperativeManager:} Lưu position\_title và appointed\_at cho người quản lý hợp tác xã.
+\item \textbf{AuditLog và SystemConfig:} AuditLog ghi action, target\_type, target\_id, details và occurred\_at; SystemConfig lưu config\_key, value\_type, value, default\_value và constraints.
+\item \textbf{RefreshToken, DeviceToken, BackupJob, RestoreJob và IdempotencyKey:} Quản lý phiên đăng nhập, mã thiết bị nhận thông báo, tiến trình sao lưu/khôi phục và khoá chống trùng lặp thao tác ghi.
+\end{itemize}
+
+\noindent\textbf{b) Thực thể Hợp tác xã, Nút biên và Đồng thuận dữ liệu}
+
+\begin{itemize}
+\item \textbf{Cooperative:} Lưu name, registration\_number, description, location, địa chỉ phức hợp, email, phone\_number, logo\_object\_key, uses\_platform\_experts, fl\_opt\_in, trạng thái duyệt/tạm ngưng và thông tin thoả thuận dữ liệu (data\_agreement\_version, data\_agreement\_signed\_at, data\_withdrawn\_at).
+\item \textbf{Membership và JoinRequest:} JoinRequest lưu message, status, reviewed\_at, reject\_reason cùng tệp đính kèm (JoinRequestAttachment); Membership lưu membership\_id, joined\_at, left\_at, status và status\_reason.
+\item \textbf{Node:} Đại diện cho nút biên tại hợp tác xã, lưu node\_id, node\_type, node\_name, status, tunnel\_hostname, agent\_version, last\_heartbeat\_at, last\_backup\_at, storage\_used\_bytes và storage\_quota\_bytes.
+\item \textbf{ConsentKey, ConsentGrant và DataRelease:} ConsentKey lưu public\_key, key\_role, status; ConsentGrant lưu purpose, payload\_sha256, signature và valid\_until; DataRelease theo dõi đợt chia sẻ ảnh tạm thời kèm thời điểm hết hạn (expires\_at) và thời điểm xoá sạch (purged\_at).
+\item \textbf{ImageDeletionRequest:} Lưu yêu cầu xoá ảnh cục bộ của nông dân với status, reason, image\_count, reviewed\_at, ordered\_at và completed\_at.
+\end{itemize}
+
+\noindent\textbf{c) Thực thể Canh tác và Cảnh báo}
+
+\begin{itemize}
+\item \textbf{Field và Planting:} Field lưu name, address, location, boundary (không gian), total\_area\_ha, soil\_type và status. Planting lưu plant\_variety, planting\_date, number\_plant, removed\_at và thuộc tính dẫn xuất density\_per\_ha.
+\item \textbf{Season và StageTaskTemplate:} Season lưu year, name, start\_date, end\_date, expected\_yield\_kg, crop\_stage, status và thuộc tính dẫn xuất actual\_yield\_kg; StageTaskTemplate lưu mẫu công việc theo từng giai đoạn sinh trưởng.
+\item \textbf{CultivationLog:} Lưu activity\_type, log\_date, boundary (vùng thao tác), notes, entry\_source và deleted\_at. Sáu lớp con lưu tham số riêng gồm Irrigation (irrigation\_method, water\_m3), Fertilization (fertilizer\_name, quantity, quantity\_unit, npk\_ratio), Spraying (product\_name, active\_ingredient, dosage), WeedControl (weed\_method), Pruning (pruning\_type) và Harvesting (quantity\_kg, ripeness\_pct).
+\item \textbf{DiseaseAlert và WeatherRecord:} DiseaseAlert lưu cảnh báo theo ward, province, severity, window\_start, window\_end và thuộc tính dẫn xuất case\_count; WeatherRecord lưu dữ liệu thời tiết theo khoá hợp (location\_key, kind, recorded\_at).
+\end{itemize}
+
+\noindent\textbf{d) Thực thể Ảnh cục bộ, Sàng lọc và Ca chuyên gia}
+
+\begin{itemize}
+\item \textbf{NodeImage và ba lớp con:} NodeImage lưu storage\_bucket, object\_key, sha256, thumbnail\_key, file\_name, content\_type, size\_bytes và captured\_at trên nút biên. LeafImage bổ sung quality\_status, quality\_score và thuộc tính đa trị quality\_issues; FieldImage và LogImage lần lượt gắn ảnh với khu trồng và nhật ký canh tác.
+\item \textbf{Inspection và AIResult:} Inspection lưu status, sharing\_intent\_at, submitted\_at, completed\_at và failure\_reason. AIResult lưu disease\_confidence, disease\_probabilities, nutrition\_result, threshold\_used, rejected, reject\_reason, explanation và inferred\_at.
+\item \textbf{ImageLabel:} Thực thể mạnh lưu label\_id, source (AI hay chuyên gia), proposed\_label\_name, confidence và labeled\_at, liên kết tới LeafImage và DiseaseLabel.
+\item \textbf{ExpertCase và ExpertAssessment:} ExpertCase lưu handling\_tier, transfer\_consented\_at, creation\_source, farmer\_note, priority, status, close\_reason, assignment\_attempts, opened\_at và resolved\_at. ExpertAssessment lưu verdict, nutrition\_assessment, severity và assessment\_details.
+\item \textbf{InfoRequest, Consultation, ConsultationReply và CaseMessage:} Lưu yêu cầu bổ sung ảnh lá từ chuyên gia, quá trình hội chẩn có kiểm soát đồng thuận và lịch sử tin nhắn trao đổi trực tiếp trong từng ca.
+\end{itemize}
+
+\noindent\textbf{e) Thực thể Học liên kết, Mô hình AI và Tri thức}
+
+\begin{itemize}
+\item \textbf{DiseaseLabel và ModelVersionLabel:} DiseaseLabel chuẩn hoá danh mục nhãn bệnh (label\_code, label\_kind, name\_vi, description, status); ModelVersionLabel ánh xạ từng nhãn vào đúng vị trí đầu ra (head, slot\_index) của từng phiên bản mô hình.
+\item \textbf{ModelVersion, ModelArtifact và ModelDeployment:} ModelVersion lưu version\_tag, model\_type, origin, architecture, metrics, msp\_threshold và status; ModelArtifact lưu tệp mô hình theo từng định dạng chạy (format, object\_key, sha256, size\_bytes); ModelDeployment ghi trạng thái triển khai, đồng bộ nút biên (node\_sync\_status) và rollback.
+\item \textbf{TrainingRound, RoundParticipant và DatasetSnapshot:} TrainingRound lưu model\_type, is\_simulation, aggregation\_strategy, hyperparameters, selection\_criteria, min\_participants, status và progress; RoundParticipant ghi eligibility\_score, num\_samples, eval\_metrics và trạng thái nộp cập nhật của từng nút biên; DatasetSnapshot lưu manifest dữ liệu cố định (manifest\_key, manifest\_sha256, num\_images, label\_distribution).
+\item \textbf{KnowledgeCategory, KnowledgeItem và KnowledgeItemChunk:} KnowledgeItem lưu title, body, source, applies\_to, risk\_class, status, embedding\_status và thuộc tính dẫn xuất search\_tsv; KnowledgeItemChunk lưu từng đoạn văn bản cùng vector nhúng (embedding) cho truy hồi RAG.
+\item \textbf{AiChatSession và AiChatMessage:} Quản lý phiên hỏi đáp với chatbot; AiChatMessage lưu role, content, intent, handover\_suggested cùng đánh giá của nông dân (feedback\_rating, feedback\_comment).
+\end{itemize}
+
+\subsection*{2. Các mối quan hệ giữa thực thể}
+
+Ngoài thuộc tính của từng thực thể, 99 mối quan hệ trong lược đồ mô tả cách dữ liệu gắn kết xuyên suốt các luồng nghiệp vụ.
+
+\noindent\textbf{a) Quan hệ hai ngôi và quan hệ nhiều--nhiều}
+
+\begin{itemize}
+\item \textbf{Farmer -- Field (owns):} Quan hệ 1:N. Một nông dân sở hữu nhiều khu trồng; mỗi khu trồng thuộc đúng một nông dân.
+\item \textbf{Field -- Planting (planted) và Field -- Season -- CultivationLog (has\_season, records):} Chuỗi quan hệ 1:N, cho phép một khu trồng có nhiều đợt trồng giống, nhiều mùa vụ và nhiều nhật ký canh tác.
+\item \textbf{Cooperative -- Node (runs):} Quan hệ 1:1. Mỗi hợp tác xã vận hành một nút biên riêng để lưu ảnh gốc và chạy huấn luyện cục bộ.
+\item \textbf{CooperativeManager -- Cooperative (manages) và Cooperative -- Expert (employs):} Quan hệ N:1 và 1:N. Mỗi hợp tác xã có người quản lý điều hành và có thể có chuyên gia tuyến 1 trực thuộc.
+\item \textbf{Farmer -- Membership -- Cooperative (has, at):} Tách thành thực thể Membership nối giữa Farmer và Cooperative (có thể gắn với JoinRequest gốc) để giữ đủ lịch sử gia nhập và rời hợp tác xã.
+\item \textbf{Node -- NodeImage (stores) và Inspection -- LeafImage (contains):} Quan hệ 1:N. Nút biên lưu toàn bộ ảnh phát sinh; mỗi phiếu kiểm tra gồm ít nhất một ảnh lá và được một nút biên xử lý (served\_by).
+\item \textbf{Inspection -- AIResult (screens) và ModelVersion -- AIResult (inferred\_by):} Mỗi phiếu kiểm tra sinh tối đa một kết quả suy luận (1:1); mỗi kết quả gắn với phiên bản mô hình đã chạy và nhãn bệnh dự đoán (diagnoses).
+\item \textbf{AIResult -- ExpertCase (escalates) và Expert -- ExpertCase (handles):} Quan hệ 1:N, truy vết từ kết quả AI sang ca chuyên gia (kể cả khi mở lại ca) và xác định chuyên gia đang thụ lý.
+\item \textbf{ConsentKey -- ConsentGrant (signs) -- DataRelease (authorises):} Chuỗi quan hệ 1:N yêu cầu mọi đợt chia sẻ ảnh ra ngoài nút biên đều có chữ ký đồng thuận hợp lệ.
+\item \textbf{DataRelease -- NodeImage (releases):} Quan hệ M:N có thuộc tính central\_object\_key, copied\_at và purged\_at, ghi rõ từng ảnh được sao chép tạm lên trung tâm và thời điểm xoá.
+\item \textbf{TrainingRound -- RoundParticipant -- Node (has\_participant, participates\_as):} Thực thể liên kết RoundParticipant nối vòng huấn luyện với từng nút biên tham gia, vì quá trình huấn luyện cục bộ chạy trực tiếp trên Node.
+\item \textbf{DatasetSnapshot -- ImageLabel (includes):} Quan hệ M:N có thuộc tính split và image\_sha256, chốt danh sách nhãn ảnh thuộc từng tập train/val/test để có thể chạy lại thí nghiệm với cùng dữ liệu.
+\item \textbf{AIResult -- KnowledgeItem (recommends) và AiChatMessage -- KnowledgeItemChunk (cites):} Hai quan hệ M:N mang thuộc tính rank, lưu thứ hạng bài tri thức khuyến nghị sau sàng lọc và thứ hạng đoạn tri thức được chatbot trích dẫn.
+\end{itemize}
+
+\noindent\textbf{b) Quan hệ đệ quy}
+
+\begin{itemize}
+\item \textbf{Account -- Account (locks, 1:N):} Ghi tài khoản quản trị đã thực hiện khoá một tài khoản khác.
+\item \textbf{ExpertCase -- ExpertCase (supersedes, 1:1):} Nối ca chuyên gia mở lại với ca trước đó bị thay thế, giữ nguyên lịch sử xử lý cũ.
+\item \textbf{ModelVersion -- ModelVersion (derived\_from, 1:N):} Ghi quan hệ phiên bản cha -- phiên bản con khi tinh chỉnh hoặc tổng hợp mô hình mới.
+\end{itemize}
+
+\noindent\textbf{c) Thực thể yếu}
+
+Lược đồ có 16 thực thể yếu không tồn tại độc lập; khoá của chúng gồm khoá chính thực thể chủ ghép với khoá bộ phận (seq, cert\_seq, reply\_seq, chunk\_seq hoặc format):
+
+\begin{itemize}
+\item \textbf{Tài khoản và hợp tác xã:} Notification (theo Account), CooperativeDocument và CooperativeRegistrationReview (theo Cooperative), JoinRequestAttachment (theo JoinRequest).
+\item \textbf{Nút biên:} NodeCertificate và NodeEvent (theo Node).
+\item \textbf{Ca chuyên gia:} ExpertCaseAssignment, InfoRequest, Consultation và CaseMessage (theo ExpertCase), cùng ConsultationReply (theo Consultation).
+\item \textbf{Học liên kết và mô hình AI:} TrainingRoundEvent (theo TrainingRound), ModelArtifact và ModelEvaluation (theo ModelVersion).
+\item \textbf{Tri thức và chatbot:} KnowledgeItemChunk (theo KnowledgeItem) và AiChatMessage (theo AiChatSession).
+\end{itemize}
+
+\noindent\textbf{d) Chuyên biệt hoá}
+
+\begin{itemize}
+\item \textbf{Account $\rightarrow$ \{Farmer, CooperativeManager, Expert, SystemAdmin, BusinessOperator, AIEngineer\}:} Rời nhau, tham gia toàn phần. Mỗi tài khoản thuộc đúng một vai trò.
+\item \textbf{CultivationLog $\rightarrow$ \{Irrigation, Fertilization, Spraying, WeedControl, Pruning, Harvesting\}:} Rời nhau, tham gia toàn phần. Mỗi nhật ký thuộc đúng một loại hoạt động canh tác.
+\item \textbf{NodeImage $\rightarrow$ \{LeafImage, FieldImage, LogImage\}:} Rời nhau, tham gia toàn phần. Mỗi ảnh tại nút biên thuộc đúng một loại: ảnh lá sàng lọc, ảnh khu trồng hoặc ảnh minh hoạ nhật ký.
+\end{itemize}

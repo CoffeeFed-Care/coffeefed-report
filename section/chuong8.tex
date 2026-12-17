@@ -1,0 +1,93 @@
+\chapter{Tổng kết}\label{chap:8}
+
+\section{Những việc đã làm}
+
+Trong giai đoạn Đồ án chuyên ngành, nhóm đã thực hiện các hạng mục nền tảng phục vụ phân tích và thiết kế hệ thống CoffeeFed Care:
+
+\begin{itemize}
+
+\item \textbf{Nghiên cứu cơ sở lý thuyết:} Tìm hiểu đặc điểm sinh trưởng, tác nhân gây hại trên cây cà phê và nền tảng Học liên kết (Cross-Silo Federated Learning).
+
+\item \textbf{Khảo sát hiện trạng:} Khảo sát, đối sánh các công trình nghiên cứu và ứng dụng nông nghiệp liên quan để xác định khoảng trống đề tài.
+
+\item \textbf{Phân tích yêu cầu:} Xác định các nhóm người dùng và đặc tả yêu cầu chức năng, phi chức năng cùng yêu cầu dữ liệu.
+
+\item \textbf{Mô hình hóa nghiệp vụ:} Xây dựng sơ đồ hoạt động (Activity Diagram) và sơ đồ ca sử dụng (Use Case Diagram) cho các quy trình cốt lõi.
+
+\item \textbf{Định hướng công nghệ:} Phân tích và lựa chọn bộ công nghệ phù hợp cho ba tầng của hệ thống (Mobile/Web, Back-end và dịch vụ AI).
+
+\item \textbf{Thiết kế kiến trúc tổng thể:} Phác thảo kiến trúc phân tách giữa máy chủ trung tâm, dịch vụ AI và nút biên tại hợp tác xã (Node HTX).
+
+\item \textbf{Thiết kế cơ sở dữ liệu:} Xây dựng mô hình dữ liệu từ EERD sang lược đồ quan hệ và thiết kế vật lý trên PostgreSQL.
+
+\item \textbf{Thiết kế API:} Đặc tả các nhóm RESTful API chính theo chuẩn OpenAPI cho các module nghiệp vụ.
+
+\item \textbf{Thiết kế giao diện (UI/UX):} Phác thảo Sitemap và thiết kế giao diện ứng dụng di động trên Figma cho nông dân.
+
+\item \textbf{Thiết kế kịch bản kiểm thử:} Xây dựng bộ kịch bản kiểm thử hộp đen cho các luồng chức năng chính trên ứng dụng di động.
+
+\end{itemize}
+
+\section{Kết quả đạt được}
+
+Trên cơ sở các hạng mục công việc đã triển khai ở Mục 8.1, giai đoạn Đồ án chuyên ngành đã đạt được một số kết quả cụ thể, tạo nền tảng kỹ thuật cho bước hiện thực và đánh giá tiếp theo:
+
+\begin{itemize}
+
+\item \textbf{Tổng hợp nền tảng lý thuyết:} Hệ thống hóa các đặc trưng nông học của cây cà phê và khung lý thuyết Cross-Silo Federated Learning (FedAvg, FedProx, FedRep) làm cơ sở thiết kế.
+
+\item \textbf{Đối sánh hiện trạng và định vị giải pháp:} Khảo sát 6 công trình nghiên cứu khoa học cùng 4 nền tảng nông nghiệp số hiện có (Plantix, Agrio, 2Nông, mobiAgri), làm rõ các khoảng trống về quản trị dữ liệu phân tán, ngữ cảnh canh tác và vòng lặp chuyên gia.
+
+\item \textbf{Đặc tả yêu cầu hệ thống:} Xác định 7 nhóm người dùng, phân rã yêu cầu chức năng theo 5 module nghiệp vụ cùng 7 nhóm yêu cầu phi chức năng.
+
+\item \textbf{Mô hình hóa quy trình và tương tác:} Hoàn thiện 8 sơ đồ hoạt động (Activity Diagram) và 5 sơ đồ ca sử dụng (Use Case Diagram) làm khung tham chiếu thống nhất cho nhóm phát triển.
+
+\item \textbf{Kiến trúc tổng thể và giải pháp công nghệ:} Xác định bộ công nghệ cho ba tầng (Mobile/Web, Back-end, AI) và hoàn thiện sơ đồ kiến trúc thành phần (Component Diagram).
+
+\item \textbf{Thiết kế cơ sở dữ liệu:} Hoàn thiện lược đồ EERD và lược đồ quan hệ gồm 72 bảng trên PostgreSQL (hỗ trợ PostGIS, pgvector và RLS).
+
+\item \textbf{Đặc tả giao diện lập trình (API):} Xây dựng bộ đặc tả RESTful API theo chuẩn OpenAPI 3.0.3 cho 10 module nghiệp vụ và công bố trên SwaggerHub.
+
+\item \textbf{Nguyên mẫu giao diện (UI/UX):} Hoàn thiện hệ thống Sitemap và nguyên mẫu giao diện ứng dụng di động dành cho nông dân trên Figma.
+
+\item \textbf{Bộ kịch bản kiểm thử bước đầu:} Thiết kế bộ 27 kịch bản kiểm thử hộp đen chia theo 8 nhóm chức năng để phục vụ bước kiểm chứng giao diện và luồng nghiệp vụ.
+
+\end{itemize}
+
+Nhìn chung, các kết quả trên mới tập trung ở khâu nghiên cứu, phân tích và thiết kế làm tiền đề triển khai. Các nội dung về hiện thực đầy đủ hệ thống đa tầng, huấn luyện và đánh giá định lượng mô hình AI trên tập dữ liệu thực địa, cũng như thử nghiệm vòng huấn luyện liên kết giữa nhiều nút HTX sẽ tiếp tục được hoàn thiện và kiểm chứng trong giai đoạn Đồ án tốt nghiệp.
+
+\section{Hướng phát triển}
+
+Trên cơ sở các kết quả phân tích và thiết kế đã đạt được, lộ trình hiện thực, cải tiến và kiểm chứng hệ thống CoffeeFed Care trong giai đoạn Đồ án tốt nghiệp (dự kiến 16 tuần) được chia thành ba giai đoạn chính như sau:
+
+\begin{itemize}
+
+\item \textbf{Giai đoạn 1 – Xây dựng hạ tầng và hiện thực hệ thống cốt lõi (Tuần 1 – Tuần 6):} Thiết lập môi trường phát triển, khởi tạo cơ sở dữ liệu PostgreSQL (tích hợp PostGIS, pgvector, Flyway và chính sách cô lập dữ liệu RLS), Redis và Object Storage chuẩn S3 (RustFS) cho nút biên (Node HTX). Hiện thực các module Business Backend cốt lõi (Identity, Cooperative, Farming, Screening, ExpertCase, Knowledge, Notification) bám sát đặc tả OpenAPI 3.0.3, đồng thời phát triển các màn hình chính của ứng dụng di động (React Native/Expo hỗ trợ ngoại tuyến bằng SQLite) và khung giao diện Web Portal (React/Vite/TypeScript).
+
+\item \textbf{Giai đoạn 2 – Phát triển mô hình AI, Học liên kết và tích hợp hệ thống (Tuần 7 – Tuần 12):} Chuẩn hóa tập dữ liệu ảnh lá cà phê (bổ sung mẫu thực địa) và kho tri thức theo lược đồ KBItem; huấn luyện, hiệu chỉnh ba module AI gồm M1 (EfficientNet-B0 kèm ngưỡng từ chối MSP), M2 (đánh giá dinh dưỡng đa nhiệm hợp nhất ngữ cảnh) và M3 (trợ lý hỏi đáp RAG). Triển khai thử nghiệm Horizontal Cross-Silo Federated Learning trên môi trường mô phỏng nhiều Node HTX (so sánh Local-only, Centralized, FedAvg, FedProx và hướng mở rộng FedRep), đồng thời tích hợp hoàn chỉnh luồng tư vấn chuyên gia thời gian thực qua WebSocket/STOMP.
+
+\item \textbf{Giai đoạn 3 – Kiểm thử, đánh giá và hoàn thiện sản phẩm (Tuần 13 – Tuần 16):} Thực thi bộ kịch bản kiểm thử hộp đen trên Mobile App, kiểm thử tích hợp API, kiểm thử tải, bảo mật (RBAC, RLS, chữ ký đồng thuận chia sẻ dữ liệu) và quy trình sao lưu/rollback phiên bản mô hình. Đánh giá định lượng hiệu năng AI/FL (Accuracy, Macro-F1, Worst-client Macro-F1, độ trễ suy luận), khảo sát mức độ dễ dùng trên người thử nghiệm, khắc phục lỗi tồn đọng và hoàn thiện báo cáo Đồ án tốt nghiệp.
+
+\end{itemize}
+
+Chi tiết kế hoạch triển khai, phân công nhân sự cho ba thành viên và sản phẩm dự kiến theo từng giai đoạn được tổng hợp trong Bảng 8.1.
+
+\begingroup\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{3.1cm}|}
+\caption{Kế hoạch triển khai, phân công nhân sự và thời gian hoàn thành Đồ án tốt nghiệp}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Giai đoạn} & \hd \textbf{Thời gian} & \hd \textbf{Hạng mục công việc chính} & \hd \textbf{Nhân sự phụ trách} & \hd \textbf{Sản phẩm dự kiến} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Giai đoạn} & \hd \textbf{Thời gian} & \hd \textbf{Hạng mục công việc chính} & \hd \textbf{Nhân sự phụ trách} & \hd \textbf{Sản phẩm dự kiến} \\ \hline
+\endhead
+Giai đoạn 1: Hạ tầng \& hệ thống cốt lõi & Tuần 1 – Tuần 3 & Khởi tạo hạ tầng Docker, PostgreSQL (PostGIS, pgvector, RLS), Flyway, Redis, RustFS và khung Modular Monolith (Spring Boot). & Đỗ Quang Long & Hạ tầng chạy ổn định; lược đồ CSDL khởi tạo qua Flyway và khung Backend sẵn sàng. \\ \hline
+Giai đoạn 1: Hạ tầng \& hệ thống cốt lõi & Tuần 3 – Tuần 6 & Hiện thực các RESTful API cốt lõi (Identity, Cooperative, Farming, Screening, ExpertCase, Knowledge, Notification) và đồng bộ hợp đồng OpenAPI. & Đỗ Quang Long, \newline Cao Thành Lộc & Bộ Backend API hoạt động đầy đủ theo đặc tả OpenAPI, có unit test cơ bản. \\ \hline
+Giai đoạn 1: Hạ tầng \& hệ thống cốt lõi & Tuần 2 – Tuần 6 & Hiện thực ứng dụng di động (React Native/Expo, SQLite ngoại tuyến) và khung Web Portal (React/Vite/TypeScript) cho các vai trò quản lý, chuyên gia. & Huỳnh Nhật Linh, \newline Cao Thành Lộc & Bản dựng Mobile App và Web Portal kết nối được với Backend API. \\ \hline
+Giai đoạn 2: AI, Học liên kết \& tích hợp & Tuần 7 – Tuần 10 & Chuẩn hóa dữ liệu ảnh lá cà phê, kho tri thức KBItem; huấn luyện và tinh chỉnh 3 module AI (M1 với MSP, M2 dinh dưỡng, M3 RAG). & Cao Thành Lộc, \newline Huỳnh Nhật Linh & Các dịch vụ AI (FastAPI/PyTorch) trả kết quả sàng lọc, dinh dưỡng và hỏi đáp RAG có trích dẫn. \\ \hline
+Giai đoạn 2: AI, Học liên kết \& tích hợp & Tuần 9 – Tuần 12 & Triển khai mô phỏng Cross-Silo FL trên nhiều Node HTX (Flower), chạy đối sánh FedAvg/FedProx/FedRep; tích hợp đầy đủ luồng human-in-the-loop và WebSocket. & Đỗ Quang Long, \newline Huỳnh Nhật Linh & Hệ thống tích hợp đầu – cuối (Mobile, Web, Backend, Node HTX, AI/FL) vận hành thông suốt. \\ \hline
+Giai đoạn 3: Kiểm thử \& hoàn thiện & Tuần 13 – Tuần 14 & Thực thi 27 test case Mobile App, kiểm thử tích hợp API, kiểm thử bảo mật (RBAC/RLS), tải và đánh giá định lượng mô hình AI/FL. & Cả nhóm & Báo cáo kết quả kiểm thử, bảng đánh giá chỉ số AI/FL và danh sách lỗi đã khắc phục. \\ \hline
+Giai đoạn 3: Kiểm thử \& hoàn thiện & Tuần 15 – Tuần 16 & Đánh giá trải nghiệm người dùng, tinh chỉnh giao diện/hiệu năng, đóng gói triển khai demo và hoàn thiện báo cáo Đồ án tốt nghiệp. & Cả nhóm & Hệ thống hoàn chỉnh sẵn sàng demo và bản báo cáo Đồ án tốt nghiệp chính thức. \\ \hline
+\end{xltabular}
+\endgroup

@@ -1,0 +1,1286 @@
+\chapter{Phân tích và thiết kế}\label{chap:5}
+
+\section{Phân tích}
+
+\subsection{Mô hình hoá quy trình nghiệp vụ}
+
+Các quy trình nghiệp vụ chính của CoffeeFed Care được mô hình hoá qua 8 sơ đồ hoạt động (Activity Diagram), phân rõ làn xử lý giữa người dùng, hệ thống trung tâm, dịch vụ ngoài và Node Agent tại từng hợp tác xã.
+
+\subsubsection{Đăng ký, đăng nhập và xác thực OTP}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.54\textheight,keepaspectratio]{images/chuong5/activity/ActivityDiagramAD01.png}
+\caption{Sơ đồ hoạt động đăng ký, đăng nhập và xác thực OTP}
+\end{figure}
+
+Quy trình phối hợp giữa Người dùng, Hệ thống CoffeeFed và Dịch vụ OTP/Google OAuth với bốn nhánh chính:
+\begin{itemize}
+\item \textbf{Đăng ký mới:} Người dùng nhập thông tin và số điện thoại; hệ thống kiểm tra trùng lặp rồi gửi mã OTP qua SMS để xác minh trước khi tạo tài khoản và cấp phiên.
+\item \textbf{Đăng nhập mật khẩu:} Hệ thống đối chiếu thông tin xác thực; nếu hợp lệ thì chuyển vào giao diện chính.
+\item \textbf{Đăng nhập Google:} Xác thực qua Google OAuth; nếu là lần đầu đăng nhập, người dùng phải xác minh bổ sung số điện thoại bằng OTP.
+\item \textbf{Quên mật khẩu:} Người dùng nhập số điện thoại, xác minh OTP và thiết lập mật khẩu mới.
+\end{itemize}
+
+\subsubsection{Đăng ký hợp tác xã và ghi danh Node HTX}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.54\textheight,keepaspectratio]{images/chuong5/activity/ActivityDiagramAD03.png}
+\caption{Sơ đồ hoạt động đăng ký HTX mới, phê duyệt và ghi danh Node HTX}
+\end{figure}
+
+Quản lý HTX nộp hồ sơ đăng ký (kèm danh sách chuyên gia ban đầu hoặc yêu cầu dùng chuyên gia nền tảng); hệ thống lưu trạng thái Chờ duyệt và thông báo Quản trị vận hành. Nếu từ chối, hệ thống gửi lý do về Quản lý HTX. Nếu phê duyệt, hệ thống khởi tạo HTX và cấp mã ghi danh để Node Agent tại HTX gửi yêu cầu xác thực, nhận chứng chỉ số và kích hoạt kết nối với trung tâm.
+
+\subsubsection{Nông dân tham gia và quản lý thành viên HTX}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.54\textheight,keepaspectratio]{images/chuong5/activity/ActivityDiagramAD04.png}
+\caption{Sơ đồ hoạt động nông dân tham gia và quản lý thành viên HTX}
+\end{figure}
+
+Nông dân tìm kiếm, xem thông tin HTX và nộp yêu cầu gia nhập kèm hồ sơ; trong lúc chờ duyệt, nông dân có thể chủ động huỷ đơn. Quản lý HTX xem hồ sơ để phê duyệt hoặc từ chối. Khi được duyệt, nông dân trở thành thành viên chính thức và sau đó trạng thái có thể cập nhật khi nông dân xin rời HTX hoặc Quản lý HTX điều chỉnh danh sách thành viên.
+
+\subsubsection{Tạo khu trồng trên bản đồ và quản lý mùa vụ}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.54\textheight,keepaspectratio]{images/chuong5/activity/ActivityDiagramAD06.png}
+\caption{Sơ đồ hoạt động tạo khu trồng trên bản đồ và quản lý mùa vụ canh tác}
+\end{figure}
+
+Nông dân thêm khu trồng mới (hoặc chọn khu trồng sẵn có để chỉnh sửa) bằng cách nhập thông tin và vẽ ranh giới trên bản đồ. Hệ thống kiểm tra tính hợp lệ của toạ độ, tự động tính diện tích và lưu khu trồng. Sau đó, nông dân có thể thiết lập hoặc cập nhật thông tin mùa vụ (giống cây, ngày bắt đầu, giai đoạn sinh trưởng) để đồng bộ lịch theo dõi canh tác.
+
+\subsubsection{Ghi nhận nhật ký canh tác}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.54\textheight,keepaspectratio]{images/chuong5/activity/ActivityDiagramAD07.png}
+\caption{Sơ đồ hoạt động ghi nhận nhật ký canh tác}
+\end{figure}
+
+Sau khi chọn khu trồng, nông dân chọn một trong ba thao tác: (1) \textbf{nhập bằng giọng nói} để bộ xử lý giọng nói chuyển âm thanh thành bản nháp nhật ký cho nông dân xác nhận; (2) \textbf{nhập thủ công} trực tiếp trên biểu mẫu; hoặc (3) \textbf{sửa/xoá} bản ghi đã có. Hệ thống kiểm tra hợp lệ, lưu thay đổi và đồng bộ lại danh sách nhật ký.
+
+\subsubsection{Sàng lọc sức khoẻ cây cà phê bằng AI}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.54\textheight,keepaspectratio]{images/chuong5/activity/ActivityDiagramAD08.png}
+\caption{Sơ đồ hoạt động sàng lọc sức khoẻ cây cà phê bằng AI}
+\end{figure}
+
+Nông dân chọn khu trồng, xem hướng dẫn (tuỳ chọn) rồi chụp/tải ảnh lá lên. Hệ thống kiểm tra chất lượng ảnh; nếu chưa đạt, yêu cầu bổ sung hoặc chụp lại. Khi ảnh hợp lệ, Node Agent chạy mô hình AI sàng lọc cục bộ và trả kết quả kèm độ tin cậy. Nếu độ tin cậy thấp hoặc nông dân muốn kiểm tra sâu hơn, hệ thống tạo ca chuyển sang quy trình tư vấn chuyên gia.
+
+\subsubsection{Tư vấn chuyên gia, tham vấn đồng cấp và tái gán nhãn}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.54\textheight,keepaspectratio]{images/chuong5/activity/ActivityDiagramAD09.png}
+\caption{Sơ đồ hoạt động chuyên gia xử lý trường hợp, tham vấn và tái gán nhãn}
+\end{figure}
+
+Chuyên gia lọc và mở hồ sơ ca bệnh gồm ảnh chụp, kết quả AI cùng lịch sử kiểm tra và canh tác. Nếu thiếu dữ liệu, chuyên gia gửi yêu cầu để nông dân bổ sung; nếu ca phức tạp, có thể tham vấn chuyên gia cùng cấp trước khi chốt nhận định và viết khuyến nghị. Sau đó hệ thống chạy song song hai nhánh: tái gán nhãn ảnh đưa vào tập huấn luyện cục bộ và gửi phản hồi cho nông dân trước khi đóng ca.
+
+\subsubsection{Huấn luyện liên kết và triển khai mô hình AI}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.54\textheight,keepaspectratio]{images/chuong5/activity/ActivityDiagramAD10.png}
+\caption{Sơ đồ hoạt động huấn luyện liên kết (Federated Learning) và triển khai mô hình}
+\end{figure}
+
+Kỹ sư AI mở rộng lớp đầu ra nếu có nhóm bệnh mới, chọn mô hình cơ sở, tuyển chọn các Node tham gia và thiết lập siêu tham số. FL Server phân phối mô hình xuống các Node HTX để huấn luyện cục bộ rồi gộp trọng số thành mô hình toàn cục mới cho Kỹ sư AI kiểm thử. Nếu chưa đạt ngưỡng thì điều chỉnh cấu hình huấn luyện lại; nếu đạt, hệ thống lưu phiên bản mới để Quản lý HTX duyệt và Node Agent tải về áp dụng.
+
+\noindent\textit{\textbf{\href{https://drive.google.com/file/d/1CkEgrffZV3gJKKE0k7CXnl2mp4p8bevo/view?usp=drivesdk}{Xem chi tiết tại đây}}}\par
+
+\subsection{Mô hình hóa tương tác}
+
+\FloatBarrier
+\subsubsection{Module 1: Tài khoản và hồ sơ người dùng}
+
+Module này xử lý đăng ký, đăng nhập, xác minh số điện thoại bằng OTP, quản lý hồ sơ cá nhân, thông báo và khóa ký đồng ý trên thiết bị. Khách có thể tạo tài khoản mới hoặc đăng nhập bằng mật khẩu, tài khoản Google. Với nhóm quản trị hệ thống, module cung cấp các chức năng tạo tài khoản, gán vai trò, khóa hoặc mở tài khoản, đặt lại mật khẩu, chỉnh cấu hình, xem logs và sao lưu – khôi phục dữ liệu.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{images/chuong5/usecase/Usecase-1.png}
+\caption{Sơ đồ use case Module 1 – Tài khoản và hồ sơ người dùng}
+\end{figure}
+
+\noindent Luồng thực hiện:
+
+\begin{itemize}
+
+\item Khách đăng ký tài khoản hoặc đăng nhập Google lần đầu đều qua bước xác minh số điện thoại bằng mã OTP. Người dùng có tài khoản đăng nhập bằng mật khẩu hoặc Google để vào đúng phân hệ theo vai trò.
+
+\item Sau khi đăng nhập, người dùng xem hoặc sửa thông tin cá nhân, đổi mật khẩu, xem danh sách thông báo và đánh dấu thông báo đã đọc.
+
+\item Nông dân và Quản lý HTX phối hợp với Node Agent và Bộ định thời để thiết lập khóa ký đồng ý trên thiết bị, đăng ký lại khi đổi máy, hủy yêu cầu đăng ký lại khi cần và dùng khóa này để ký xác nhận các thao tác cần đồng thuận.
+
+\item Quản trị hệ thống quản lý danh sách tài khoản, phân quyền, theo dõi nhật ký hoạt động, điều chỉnh cấu hình và thực hiện sao lưu – khôi phục hệ thống.
+
+\end{itemize}
+
+\FloatBarrier
+\subsubsection{Module 2: Quản lý hợp tác xã và thành viên}
+
+Module quản lý hợp tác xã và thành viên phụ trách toàn bộ vòng đời tham gia của nông dân và HTX trên nền tảng, đồng thời quản lý đội ngũ chuyên gia và các node biên (edge node) của từng HTX. Nông dân có thể tìm kiếm HTX và nộp đơn gia nhập; Quản lý HTX điều hành thành viên, chuyên gia và node của đơn vị mình; Quản lý vận hành thẩm định hồ sơ đăng ký HTX; còn Quản trị hệ thống kiểm soát chứng chỉ và bản cập nhật phần mềm của các node.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.68\textheight,keepaspectratio]{images/chuong5/usecase/Usecase-2.png}
+\caption{Sơ đồ use case Module 2 – Quản lý hợp tác xã và thành viên}
+\end{figure}
+
+\noindent Luồng thực hiện:
+
+\begin{itemize}
+
+\item Nông dân xem, lọc danh sách HTX, đọc chi tiết và gửi yêu cầu tham gia kèm hồ sơ đính kèm. Khi HTX chưa duyệt, nông dân có thể theo dõi trạng thái hoặc hủy đơn; khi đã là thành viên thì xem thông tin HTX đang tham gia hoặc gửi yêu cầu rời HTX.
+
+\item Quản lý vận hành xem hồ sơ đăng ký HTX, phê duyệt hoặc từ chối. Khi hồ sơ được duyệt, hệ thống mở quy trình ghi danh node cho HTX đó; Quản lý vận hành cũng có thể kích hoạt, tạm ngưng HTX và xem danh sách node toàn hệ thống.
+
+\item Quản lý HTX duyệt hoặc từ chối đơn gia nhập của nông dân, cập nhật thông tin HTX và trạng thái thành viên; khai báo hoặc thêm/gỡ chuyên gia cho HTX (hoặc yêu cầu dùng chuyên gia của hệ thống CoffeeFed); ghi danh node, xem trạng thái, sức khỏe, logs và duyệt bản cập nhật phần mềm node.
+
+\item Quản trị hệ thống theo dõi sức khỏe node toàn hệ thống, duyệt bản cập nhật phần mềm và thu hồi hoặc cấp lại chứng chỉ node khi cần.
+
+\end{itemize}
+
+\FloatBarrier
+\subsubsection{Module 3: Quản lý canh tác và sản xuất}
+
+Module quản lý canh tác và sản xuất giúp nông dân ghi lại toàn bộ thông tin đồng ruộng theo từng mùa vụ và giúp Quản lý HTX theo dõi tình hình sản xuất trên nhiều nông trại. Nông dân có thể khai báo khu trồng, vẽ ranh giới trên bản đồ, ghi nhật ký chăm sóc bằng tay hoặc giọng nói, xem gợi ý công việc theo giai đoạn, thời tiết và cảnh báo dịch bệnh khu vực.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{images/chuong5/usecase/Usecase-3.png}
+\caption{Sơ đồ use case Module 3 – Quản lý canh tác và sản xuất}
+\end{figure}
+
+\noindent Luồng thực hiện:
+
+\begin{itemize}
+
+\item Nông dân tạo khu trồng mới (hoặc cập nhật khu trồng cũ) kèm thao tác vẽ ranh giới trực tiếp trên bản đồ, rồi tìm kiếm, lọc và quản lý các mùa vụ canh tác theo từng khu.
+
+\item Trong quá trình chăm sóc, nông dân xem gợi ý công việc theo giai đoạn sinh trưởng, theo dõi thời tiết – môi trường và danh sách, chi tiết cảnh báo dịch bệnh gần khu vực trồng.
+
+\item Nông dân thêm nhật ký canh tác bằng giọng nói hoặc nhập thủ công, sau đó có thể xem lại, chỉnh sửa hoặc xóa nhật ký khi có sai sót.
+
+\item Quản lý HTX xem danh sách, chi tiết khu trồng, nhật ký canh tác của các thành viên để giám sát sản xuất liên nông trại và theo dõi số liệu tổng quan của HTX.
+
+\end{itemize}
+
+\FloatBarrier
+\subsubsection{Module 4: Sàng lọc sức khỏe và tư vấn chuyên gia}
+
+Module sàng lọc sức khỏe và tư vấn chuyên gia kết hợp mô hình AI tại biên với quy trình đánh giá của chuyên gia nông nghiệp. Nông dân gửi ảnh lá cây để AI sàng lọc nhanh, hỏi đáp qua Chatbot AI hoặc chuyển ca sang chuyên gia khi cần kiểm tra kỹ hơn. Chuyên gia tiếp nhận ca, đối chiếu lịch sử canh tác, trao đổi trực tiếp với nông dân hoặc tham vấn đồng nghiệp cùng cấp, rồi trả kết quả và gán lại nhãn dữ liệu.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{images/chuong5/usecase/Usecase-4.png}
+\caption{Sơ đồ use case Module 4 – Sàng lọc sức khỏe và tư vấn chuyên gia}
+\end{figure}
+
+\noindent Luồng thực hiện:
+
+\begin{itemize}
+
+\item Nông dân xem hướng dẫn chụp ảnh, cung cấp ảnh lá cây (hoặc bổ sung, thay ảnh nếu chưa đạt) để gửi yêu cầu sàng lọc sức khỏe bằng AI thông qua Node Agent, sau đó xem kết quả dự đoán và lịch sử kiểm tra. Ngoài ra, nông dân có thể hỏi đáp nhanh với Chatbot AI.
+
+\item Khi độ tin cậy của AI thấp hoặc nông dân chủ động yêu cầu, ca bệnh được chuyển cho Chuyên gia nông nghiệp. Nông dân theo dõi tiến độ xử lý, xem yêu cầu bổ sung thông tin, gửi thêm dữ liệu và chat trực tiếp với chuyên gia.
+
+\item Chuyên gia lọc và mở chi tiết ca, xem lịch sử kiểm tra cùng lịch sử canh tác liên quan. Nếu thiếu dữ liệu, chuyên gia gửi yêu cầu bổ sung cho nông dân; nếu ca phức tạp, chuyên gia gửi yêu cầu tham vấn tới chuyên gia cùng cấp hoặc trả lời các yêu cầu tham vấn nhận được.
+
+\item Cuối cùng, chuyên gia xác nhận hoặc chỉnh lại nhận định của AI, viết khuyến nghị gửi về cho nông dân và tái gán nhãn dữ liệu cho ca đã xử lý.
+
+\end{itemize}
+
+\FloatBarrier
+\subsubsection{Module 5: Tri thức hệ thống và model AI}
+
+Module tri thức hệ thống và model AI quản lý kho tài liệu kỹ thuật nông nghiệp cùng vòng đời huấn luyện, kiểm thử và phân phối mô hình AI theo cơ chế Federated Learning. Chuyên gia biên tập nội dung tri thức và kiểm thử mô hình; Kỹ sư AI cấu hình, mô phỏng và điều phối các vòng huấn luyện liên kết; còn Quản lý HTX gửi bản cập nhật cục bộ và áp dụng mô hình mới về đơn vị.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{images/chuong5/usecase/Usecase-5.png}
+\caption{Sơ đồ use case Module 5 – Tri thức hệ thống và model AI}
+\end{figure}
+
+\noindent Luồng thực hiện:
+
+\begin{itemize}
+
+\item Nông dân, Quản lý HTX và Chuyên gia truy cập, tìm kiếm bài viết trên thư viện tri thức; riêng Chuyên gia thêm, sửa, xóa nội dung chuyên môn và tham gia kiểm thử mô hình toàn cục.
+
+\item Kỹ sư AI chọn phiên bản mô hình cơ sở, đánh giá và tuyển chọn các node đủ điều kiện, cấu hình chiến lược gộp cùng siêu tham số. Trước khi chạy chính thức, Kỹ sư AI có thể chạy huấn luyện mô phỏng hoặc mở rộng kiến trúc đầu ra để mô hình nhận diện thêm bệnh mới.
+
+\item Khi khởi tạo vòng huấn luyện liên kết, mô hình cơ sở được phân phối xuống các node HTX đã chọn. Các node huấn luyện trên dữ liệu nội bộ mà không gửi ảnh gốc lên máy chủ trung tâm.
+
+\item Quản lý HTX gửi bản cập nhật mô hình cục bộ (Local Model Update) về trung tâm để tổng hợp thành Global Model mới, sau đó Kỹ sư AI và Chuyên gia kiểm thử lại trước khi Quản lý HTX tải về áp dụng cho HTX.
+
+\end{itemize}
+
+\noindent\textit{\href{https://drive.google.com/file/d/18tUbSdDBMGPKMr58lLjPA0BtcJhrizT6/view?usp=sharing}{Xem chi tiết tại đây}}\par
+
+\section{Giải pháp công nghệ}
+
+\subsection{Front-end}
+
+Giao diện người dùng của CoffeeFed Care tách thành hai client độc lập do bối cảnh sử dụng khác nhau. Nông dân thao tác ngoài vườn qua điện thoại, cần chụp ảnh lá, ghi âm nhật ký và giữ dữ liệu khi mất sóng; trong khi chuyên gia nông nghiệp, quản lý HTX, quản trị viên và kỹ sư AI làm việc trên màn hình lớn với bảng ca bệnh, biểu đồ thống kê và bản đồ ranh giới vùng trồng. Cả hai client dùng chung ngôn ngữ TypeScript và bộ kiểu sinh tự động từ hợp đồng OpenAPI \cite{ref40} để đồng bộ định dạng dữ liệu với Business Backend.
+
+\begingroup\small
+\setlength{\tabcolsep}{5pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\caption{Tổng hợp công nghệ sử dụng cho Front-end}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Hạng mục} & \hd \textbf{Công nghệ đã chọn} & \hd \textbf{Vai trò chính} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Hạng mục} & \hd \textbf{Công nghệ đã chọn} & \hd \textbf{Vai trò chính} \\ \hline
+\endhead
+Ứng dụng di động & React Native + Expo + TypeScript & Phát triển ứng dụng Android và iOS cho nông dân từ một mã nguồn chung. \\ \hline
+Lưu trữ ngoại tuyến (Mobile) & SQLite (expo-sqlite) + Keystore thiết bị & Duy trì Offline Queue, Upload Queue ảnh lá khi mất mạng và lưu khóa ký đồng thuận (Consent Key). \\ \hline
+Cổng thông tin Web & React + Vite + TypeScript (SPA) & Xây dựng giao diện quản trị và làm việc cho Chuyên gia, Quản lý HTX, Quản lý vận hành, Quản trị hệ thống và Kỹ sư AI. \\ \hline
+Hợp đồng API phía Client & openapi-typescript + openapi-fetch & Sinh tự động kiểu dữ liệu và hàm gọi API từ đặc tả OpenAPI 3.0.3, dùng chung trong gói api-client. \\ \hline
+Bảng dữ liệu \& Biểu đồ & TanStack Table + Apache ECharts & Hiển thị, lọc, phân trang bảng ca bệnh/thành viên và trực quan hóa số liệu canh tác, đánh giá mô hình. \\ \hline
+Bản đồ \& Không gian & MapLibre GL JS & Vẽ và hiển thị ranh giới khu trồng chuẩn GeoJSON (WGS 84) đồng bộ với PostGIS. \\ \hline
+Thời gian thực & STOMP over WebSocket & Hỗ trợ nhắn tin trực tiếp giữa nông dân và chuyên gia theo từng ca bệnh. \\ \hline
+Định tuyến mạng & Nginx Reverse Proxy + Tunnel Broker & Chuyển tiếp lưu lượng REST thông thường qua Nginx; đưa luồng tải lên và xem ảnh gốc đi thẳng qua Tunnel Broker tới Data Endpoint tại Node HTX. \\ \hline
+\end{xltabular}
+\endgroup
+
+\subsubsection{Ứng dụng di động: React Native và Expo}
+
+\begin{center}\includegraphics[height=2.2cm,keepaspectratio]{images/chuong5/congnghe/logo_react_native.png}\hspace{1.2cm}\includegraphics[height=2.2cm,keepaspectratio]{images/chuong5/congnghe/logo_expo.png}\end{center}
+
+Ứng dụng di động dành cho nông dân được xây dựng bằng React Native \cite{ref31} kết hợp Expo \cite{ref32} và TypeScript, cho phép phát hành đồng thời trên Android và iOS từ một mã nguồn chung. Expo SDK cung cấp sẵn các mô-đun phần cứng ổn định cho chụp ảnh lá, ghi âm nhật ký, định vị GPS, lưu hàng đợi ngoại tuyến bằng SQLite (expo-sqlite) khi mất kết nối mạng và bảo vệ khóa ký đồng thuận trong Keystore/SecureStore thiết bị.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\caption{So sánh React Native (Expo) với các giải pháp phát triển Mobile khác}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{React Native + Expo} & \hd \textbf{Flutter (Dart)} & \hd \textbf{Native thuần (Kotlin / Swift)} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{React Native + Expo} & \hd \textbf{Flutter (Dart)} & \hd \textbf{Native thuần (Kotlin / Swift)} \\ \hline
+\endhead
+Chia sẻ mã với Web & Dùng chung TypeScript và kiểu API sinh từ OpenAPI với Web React. & Dùng Dart, không chia sẻ trực tiếp kiểu dữ liệu với Web. & Hai ngôn ngữ tách biệt, nhân đôi chi phí bảo trì. \\ \hline
+Phần cứng \& ngoại tuyến & Expo SDK tích hợp sẵn camera, audio, SQLite và SecureStore. & Hỗ trợ tốt nhưng cần làm quen hệ sinh thái plugin riêng. & Truy cập sâu nhất nhưng phải viết riêng hai nền tảng. \\ \hline
+Phù hợp quy mô nhóm & Cao; tận dụng ngay kỹ năng React/TypeScript từ Web. & Trung bình; cần học thêm Dart và tách luồng sinh API. & Thấp; khó đảm bảo tiến độ đồ án. \\ \hline
+\end{xltabular}
+\endgroup
+
+\subsubsection{Cổng thông tin Web: React, Vite và TypeScript}
+
+Web Portal là ứng dụng đơn trang (SPA) phục vụ Chuyên gia, Quản lý HTX, Quản lý vận hành, Quản trị hệ thống và Kỹ sư AI, phát triển trên React \cite{ref34}, Vite và TypeScript. Vì toàn bộ nghiệp vụ nằm sau bước đăng nhập (không cần SEO), kiến trúc SPA giúp đóng gói gọn thành tệp tĩnh phục vụ trực tiếp qua Nginx, đồng thời tận dụng hệ sinh thái thư viện chuyên sâu gồm TanStack Table (bảng lọc ca bệnh), Apache ECharts (biểu đồ thống kê) và MapLibre GL JS (bản đồ ranh giới GeoJSON).
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\caption{So sánh React + Vite (SPA) với các framework Web khác}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{React + Vite (SPA)} & \hd \textbf{Next.js (SSR)} & \hd \textbf{Angular} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{React + Vite (SPA)} & \hd \textbf{Next.js (SSR)} & \hd \textbf{Angular} \\ \hline
+\endhead
+Kết xuất \& hạ tầng & SPA tĩnh chạy thẳng sau Nginx, nhẹ tài nguyên. & Cần tiến trình Node.js SSR, dư thừa do không cần SEO. & Cấu trúc nặng, nhiều mã khung với quy mô vừa. \\ \hline
+Tái sử dụng kỹ năng & Dùng chung React/TypeScript và gói API với Mobile. & Tách biệt cách tổ chức route/server với Mobile. & Dùng kiến trúc RxJS khác hẳn React Native. \\ \hline
+Thư viện dữ liệu \& bản đồ & Tích hợp mượt TanStack Table, ECharts, MapLibre. & Cần tách client boundary cho thư viện trình duyệt. & Ít linh hoạt hơn hệ sinh thái React. \\ \hline
+\end{xltabular}
+\endgroup
+
+\subsubsection{Lưu trữ ngoại tuyến, hợp đồng API và định tuyến}
+
+Để đáp ứng điều kiện mạng chập chờn ngoài vườn và giữ ảnh gốc tại HTX, tầng Front-end kết hợp ba cơ chế chính: (1) dùng SQLite (expo-sqlite) duy trì hàng đợi ngoại tuyến cho nhật ký và ảnh chờ tải lên kèm Keystore lưu khóa ký đồng thuận; (2) sinh tự động kiểu TypeScript và hàm gọi REST từ đặc tả OpenAPI 3.0.3 \cite{ref40} bằng openapi-typescript/openapi-fetch dùng chung cho Web và Mobile; và (3) dùng STOMP WebSocket cho chat thời gian thực, đồng thời phân tách luồng mạng qua Nginx (API nghiệp vụ) và Tunnel Broker (tải/xem ảnh trực tiếp tại Node HTX).
+
+\subsection{Back-end}
+
+Business Backend (coffeefed-platform) được xây dựng theo kiến trúc Modular Monolith trên Java/Spring Boot, đứng sau Nginx và Tunnel Broker, kèm lớp Cross-Cutting cho bảo mật, kiểm toán và OpenTelemetry. Cụm dịch vụ AI (coffeefed-ai) viết bằng Python/FastAPI \cite{ref62} chạy tách tiến trình.
+
+\begingroup\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}X|}
+\caption{Công nghệ sử dụng cho Business Backend}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Hạng mục} & \hd \textbf{Công nghệ đã chọn} & \hd \textbf{Vai trò chính} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Hạng mục} & \hd \textbf{Công nghệ đã chọn} & \hd \textbf{Vai trò chính} \\ \hline
+\endhead
+Ngôn ngữ, framework & Java 25, Spring Boot 4 (Spring MVC) & Xây dựng REST API nghiệp vụ, Node Controller và AI Callback API \\ \hline
+Cấu trúc hệ thống & Modular Monolith, Spring Modulith & Chia 12 module nghiệp vụ trong một ứng dụng, kiểm tra ranh giới tự động \\ \hline
+Hợp đồng API & OpenAPI 3.0.3 (contract-first), openapi-generator & Sinh interface Spring và client TypeScript đồng bộ cho web/mobile \\ \hline
+ORM \& Migration & Spring Data JPA (Hibernate), Flyway & Ánh xạ Entity $\leftrightarrow$ CSDL và quản lý phiên bản schema SQL (RLS, PostGIS, pgvector) \\ \hline
+CSDL quan hệ & PostgreSQL 16 + PostGIS + pgvector & Lưu dữ liệu ACID, ranh giới không gian, vector tri thức RAG và cô lập HTX bằng RLS \\ \hline
+Cache, phiên & Redis & Lưu mốc thu hồi token, giới hạn đăng nhập sai, OTP có TTL và broker cho AI worker \\ \hline
+Lưu trữ ảnh \& mô hình & RustFS Trung tâm \& Local Object Store (chuẩn S3) & Node HTX giữ bản ảnh gốc duy nhất; trung tâm lưu tài liệu, mô hình và vùng phát hành tạm \\ \hline
+Xác thực, phân quyền & Spring Security (JWT, OAuth2, OTP, Argon2id, RBAC, X.509 mTLS) & Tách chuỗi xác thực người dùng cuối và chuỗi máy-với-máy cho Node/AI \\ \hline
+Thời gian thực \& Sự kiện & Spring WebSocket (STOMP), Spring Modulith Events & Chat giữa nông dân–chuyên gia và phát sự kiện bền vững giữa các module \\ \hline
+Thông báo \& Kiểm thử & Firebase Cloud Messaging (FCM), JUnit, Testcontainers & Gửi cảnh báo đẩy và kiểm thử tích hợp trên PostgreSQL thật (kèm RLS) \\ \hline
+Quan sát \& Sao lưu & Micrometer, OpenTelemetry, Prometheus, Grafana, Loki, pgBackRest & Giám sát SLA, log tập trung và sao lưu WAL/S3 đáp ứng RPO $\le$ 24h, RTO $\le$ 4h \\ \hline
+\end{xltabular}
+\endgroup
+
+\subsubsection{Spring Boot (Java 25)}
+
+\begin{center}\includegraphics[width=0.38\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_spring_boot.png}\end{center}
+
+Spring Boot 4 \cite{ref42} trên Java 25 LTS được chọn cho tầng nghiệp vụ nhờ hệ sinh thái tích hợp đồng bộ (Spring Security, Spring Data JPA, Spring WebSocket, Spring Modulith \cite{ref43}), kiểu tĩnh chặt chẽ, quản lý giao dịch khai báo (\texttt{@Transactional}) và Virtual Threads xử lý đồng thời I/O hiệu quả. Các dịch vụ AI vẫn dùng Python (PyTorch \cite{ref64}, Flower \cite{ref65}) và giao tiếp độc lập qua hợp đồng OpenAPI.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\caption{So sánh Spring Boot với các framework Back-end khác}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{Spring Boot (Java)} & \hd \textbf{FastAPI (Python) \cite{ref62}} & \hd \textbf{NestJS (Node.js)} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{Spring Boot (Java)} & \hd \textbf{FastAPI (Python) \cite{ref62}} & \hd \textbf{NestJS (Node.js)} \\ \hline
+\endhead
+Bảo mật, phân quyền & Spring Security hoàn chỉnh (JWT, RBAC, mTLS). & Phải tự ghép từ nhiều thư viện nhỏ. & Dựa trên Passport/Guard, cần cấu hình thêm. \\ \hline
+Kiến trúc module & Spring Modulith kiểm tra ranh giới tự động. & Không có cơ chế kiểm soát tương đương. & Có module nhưng không chặn phụ thuộc chéo. \\ \hline
+CSDL \& đồng thời & JPA + Flyway ổn định; Virtual Threads tuần tự. & SQLAlchemy + Alembic; async/await. & TypeORM/Prisma; event loop. \\ \hline
+\end{xltabular}
+\endgroup
+
+\subsubsection{Modular Monolith với Spring Modulith}
+
+\begin{center}\includegraphics[width=0.72\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_spring_modulith.png}\end{center}
+
+Backend triển khai dạng Modular Monolith với Spring Modulith \cite{ref43}, chia thành 12 module nghiệp vụ tách biệt (identity, cooperative, nodegateway, datarelease, farming, screening, expertcase, knowledge, chatbot, federated, messaging, notification, administration) kèm lớp Cross-Cutting cho bảo mật, chuẩn lỗi \texttt{problem+json} \cite{ref80}, kiểm toán và OpenTelemetry. Các module chỉ giao tiếp qua interface công khai hoặc sự kiện lưu bền vững (event publication registry) và được kiểm tra ranh giới tự động khi build, tránh chi phí vận hành Microservices nhưng vẫn sẵn sàng tách dịch vụ khi mở rộng.
+
+\subsubsection{Hợp đồng API theo hướng contract-first (OpenAPI)}
+
+\begin{center}\includegraphics[width=0.58\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_openapi.png}\end{center}
+
+Toàn bộ API tuân thủ quy trình contract-first với OpenAPI 3.0.3 \cite{ref40} làm nguồn chuẩn duy nhất: phía Back-end dùng openapi-generator sinh interface Spring và DTO; phía Web/Mobile dùng openapi-typescript và openapi-fetch sinh bộ client dùng chung. Đặc tả được kiểm tra tự động bằng Redocly CLI và oasdiff, giúp loại bỏ sai lệch định dạng giữa Java, TypeScript và Python.
+
+\subsubsection{Spring Data JPA và Flyway}
+
+\begin{center}\includegraphics[width=0.72\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_jpa_flyway.png}\end{center}
+
+Spring Data JPA đảm nhiệm ánh xạ thực thể và truy vấn CRUD trên mô hình quan hệ nhiều liên kết của hệ thống, trong khi Flyway quản lý toàn bộ phiên bản lược đồ bằng tệp SQL thuần (bao gồm policy RLS, kiểu PostGIS và chỉ mục pgvector). Hibernate chỉ đối chiếu cấu trúc với entity, đảm bảo kiểm soát thay đổi CSDL nhất quán qua các môi trường.
+
+\subsubsection{PostgreSQL, PostGIS và pgvector}
+
+\begin{center}\includegraphics[width=0.58\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_postgres_postgis_pgvector.png}\end{center}
+
+PostgreSQL 16 \cite{ref47} đáp ứng đồng thời bốn yêu cầu trên một hệ quản trị duy nhất: (1) giao dịch ACID và JSONB cho dữ liệu nghiệp vụ; (2) Row-Level Security (RLS) cô lập dữ liệu theo từng HTX ở tầng CSDL; (3) PostGIS \cite{ref48} lưu ranh giới khu trồng (GeoJSON/WGS 84) phục vụ cảnh báo dịch bệnh theo vùng; và (4) pgvector \cite{ref49} lưu vector nhúng cho thư viện tri thức RAG mà không cần vận hành CSDL vector riêng.
+
+\subsubsection{Redis}
+
+\begin{center}\includegraphics[width=0.50\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_redis.png}\end{center}
+
+Redis \cite{ref50} lưu trữ các trạng thái ngắn hạn có tự hết hạn (TTL) cần đọc nhanh ở mọi yêu cầu: mốc thu hồi phiên đăng nhập, bộ đếm chống dò mật khẩu theo tài khoản/IP (khóa tạm 15 phút sau 5 lần sai) và bản băm mã OTP dùng một lần. Ngoài ra, Redis đóng vai trò message broker cho hàng đợi xử lý nền của dịch vụ AI.
+
+\subsubsection{Object storage chuẩn S3}
+
+\begin{center}\includegraphics[width=0.55\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_s3_rustfs.png}\end{center}
+
+Hệ thống dùng RustFS \cite{ref52} (tương thích chuẩn S3) theo mô hình hai cấp: Local Object Store tại mỗi Node HTX giữ bản duy nhất của ảnh gốc, còn RustFS Trung tâm lưu các bucket dùng chung (uploads, knowledge, models, fl-rounds, case-release, eval). Việc truy cập hoàn toàn qua S3 SDK chuẩn giúp dễ chuyển đổi sang MinIO/Ceph khi triển khai thực tế, đồng thời bảo đảm ảnh gốc chỉ đẩy lên trung tâm khi có chữ ký đồng thuận hợp lệ.
+
+\subsubsection{Xác thực và phân quyền}
+
+\begin{center}\includegraphics[width=0.72\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_auth_security.png}\end{center}
+
+Hệ thống tách hai chuỗi bảo mật: User Chain xác thực người dùng cuối qua OTP SMS, Google OAuth 2.0 \cite{ref77}, mật khẩu băm Argon2id \cite{ref55,ref69} và phiên JWT \cite{ref54} (access token 15 phút kết hợp refresh token xoay vòng); Machine Chain xác thực Node và dịch vụ AI bằng chứng chỉ X.509 mTLS \cite{ref78} do Node CA cấp (kết hợp ACME CA \cite{ref79} cho TLS biên). Phân quyền áp dụng RBAC theo 7 vai trò gắn chặt với biến phiên RLS trong PostgreSQL.
+
+\subsubsection{WebSocket và STOMP cho chat thời gian thực}
+
+\begin{center}\includegraphics[width=0.72\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_websocket_stomp.png}\end{center}
+
+Tính năng trao đổi giữa nông dân và chuyên gia sử dụng Spring WebSocket với giao thức STOMP, xác thực JWT ngay tại frame kết nối. Tin nhắn được lưu CSDL trước khi phát và tự động đẩy thông báo nếu người nhận ngoại tuyến.
+
+\subsubsection{Giao tiếp với các dịch vụ AI}
+
+\begin{center}\includegraphics[width=0.82\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_ai_gateway.png}\end{center}
+
+Business Backend giao tiếp cụm AI (Inference Gateway, RAG Service, FL Orchestrator) qua REST/OpenAPI và nhận kết quả bất đồng bộ qua AI Callback API. Khi sàng lọc, Inference Gateway gửi lệnh có ký qua Tunnel Broker xuống Node Agent để Inference Worker (ONNX Runtime \cite{ref81}) chạy trực tiếp trên ảnh tại Node HTX. Vòng huấn luyện FL vận hành qua Flower Server \cite{ref65} và Celery Worker (broker Redis \cite{ref50}); nông dân tự do sử dụng Node Hệ thống riêng có cấu trúc tương đương Node HTX.
+
+\subsubsection{Quan sát, sao lưu và thông báo}
+
+\begin{center}\includegraphics[width=0.82\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_observability.png}\end{center}
+
+Hệ thống thu thập metric, log và trace qua Micrometer/OpenTelemetry về OTel Collector, hiển thị trên Prometheus, Loki và Grafana. Sao lưu trung tâm dùng pgBackRest kết hợp đồng bộ S3 (đạt RPO $\le$ 24 giờ, RTO $\le$ 4 giờ), còn từng Node HTX có sao lưu NAS cục bộ và cập nhật tự động qua Agent Release Registry. Thông báo đẩy tới Mobile/Web sử dụng Firebase Cloud Messaging, còn SMS chỉ dành cho OTP.
+
+\subsection{Giải pháp công nghệ và thuật toán AI}
+
+Cụm dịch vụ AI (\texttt{coffeefed-ai}) được xây dựng độc lập bằng Python/FastAPI \cite{ref62}, kết hợp PyTorch \cite{ref64}, ONNX Runtime \cite{ref81} (suy luận cục bộ tại Node HTX) và Flower \cite{ref65} (huấn luyện liên kết Cross-Silo). Phần này tổng hợp phạm vi ba module AI cùng các lựa chọn thuật toán và công nghệ nền tảng; chi tiết kiến trúc từng mô hình được trình bày tại Mục 5.3.5.
+
+\subsubsection{Ba module AI và vai trò}
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\caption{Phân tích các module AI}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Module} & \hd \textbf{Đầu vào} & \hd \textbf{Đầu ra} & \hd \textbf{Bản chất ML} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Module} & \hd \textbf{Đầu vào} & \hd \textbf{Đầu ra} & \hd \textbf{Bản chất ML} \\ \hline
+\endhead
+M1 - Sàng lọc bệnh trên lá & Ảnh lá + ngữ cảnh (tùy chọn) & Tên bệnh, độ tin cậy dự đoán và gợi ý xử lý cá nhân hóa & Phân loại ảnh + từ chối dự đoán \\ \hline
+M2 - Phát hiện vấn đề dinh dưỡng trên lá & Ảnh lá + ngữ cảnh dinh dưỡng (tùy chọn) & Mức thiếu/đủ/dư và khoảng bất định theo từng nguyên tố & Hồi quy/ordinal đa nhiệm + conformal \\ \hline
+M3 - Chatbot AI & Câu hỏi tiếng Việt + ca đang xem & Câu trả lời có trích nguồn hoặc chuyển chuyên gia & RAG trên Knowledge Base đã duyệt \\ \hline
+\end{xltabular}
+\endgroup
+
+\subsubsection{Lựa chọn thuật toán AI}
+
+\begingroup\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}X|}
+\caption{Lựa chọn thuật toán AI cho từng nhiệm vụ}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Nhiệm vụ} & \hd \textbf{Lựa chọn} & \hd \textbf{Lý do và phương án đã loại} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Nhiệm vụ} & \hd \textbf{Lựa chọn} & \hd \textbf{Lý do và phương án đã loại} \\ \hline
+\endhead
+Bệnh/Triệu chứng (M1) & CNN nhẹ (EfficientNet-B0 \cite{ref82}) fine-tune & - Đã được kiểm chứng trên ảnh lá cà phê dữ liệu nhỏ, chạy tốt bằng ONNX CPU \cite{ref81} tại silo và phù hợp tham gia FL. \newline - Phương án loại: (a) ViT \cite{ref95} có kích thước mô hình và lượng cập nhật trọng số lớn; (b) YOLO đòi hỏi chi phí gán nhãn khung định vị cao, mAP thấp khi dữ liệu ít; (c) VLM/LLM đa phương thức tiềm ẩn rủi ro rò rỉ dữ liệu và khó tinh chỉnh cục bộ. \\ \hline
+Dinh dưỡng (M2) & Head đa nhiệm trên backbone chung + hợp nhất ngữ cảnh muộn + Conformal Prediction \cite{ref86} & - Tái sử dụng đặc trưng từ backbone EfficientNet-B0 kết hợp dữ liệu ngữ cảnh phi thị giác (thổ nhưỡng, tuổi cây, lịch bón phân). \newline - Conformal Prediction tạo khoảng dự đoán có bảo đảm thống kê giúp giới hạn rủi ro trước khi khuyến nghị bón phân. \newline - Phương án loại: (a) ảnh siêu phổ chi phí phần cứng cao; (b) huấn luyện backbone riêng biệt do chưa đủ mẫu phân tích phòng thí nghiệm. \\ \hline
+Hỏi đáp (M3) & RAG \cite{ref87} (truy hồi lai + LLM chỉ để diễn đạt) & - Phù hợp kho tri thức chuyên ngành quy mô vừa, bắt buộc trích nguồn và kiểm soát chặt khuyến cáo liều lượng. \newline - Phương án loại: fine-tune LLM do tốn chi phí huấn luyện và khó kiểm soát ảo giác thông tin. \\ \hline
+\end{xltabular}
+\endgroup
+
+\subsubsection{Lựa chọn thành phần công nghệ cho hệ thống RAG}
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\caption{Lựa chọn thành phần công nghệ cho hệ thống RAG}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Thành phần} & \hd \textbf{Lựa chọn tối ưu} & \hd \textbf{Phương án thay thế} & \hd \textbf{Lý do lựa chọn hệ thống} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Thành phần} & \hd \textbf{Lựa chọn tối ưu} & \hd \textbf{Phương án thay thế} & \hd \textbf{Lý do lựa chọn hệ thống} \\ \hline
+\endhead
+Mô hình ngôn ngữ (LLM) & API cỡ nhỏ -- tốc độ cao qua LLM Gateway & Mô hình mã nguồn mở tự host (Llama-3 \cite{ref93}, Qwen-2.5 \cite{ref94}) & Đảm bảo phản hồi thời gian thực; sẵn sàng chuyển sang tự host tại silo để giữ dữ liệu nội bộ không ra ngoài hạ tầng tự quản. \\ \hline
+Mô hình nhúng (Embedding) & Mô hình đa ngữ tối ưu CPU (BGE-M3 \cite{ref90} hoặc Multilingual-E5 \cite{ref91}) & Mô hình chuyên biệt riêng cho tiếng Việt & Đáp ứng tốc độ sinh vector trên CPU cục bộ không cần GPU, dễ đánh giá chuẩn trên tập dữ liệu mẫu. \\ \hline
+Kho cơ sở dữ liệu Vector & Extension pgvector \cite{ref49} trong PostgreSQL & Cơ sở dữ liệu vector chuyên dụng Qdrant & Tận dụng hạ tầng PostgreSQL sẵn có, gọn nhẹ khi kho tri thức quy mô vừa; có thể chuyển sang Qdrant khi mở rộng. \\ \hline
+Phương thức truy hồi & Truy hồi lai (Hybrid) kết hợp hợp nhất RRF \cite{ref89} & Bổ sung tầng Cross-Encoder Reranker & Kết hợp từ khóa (BM25) và ngữ nghĩa giúp vừa hiểu ngôn ngữ đời thường của nông dân, vừa khớp chính xác tên thuốc/hoạt chất. \\ \hline
+Bộ điều phối (Orchestration) & Mã nguồn thuần viết bằng FastAPI \cite{ref62} & Các framework RAG mã nguồn mở nhẹ & Giữ luồng xử lý tường minh, dễ viết Unit Test và kiểm soát chặt dữ liệu đầu vào/ra. \\ \hline
+\end{xltabular}
+\endgroup
+
+\section{Thiết kế}
+
+\subsection{Kiến trúc hệ thống}
+
+CoffeeFed Care kết hợp kiến trúc phân tầng tập trung (Spring Boot Modular Monolith) với cụm dịch vụ AI độc lập và các nút biên (Node HTX) lưu trữ, suy luận cục bộ tại từng hợp tác xã (Hình~\ref{fig:component_diagram}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{images/chuong5/kientruc/component_diagram.png}
+\caption{Sơ đồ kiến trúc hệ thống (Component Diagram)}\label{fig:component_diagram}
+\end{figure}
+
+\noindent\textbf{Các thành phần chính:}
+
+\begin{itemize}
+
+\item \textbf{Client (Web \& Mobile):} Web Portal (React/Vite) cho chuyên gia và quản trị; Mobile App (React Native/Expo) cho nông dân kèm SQLite ngoại tuyến và lưu khóa đồng thuận.
+
+\item \textbf{API Gateway \& Tunnel Broker:} Nginx định tuyến lưu lượng trung tâm; Tunnel Broker chuyển tiếp kết nối TLS trực tiếp xuống Node HTX.
+
+\item \textbf{Backend Server \& Cross-Cutting:} Spring Boot Modular Monolith xử lý nghiệp vụ, kết hợp lớp Cross-Cutting cho bảo mật (JWT/RBAC/RLS, X.509 mTLS), audit logging và OpenTelemetry.
+
+\item \textbf{AI Service:} Gồm Inference Gateway, RAG Service, FL Orchestrator, Flower Server và Celery Workers phục vụ sàng lọc bệnh, chatbot và học liên kết.
+
+\item \textbf{Database \& Infrastructure:} Trung tâm dùng PostgreSQL 16 (PostGIS, pgvector, RLS), Redis và RustFS; tầng hạ tầng lo giám sát (Prometheus/Loki/Grafana), sao lưu (pgBackRest), chứng chỉ Node CA và cập nhật Agent.
+
+\item \textbf{Node HTX ($\times$N) \& Node Hệ thống ($\times$1):} Mỗi Node vận hành cục bộ RustFS, SQLite, Inference Worker (ONNX), FL Client (Flower/PyTorch) và Backup NAS; nông dân tự do dùng Node Hệ thống riêng.
+
+\item \textbf{External Services:} Tích hợp Firebase FCM, Google Auth, bản đồ, thời tiết, SMS OTP, STT/TTS, External LLM API và ACME CA.
+
+\end{itemize}
+
+\noindent\textbf{Các luồng nghiệp vụ chính:}
+
+\begin{itemize}
+
+\item \textbf{Nghiệp vụ \& ảnh cục bộ:} Yêu cầu nghiệp vụ đi qua Nginx vào Backend; riêng tải lên và xem ảnh gốc đi thẳng qua Tunnel Broker tới Data Endpoint tại Node HTX.
+
+\item \textbf{Sàng lọc bệnh:} Inference Gateway gửi lệnh suy luận có ký (không kèm ảnh) xuống Node Agent chạy ONNX cục bộ; ảnh gốc chỉ chuyển tạm lên trung tâm (DataRelease) khi có chữ ký đồng thuận.
+
+\item \textbf{Học liên kết (FL) \& Hỏi đáp RAG:} FL Orchestrator và Flower Server điều phối các Node huấn luyện cục bộ và chỉ gom trọng số cập nhật; RAG Service truy vấn PostgreSQL (pgvector + BM25) trước khi gọi LLM sinh câu trả lời.
+
+\end{itemize}
+
+\subsection{Thiết kế sitemap}
+
+Sitemap của CoffeeFed Care mô tả cấu trúc các trang và điều hướng giữa chúng, tổ chức theo tính năng. Từ trang gốc, hệ thống chia thành năm nhóm: Hệ thống, Hợp tác xã, Canh tác, Sàng lọc, và Tri thức và AI, mỗi nhóm có tối đa ba cấp trang. Bảy loại người dùng được biểu thị bằng bảy màu; màu của ô cho biết vai trò nào dùng trang đó, và trang dùng chung nhiều vai trò có nhiều sọc màu ở mép trái. Nhờ vậy sơ đồ thể hiện được sự tương tác giữa các vai trò trong từng tính năng, ví dụ Nông dân gửi yêu cầu tham gia HTX và Quản lý HTX duyệt yêu cầu đó. Đường nét đứt biểu thị liên kết giữa các tính năng. Tài liệu thiết kế Sitemap chi tiết nằm tại đường dẫn sau: \href{https://drive.google.com/file/d/1Zgm2yfKO5NQk2F1g6YAGesoxYlnZa5xj/view?usp=sharing}{Xem chi tiết tại đây}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/sitemap/sitemap_tong_quan.png}
+\caption{Sơ đồ thiết kế Sitemap tổng quan}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/sitemap/sitemap_vai_tro.png}
+\caption{Các vai trò người dùng trong Sitemap}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/sitemap/sitemap_he_thong.png}
+\caption{Sitemap nhóm Hệ thống}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/sitemap/sitemap_htx.png}
+\caption{Sitemap nhóm Hợp tác xã}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/sitemap/sitemap_canh_tac_sang_loc.png}
+\caption{Sitemap nhóm Canh tác và Sàng lọc}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/sitemap/sitemap_tri_thuc_ai.png}
+\caption{Sitemap nhóm Tri thức và AI}
+\end{figure}
+
+\FloatBarrier
+\subsection{Thiết kế lược đồ tuần tự}
+
+Mục này trình bày các lược đồ tuần tự tiêu biểu cho một số luồng chức năng cốt lõi (core flows) của hệ thống CoffeeFed Care, gồm xác thực tài khoản, quản lý khu trồng -- mùa vụ -- nhật ký canh tác, sàng lọc sức khoẻ cây bằng AI tại nút biên HTX và chuyển ca tư vấn chuyên gia.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.44\textheight,keepaspectratio]{images/chuong5/sequence/seq_dang_ky.png}
+\caption{Sơ đồ tuần tự đăng ký tài khoản}
+\end{figure}
+
+Luồng đăng ký tài khoản thể hiện quá trình người dùng gửi thông tin và số điện thoại, hệ thống kiểm tra trùng lặp, xác minh mã OTP qua dịch vụ SMS và khởi tạo tài khoản mới kèm phiên đăng nhập.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.44\textheight,keepaspectratio]{images/chuong5/sequence/seq_dang_nhap.png}
+\caption{Sơ đồ tuần tự đăng nhập bằng tài khoản}
+\end{figure}
+
+Luồng đăng nhập mô tả quá trình kiểm tra thông tin xác thực và trạng thái tài khoản, đối chiếu mật khẩu băm (Argon2id), cấp cặp access/refresh token (JWT) và điều hướng về đúng phân hệ theo vai trò.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth,height=0.46\textheight,keepaspectratio]{images/chuong5/sequence/seq-m3-3.1-Browse-fields-and-add-a-field.png}
+\caption{Sơ đồ tuần tự xem danh sách và thêm khu trồng mới}
+\end{figure}
+
+Nông dân tải danh sách khu trồng thuộc quyền quản lý, sau đó khai báo thông tin khu trồng mới kèm ranh giới không gian (GeoJSON). Backend kiểm tra hợp lệ toạ độ, tính diện tích bằng PostGIS và lưu vào cơ sở dữ liệu.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth,height=0.48\textheight,keepaspectratio]{images/chuong5/sequence/seq-m3-3.3-Manage-seasons.png}
+\caption{Sơ đồ tuần tự quản lý mùa vụ canh tác}
+\end{figure}
+
+Luồng quản lý mùa vụ cho phép nông dân khởi tạo, cập nhật giai đoạn sinh trưởng và theo dõi mùa vụ gắn với từng khu trồng; hệ thống kiểm tra ràng buộc thời gian, lưu dữ liệu và đồng bộ danh mục công việc gợi ý theo giai đoạn.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth,height=0.48\textheight,keepaspectratio]{images/chuong5/sequence/seq-m3-3.4-Record-cultivation-log.png}
+\caption{Sơ đồ tuần tự ghi nhận nhật ký canh tác}
+\end{figure}
+
+Nông dân ghi nhận hoạt động chăm sóc theo từng mùa vụ (nhập thủ công hoặc qua giọng nói) và đính kèm ảnh minh hoạ (nếu có). Hệ thống xác thực dữ liệu, lưu bản ghi vào bảng nhật ký tương ứng (tưới, bón phân, phun thuốc, cắt tỉa, thu hoạch) và hỗ trợ đồng bộ lại khi thiết bị ngoại tuyến.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.44\textheight,keepaspectratio]{images/chuong5/sequence/seq-m4-4.4-Run-AI-screening-at-the-node.png}
+\caption{Sơ đồ tuần tự sàng lọc sức khoẻ cây bằng AI tại Node HTX}
+\end{figure}
+
+Khi nông dân gửi yêu cầu sàng lọc, ảnh lá được tải trực tiếp qua Tunnel Broker về nút biên (Node HTX). Backend gọi Inference Gateway phát lệnh suy luận có ký xuống Node Agent để Inference Worker (ONNX Runtime) kiểm tra chất lượng ảnh, chạy mô hình AI cục bộ rồi trả kết quả kèm độ tin cậy về máy chủ trung tâm mà không gửi ảnh gốc ra ngoài HTX.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth,height=0.46\textheight,keepaspectratio]{images/chuong5/sequence/seq-m4-4.6-Request-expert-review-and-track-case.png}
+\caption{Sơ đồ tuần tự yêu cầu chuyên gia xem xét và theo dõi ca bệnh}
+\end{figure}
+
+Khi độ tin cậy của AI thấp hoặc nông dân chủ động yêu cầu, hệ thống mở ca tư vấn chuyên gia (kèm xác nhận đồng thuận chia sẻ dữ liệu tạm thời nếu chuyển tuyến trên), phân công chuyên gia phù hợp, gửi thông báo đẩy và cho phép nông dân theo dõi tiến độ xử lý ca.
+
+\FloatBarrier
+\subsection{Thiết kế cơ sở dữ liệu}
+
+\subsubsection{Thiết kế ý niệm}
+
+Cơ sở dữ liệu của CoffeeFed Care quản lý sáu mảng nghiệp vụ: tài khoản và vận hành hệ thống; hợp tác xã, nút biên và đồng thuận dữ liệu; canh tác; sàng lọc sức khoẻ cây bằng AI và xử lý ca chuyên gia; học liên kết; tri thức và chatbot hỏi đáp. Lược đồ thực thể liên kết mở rộng (EERD) gồm 71 thực thể (55 thực thể mạnh, 16 thực thể yếu), 519 thuộc tính, 99 mối quan hệ (20 quan hệ xác định, 3 quan hệ đệ quy) và 3 cây chuyên biệt hoá rời nhau, tham gia toàn phần (Hình~\ref{fig:eerd}). Mô tả chi tiết các nhóm thực thể, thuộc tính và mối quan hệ tiêu biểu được trình bày tại Phụ lục.
+
+Mỗi người dùng có một thực thể Account lưu thông tin định danh, liên hệ, địa chỉ phức hợp, vai trò và trạng thái khoá. Account chuyên biệt hoá rời nhau thành sáu vai trò: Farmer, CooperativeManager, Expert, SystemAdmin, BusinessOperator và AIEngineer. Phiên đăng nhập, thiết bị nhận thông báo đẩy và danh sách thông báo đi qua RefreshToken, DeviceToken và Notification. Phần quản trị vận hành dùng AuditLog để truy vết thao tác, SystemConfig để lưu tham số cấu hình, BackupJob và RestoreJob cho tác vụ sao lưu khôi phục, cùng IdempotencyKey để tránh ghi trùng yêu cầu.
+
+Hồ sơ đăng ký hợp tác xã (Cooperative) kèm tài liệu đính kèm (CooperativeDocument) do BusinessOperator thẩm định qua CooperativeRegistrationReview, còn quá trình điều hành hằng ngày thuộc về CooperativeManager. Nông dân gửi JoinRequest (có thể kèm JoinRequestAttachment) và trở thành thành viên thông qua thực thể Membership. Mỗi hợp tác xã vận hành một nút biên riêng (Node), quản lý chứng chỉ xác thực (NodeCertificate), nhật ký sự kiện (NodeEvent) và gói cập nhật phần mềm (NodeAgentRelease). Ảnh gốc luôn nằm cục bộ tại nút biên. Khi cần đưa ảnh tạm thời lên máy chủ trung tâm để chuyên gia tuyến trên xem xét, hệ thống yêu cầu phiếu đồng thuận ký số (ConsentKey, ConsentGrant) và theo dõi thời hạn xoá tự động qua DataRelease; yêu cầu xoá ảnh từ nông dân được xử lý qua ImageDeletionRequest.
+
+Về canh tác, nông dân sở hữu nhiều khu trồng (Field) có toạ độ và ranh giới không gian. Thông tin giống cà phê và mật độ trồng tách sang Planting để một khu trồng ghi nhận được nhiều đợt trồng mới hoặc tái canh. Mỗi khu trồng có nhiều mùa vụ (Season) kèm danh mục công việc gợi ý theo giai đoạn (StageTaskTemplate) và nhiều nhật ký canh tác (CultivationLog). CultivationLog chuyên biệt hoá rời nhau thành sáu loại hoạt động: tưới nước (Irrigation), bón phân (Fertilization), phun thuốc (Spraying), làm cỏ (WeedControl), tỉa cành (Pruning) và thu hoạch (Harvesting). Ngoài ra, hệ thống lưu bản ghi thời tiết (WeatherRecord) và cảnh báo dịch bệnh theo địa bàn (DiseaseAlert).
+
+Nghiệp vụ sàng lọc bắt đầu từ việc lưu ảnh cục bộ tại nút biên qua NodeImage, chuyên biệt hoá thành ba loại: ảnh lá (LeafImage), ảnh khu trồng (FieldImage) và ảnh nhật ký (LogImage). Nông dân tạo phiếu kiểm tra (Inspection) cho khu trồng; nút biên tiếp nhận ảnh lá và sinh kết quả suy luận (AIResult) gắn với phiên bản mô hình đã dùng cùng nhãn bệnh chuẩn (DiseaseLabel). Những trường hợp cần đánh giá sâu được chuyển thành ca chuyên gia (ExpertCase), ghi lại lịch sử phân công (ExpertCaseAssignment) và cho phép mở lại ca mới thay thế ca cũ (supersedes). Chuyên gia xử lý ca bằng cách ra kết luận (ExpertAssessment), yêu cầu bổ sung ảnh hoặc thông tin (InfoRequest), nhắn tin trực tiếp trong ca (CaseMessage) hoặc hội chẩn với đồng nghiệp (Consultation, ConsultationReply). Nhãn ảnh do AI và chuyên gia gán được lưu riêng ở ImageLabel làm dữ liệu huấn luyện.
+
+Ở mảng học liên kết, ModelVersion lưu thông tin từng phiên bản mô hình theo quan hệ cha-con, tách tệp trọng số theo định dạng chạy sang ModelArtifact và ánh xạ nhãn đầu ra qua ModelVersionLabel. Quá trình kiểm định đi qua ModelEvaluation, còn lịch sử áp dụng và rollback tại hợp tác xã lưu ở ModelDeployment. Kỹ sư AI khởi tạo vòng huấn luyện (TrainingRound), ghi diễn biến vòng (TrainingRoundEvent), quản lý từng nút biên tham gia (RoundParticipant) và chốt tập dữ liệu huấn luyện cố định qua DatasetSnapshot. Ở mảng tri thức, chuyên gia biên soạn KnowledgeItem theo danh mục KnowledgeCategory, cắt nhỏ thành các đoạn có vector nhúng (KnowledgeItemChunk) để khuyến nghị sau sàng lọc AI và trích dẫn trong phiên hỏi đáp với chatbot (AiChatSession, AiChatMessage).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/database/eerd.png}
+\caption{Lược đồ thực thể liên kết mở rộng (EERD)}\label{fig:eerd}
+\end{figure}
+
+\noindent\textit{Xem chi tiết tại đây}\par
+
+\subsubsection{Thiết kế luận lý}
+
+Thiết kế luận lý thực hiện ánh xạ (mapping) lược đồ EERD sang mô hình quan hệ gồm các lược đồ bảng, khoá chính, khoá ngoại và liên kết giữa chúng. Từ 71 thực thể ban đầu, quá trình ánh xạ thu được 72 bảng quan hệ dựa trên các quy tắc sau:
+\begin{itemize}
+\item \textbf{Ánh xạ cây chuyên biệt hoá:} Hai cây chuyên biệt hoá \texttt{Account} và \texttt{CultivationLog} tách thành bảng cha và các bảng con dùng chung khoá chính (kèm cột phân loại \texttt{role}, \texttt{activity\_type} để ràng buộc tính rời nhau ở mức dữ liệu). Riêng cây \texttt{NodeImage} gộp ba lớp con (\texttt{LeafImage}, \texttt{FieldImage}, \texttt{LogImage}) vào chung một bảng \texttt{NODE\_IMAGE} theo cột \texttt{image\_kind} nhằm tránh phép nối bảng thừa khi truy vấn ảnh cục bộ (giảm 3 bảng).
+\item \textbf{Ánh xạ quan hệ nhiều--nhiều (M:N):} Bốn quan hệ nhiều--nhiều được tách thành 4 bảng trung gian gồm \texttt{AI\_RESULT\_RECOMMENDATION}, \texttt{AI\_CHAT\_MESSAGE\_CITATION}, \texttt{DATASET\_SNAPSHOT\_IMAGE\_LABEL} và \texttt{DATA\_RELEASE\_IMAGE}.
+\item \textbf{Ánh xạ thuộc tính đa trị và dẫn xuất:} Hai thuộc tính đa trị \texttt{EXPERT.specialization} và \texttt{NODE\_IMAGE.quality\_issues} được giữ trực tiếp dạng cột mảng phù hợp với PostgreSQL; thuộc tính dẫn xuất \texttt{SEASON.actual\_yield\_kg} được tính từ dữ liệu thu hoạch nên không lưu thành cột riêng.
+\end{itemize}
+
+Hình~\ref{fig:relational_schema} thể hiện lược đồ quan hệ ánh xạ đầy đủ gồm 72 bảng cùng khoá chính, khoá ngoại và liên kết giữa các bảng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/database/relational_schema.png}
+\caption{Lược đồ quan hệ ánh xạ từ EERD}\label{fig:relational_schema}
+\end{figure}
+
+\noindent\textit{\href{https://drive.google.com/file/d/1j_CpZj3bkMTKxpA0v5AK16GbcsSdrnBf/view?usp=sharing}{Xem chi tiết tại đây}}\par
+
+\subsubsection{Thiết kế vật lý}
+
+Lược đồ luận lý gồm 72 bảng được hiện thực vật lý trên hệ quản trị cơ sở dữ liệu PostgreSQL (Mục 5.2.2.5) với các lựa chọn triển khai sau:
+
+\begin{itemize}
+
+\item \textbf{Cấu trúc chuẩn hoá và ánh xạ lược đồ:} Các bảng tuân theo dạng chuẩn 3NF. Hai cây chuyên biệt hoá ACCOUNT và CULTIVATION\_LOG tách thành bảng cha và các bảng con dùng chung khoá chính, giữ thêm cột phân loại (role, activity\_type) kèm ràng buộc CHECK. Riêng NODE\_IMAGE gộp ba loại ảnh phân biệt bằng cột image\_kind. Hai thuộc tính đa trị EXPERT.specialization và NODE\_IMAGE.quality\_issues lưu bằng kiểu mảng (TEXT[]), còn các cấu trúc bán cấu trúc như metrics, hyperparameters, disease\_probabilities, details và payload dùng kiểu JSONB.
+
+\item \textbf{Khoá chính:} Phần lớn thực thể mạnh dùng khoá chính kiểu UUID; một số bảng danh mục và kỹ thuật dùng khoá tự nhiên hoặc khoá hợp gồm SYSTEM\_CONFIG(config\_key), DISEASE\_LABEL(label\_code), IDEMPOTENCY\_KEY(operation\_id, idem\_key) và WEATHER\_RECORD(location\_key, kind, recorded\_at). Các thực thể yếu dùng khoá hợp gồm khoá của thực thể chủ ghép với khoá bộ phận (seq, cert\_seq, reply\_seq, chunk\_seq hoặc format ở MODEL\_ARTIFACT).
+
+\item \textbf{Dữ liệu không gian:} Vị trí và ranh giới khu trồng (FIELD.location, FIELD.boundary), vùng áp dụng nhật ký canh tác (CULTIVATION\_LOG.boundary) và toạ độ hợp tác xã (COOPERATIVE.location) lưu bằng kiểu hình học của PostGIS kèm chỉ mục GiST, phục vụ tính diện tích và truy vấn theo vùng địa lý.
+
+\item \textbf{Dữ liệu vector và tìm kiếm toàn văn:} Vector nhúng của từng phân đoạn tri thức (KNOWLEDGE\_ITEM\_CHUNK.embedding) lưu bằng kiểu vector của pgvector để truy hồi theo độ tương đồng cho chatbot RAG, kết hợp cột KNOWLEDGE\_ITEM.search\_tsv (kiểu tsvector) để tìm kiếm toàn văn theo từ khoá.
+
+\item \textbf{Cách ly dữ liệu và kiểm soát đồng thuận:} Dữ liệu nghiệp vụ trên máy chủ trung tâm được giới hạn theo phạm vi hợp tác xã và tài khoản bằng chính sách Row-Level Security (RLS). Toàn bộ ảnh gốc vẫn lưu cục bộ tại nút biên (NODE) của hợp tác xã; mọi lượt sao chép ảnh tạm lên trung tâm đều đi qua chữ ký đồng thuận (CONSENT\_KEY, CONSENT\_GRANT) và có mốc tự xoá trong DATA\_RELEASE (expires\_at, purged\_at).
+
+\item \textbf{Tệp dung lượng lớn:} Ảnh cục bộ (NODE\_IMAGE), tệp trọng số mô hình theo từng định dạng (MODEL\_ARTIFACT), gói cập nhật nút biên (NODE\_AGENT\_RELEASE), manifest tập dữ liệu (DATASET\_SNAPSHOT), bản sao lưu (BACKUP\_JOB) và tệp đính kèm hồ sơ (COOPERATIVE\_DOCUMENT, JOIN\_REQUEST\_ATTACHMENT) lưu trên object storage. Các bảng chỉ giữ tên bucket, khoá đối tượng và mã băm SHA-256 để kiểm tra toàn vẹn tệp.
+
+\item \textbf{Quản lý thay đổi lược đồ và xử lý đồng thời:} Lược đồ được khởi tạo và nâng cấp theo phiên bản bằng các migration của Flyway theo từng module. Các bảng dễ phát sinh cập nhật đồng thời (COOPERATIVE, JOIN\_REQUEST, FIELD, SEASON) dùng cột version để khoá lạc quan, kết hợp bảng IDEMPOTENCY\_KEY để tránh ghi trùng yêu cầu khi mạng di động chập chờn.
+
+\end{itemize}
+
+Bảng~\ref{tab:db_keys} tổng hợp khoá chính (PK) và khoá ngoại (FK) của các bảng chính khi hiện thực vật lý trên cơ sở dữ liệu PostgreSQL.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{3.4cm}|}
+\caption{Tổng hợp khoá chính và khoá ngoại của các bảng chính}\label{tab:db_keys}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Tên thuộc tính} & \hd \textbf{Mô tả} & \hd \textbf{Loại khoá} & \hd \textbf{Bảng liên quan} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Tên thuộc tính} & \hd \textbf{Mô tả} & \hd \textbf{Loại khoá} & \hd \textbf{Bảng liên quan} \\ \hline
+\endhead
+ACCOUNT &  &  &  \\ \hline
+user\_id & Định danh người dùng & PK & - \\ \hline
+locked\_by & Tài khoản thực hiện khoá (nếu có) & FK & ACCOUNT \\ \hline
+FARMER, SYSTEM\_ADMIN, BUSINESS\_OPERATOR, AI\_ENGINEER &  &  &  \\ \hline
+user\_id & Tài khoản tương ứng & PK, FK & ACCOUNT \\ \hline
+COOPERATIVE\_MANAGER &  &  &  \\ \hline
+user\_id & Tài khoản tương ứng & PK, FK & ACCOUNT \\ \hline
+cooperative\_id & Hợp tác xã quản lý & FK & COOPERATIVE \\ \hline
+EXPERT &  &  &  \\ \hline
+user\_id & Tài khoản tương ứng & PK, FK & ACCOUNT \\ \hline
+cooperative\_id & Hợp tác xã trực thuộc (nếu là chuyên gia tuyến 1) & FK & COOPERATIVE \\ \hline
+NOTIFICATION &  &  &  \\ \hline
+user\_id & Người nhận thông báo & PK, FK & ACCOUNT \\ \hline
+seq & Số thứ tự thông báo & PK & - \\ \hline
+AUDIT\_LOG &  &  &  \\ \hline
+log\_id & Định danh bản ghi nhật ký & PK & - \\ \hline
+actor\_id & Tài khoản thực hiện thao tác & FK & ACCOUNT \\ \hline
+SYSTEM\_CONFIG &  &  &  \\ \hline
+config\_key & Khoá cấu hình hệ thống & PK & - \\ \hline
+updated\_by & Quản trị viên cập nhật gần nhất & FK & SYSTEM\_ADMIN \\ \hline
+COOPERATIVE &  &  &  \\ \hline
+cooperative\_id & Định danh hợp tác xã & PK & - \\ \hline
+registered\_by & Tài khoản đăng ký thành lập & FK & ACCOUNT \\ \hline
+reviewed\_by & Quản trị vận hành duyệt hồ sơ & FK & BUSINESS\_OPERATOR \\ \hline
+JOIN\_REQUEST &  &  &  \\ \hline
+request\_id & Định danh yêu cầu gia nhập & PK & - \\ \hline
+farmer\_id & Nông dân gửi yêu cầu & FK & FARMER \\ \hline
+cooperative\_id & Hợp tác xã tiếp nhận & FK & COOPERATIVE \\ \hline
+reviewed\_by & Quản lý HTX xét duyệt & FK & COOPERATIVE\_MANAGER \\ \hline
+MEMBERSHIP &  &  &  \\ \hline
+membership\_id & Định danh quan hệ thành viên & PK & - \\ \hline
+farmer\_id & Nông dân thành viên & FK & FARMER \\ \hline
+cooperative\_id & Hợp tác xã tham gia & FK & COOPERATIVE \\ \hline
+request\_id & Yêu cầu gia nhập gốc (nếu có) & FK & JOIN\_REQUEST \\ \hline
+NODE &  &  &  \\ \hline
+node\_id & Định danh nút biên & PK & - \\ \hline
+cooperative\_id & Hợp tác xã vận hành nút biên & FK & COOPERATIVE \\ \hline
+pending\_release\_id & Gói cập nhật agent chờ áp dụng & FK & NODE\_AGENT\_RELEASE \\ \hline
+CONSENT\_KEY &  &  &  \\ \hline
+consent\_key\_id & Định danh khoá công khai đồng thuận & PK & - \\ \hline
+user\_id & Tài khoản đăng ký khoá & FK & ACCOUNT \\ \hline
+node\_id & Nút biên tin cậy khoá & FK & NODE \\ \hline
+CONSENT\_GRANT &  &  &  \\ \hline
+grant\_id & Định danh phiếu đồng thuận & PK & - \\ \hline
+consent\_key\_id & Khoá ký xác thực đồng thuận & FK & CONSENT\_KEY \\ \hline
+DATA\_RELEASE &  &  &  \\ \hline
+release\_id & Định danh đợt chia sẻ ảnh tạm thời & PK & - \\ \hline
+grant\_id & Phiếu đồng thuận cấp phép & FK & CONSENT\_GRANT \\ \hline
+node\_id & Nút biên cung cấp ảnh & FK & NODE \\ \hline
+case\_id & Ca chuyên gia tiếp nhận (nếu có) & FK & EXPERT\_CASE \\ \hline
+DATA\_RELEASE\_IMAGE &  &  &  \\ \hline
+release\_id & Đợt chia sẻ dữ liệu & PK, FK & DATA\_RELEASE \\ \hline
+image\_id & Ảnh cục bộ được chia sẻ & PK, FK & NODE\_IMAGE \\ \hline
+FIELD &  &  &  \\ \hline
+field\_id & Định danh khu trồng & PK & - \\ \hline
+farmer\_id & Nông dân sở hữu & FK & FARMER \\ \hline
+PLANTING &  &  &  \\ \hline
+planting\_id & Định danh đợt trồng giống & PK & - \\ \hline
+field\_id & Khu trồng tương ứng & FK & FIELD \\ \hline
+SEASON &  &  &  \\ \hline
+season\_id & Định danh mùa vụ & PK & - \\ \hline
+field\_id & Khu trồng & FK & FIELD \\ \hline
+CULTIVATION\_LOG &  &  &  \\ \hline
+log\_id & Định danh nhật ký canh tác & PK & - \\ \hline
+season\_id & Mùa vụ ghi nhận & FK & SEASON \\ \hline
+inspection\_id & Phiếu kiểm tra liên quan (nếu có) & FK & INSPECTION \\ \hline
+IRRIGATION, FERTILIZATION, WEED\_CONTROL, PRUNING, HARVESTING &  &  &  \\ \hline
+log\_id & Nhật ký canh tác tương ứng & PK, FK & CULTIVATION\_LOG \\ \hline
+SPRAYING &  &  &  \\ \hline
+log\_id & Nhật ký phun thuốc tương ứng & PK, FK & CULTIVATION\_LOG \\ \hline
+target\_label\_code & Nhãn bệnh mục tiêu (nếu có) & FK & DISEASE\_LABEL \\ \hline
+INSPECTION &  &  &  \\ \hline
+inspection\_id & Định danh phiếu kiểm tra & PK & - \\ \hline
+field\_id & Khu trồng được kiểm tra & FK & FIELD \\ \hline
+node\_id & Nút biên tiếp nhận xử lý & FK & NODE \\ \hline
+NODE\_IMAGE &  &  &  \\ \hline
+image\_id & Định danh ảnh lưu tại nút biên & PK & - \\ \hline
+node\_id & Nút biên lưu trữ ảnh & FK & NODE \\ \hline
+field\_id & Khu trồng (khi image\_kind là ảnh khu trồng) & FK & FIELD \\ \hline
+log\_id & Nhật ký canh tác (khi là ảnh nhật ký) & FK & CULTIVATION\_LOG \\ \hline
+inspection\_id & Phiếu kiểm tra (khi là ảnh lá sàng lọc) & FK & INSPECTION \\ \hline
+info\_request\_case\_id, info\_request\_seq & Yêu cầu bổ sung ảnh được trả lời (nếu có) & FK & INFO\_REQUEST \\ \hline
+IMAGE\_LABEL &  &  &  \\ \hline
+label\_id & Định danh bản ghi gán nhãn ảnh & PK & - \\ \hline
+image\_id & Ảnh lá được gán nhãn & FK & NODE\_IMAGE \\ \hline
+label\_code & Mã nhãn bệnh/tình trạng lá & FK & DISEASE\_LABEL \\ \hline
+expert\_id & Chuyên gia gán nhãn (nếu có) & FK & EXPERT \\ \hline
+AI\_RESULT &  &  &  \\ \hline
+result\_id & Định danh kết quả suy luận AI & PK & - \\ \hline
+inspection\_id & Phiếu kiểm tra gốc & FK & INSPECTION \\ \hline
+model\_version\_id & Phiên bản mô hình đã suy luận & FK & MODEL\_VERSION \\ \hline
+label\_code & Nhãn bệnh dự đoán chính & FK & DISEASE\_LABEL \\ \hline
+EXPERT\_CASE &  &  &  \\ \hline
+case\_id & Định danh ca chuyên gia & PK & - \\ \hline
+result\_id & Kết quả AI gốc & FK & AI\_RESULT \\ \hline
+assigned\_expert\_id & Chuyên gia đang thụ lý & FK & EXPERT \\ \hline
+previous\_case\_id & Ca trước đó bị thay thế (nếu có) & FK & EXPERT\_CASE \\ \hline
+EXPERT\_CASE\_ASSIGNMENT &  &  &  \\ \hline
+case\_id & Ca chuyên gia & PK, FK & EXPERT\_CASE \\ \hline
+seq & Số thứ tự lượt phân công & PK & - \\ \hline
+expert\_id & Chuyên gia được phân công & FK & EXPERT \\ \hline
+EXPERT\_ASSESSMENT &  &  &  \\ \hline
+assessment\_id & Định danh kết luận chuyên gia & PK & - \\ \hline
+case\_id & Ca chuyên gia tương ứng & FK & EXPERT\_CASE \\ \hline
+expert\_id & Chuyên gia đưa ra kết luận & FK & EXPERT \\ \hline
+final\_label\_code & Nhãn bệnh kết luận cuối & FK & DISEASE\_LABEL \\ \hline
+INFO\_REQUEST &  &  &  \\ \hline
+case\_id & Ca chuyên gia & PK, FK & EXPERT\_CASE \\ \hline
+seq & Số thứ tự yêu cầu bổ sung & PK & - \\ \hline
+CONSULTATION &  &  &  \\ \hline
+case\_id & Ca chuyên gia & PK, FK & EXPERT\_CASE \\ \hline
+seq & Số thứ tự phiên hội chẩn & PK & - \\ \hline
+asking\_expert\_id & Chuyên gia yêu cầu hội chẩn & FK & EXPERT \\ \hline
+target\_expert\_id & Chuyên gia được mời hội chẩn & FK & EXPERT \\ \hline
+CONSULTATION\_REPLY &  &  &  \\ \hline
+case\_id, consultation\_seq & Phiên hội chẩn & PK, FK & CONSULTATION \\ \hline
+reply\_seq & Số thứ tự phản hồi & PK & - \\ \hline
+author\_expert\_id & Chuyên gia viết phản hồi & FK & EXPERT \\ \hline
+CASE\_MESSAGE &  &  &  \\ \hline
+case\_id & Ca chuyên gia & PK, FK & EXPERT\_CASE \\ \hline
+seq & Số thứ tự tin nhắn trong ca & PK & - \\ \hline
+sender\_id & Tài khoản người gửi & FK & ACCOUNT \\ \hline
+DISEASE\_LABEL &  &  &  \\ \hline
+label\_code & Mã định danh nhãn bệnh/tình trạng lá & PK & - \\ \hline
+MODEL\_VERSION &  &  &  \\ \hline
+model\_version\_id & Định danh phiên bản mô hình & PK & - \\ \hline
+parent\_model\_version\_id & Phiên bản mô hình cha (nếu có) & FK & MODEL\_VERSION \\ \hline
+produced\_by\_round\_id & Vòng huấn luyện tạo ra phiên bản (nếu có) & FK & TRAINING\_ROUND \\ \hline
+MODEL\_ARTIFACT &  &  &  \\ \hline
+model\_version\_id & Phiên bản mô hình & PK, FK & MODEL\_VERSION \\ \hline
+format & Định dạng tệp trọng số & PK & - \\ \hline
+MODEL\_VERSION\_LABEL &  &  &  \\ \hline
+model\_version\_id & Phiên bản mô hình & PK, FK & MODEL\_VERSION \\ \hline
+head, slot\_index & Đầu ra và chỉ số vị trí nhãn & PK & - \\ \hline
+label\_code & Nhãn bệnh gắn vào vị trí đầu ra & FK & DISEASE\_LABEL \\ \hline
+MODEL\_DEPLOYMENT &  &  &  \\ \hline
+deployment\_id & Định danh đợt triển khai mô hình & PK & - \\ \hline
+model\_version\_id & Phiên bản mô hình triển khai & FK & MODEL\_VERSION \\ \hline
+cooperative\_id & Hợp tác xã áp dụng (nếu triển khai riêng) & FK & COOPERATIVE \\ \hline
+TRAINING\_ROUND &  &  &  \\ \hline
+round\_id & Định danh vòng huấn luyện FL & PK & - \\ \hline
+initiated\_by & Kỹ sư AI khởi tạo vòng & FK & AI\_ENGINEER \\ \hline
+base\_model\_version\_id & Phiên bản mô hình khởi đầu & FK & MODEL\_VERSION \\ \hline
+ROUND\_PARTICIPANT &  &  &  \\ \hline
+round\_id & Vòng huấn luyện FL & PK, FK & TRAINING\_ROUND \\ \hline
+node\_id & Nút biên tham gia huấn luyện & PK, FK & NODE \\ \hline
+DATASET\_SNAPSHOT &  &  &  \\ \hline
+snapshot\_id & Định danh tập dữ liệu đóng băng & PK & - \\ \hline
+node\_id & Nút biên đóng băng dữ liệu & FK & NODE \\ \hline
+round\_id & Vòng huấn luyện gắn kèm (nếu có) & FK & TRAINING\_ROUND \\ \hline
+DATASET\_SNAPSHOT\_IMAGE\_LABEL &  &  &  \\ \hline
+snapshot\_id & Tập dữ liệu đóng băng & PK, FK & DATASET\_SNAPSHOT \\ \hline
+label\_id & Bản ghi nhãn ảnh được đưa vào & PK, FK & IMAGE\_LABEL \\ \hline
+MODEL\_EVALUATION &  &  &  \\ \hline
+model\_version\_id & Phiên bản mô hình được đánh giá & PK, FK & MODEL\_VERSION \\ \hline
+seq & Số thứ tự lượt đánh giá & PK & - \\ \hline
+evaluated\_by & Tài khoản thực hiện đánh giá & FK & ACCOUNT \\ \hline
+snapshot\_id & Tập dữ liệu kiểm thử & FK & DATASET\_SNAPSHOT \\ \hline
+KNOWLEDGE\_ITEM &  &  &  \\ \hline
+item\_id & Định danh bài tri thức & PK & - \\ \hline
+category\_id & Danh mục tri thức & FK & KNOWLEDGE\_CATEGORY \\ \hline
+created\_by & Chuyên gia biên soạn & FK & EXPERT \\ \hline
+KNOWLEDGE\_ITEM\_CHUNK &  &  &  \\ \hline
+item\_id & Bài tri thức gốc & PK, FK & KNOWLEDGE\_ITEM \\ \hline
+chunk\_seq & Số thứ tự phân đoạn nội dung & PK & - \\ \hline
+AI\_RESULT\_RECOMMENDATION &  &  &  \\ \hline
+result\_id & Kết quả suy luận AI & PK, FK & AI\_RESULT \\ \hline
+item\_id & Bài tri thức được khuyến nghị & PK, FK & KNOWLEDGE\_ITEM \\ \hline
+AI\_CHAT\_SESSION &  &  &  \\ \hline
+session\_id & Định danh phiên hỏi đáp chatbot & PK & - \\ \hline
+farmer\_id & Nông dân tham gia phiên & FK & FARMER \\ \hline
+AI\_CHAT\_MESSAGE &  &  &  \\ \hline
+session\_id & Phiên hỏi đáp chatbot & PK, FK & AI\_CHAT\_SESSION \\ \hline
+seq & Số thứ tự tin nhắn & PK & - \\ \hline
+AI\_CHAT\_MESSAGE\_CITATION &  &  &  \\ \hline
+session\_id, msg\_seq & Tin nhắn chatbot trích dẫn & PK, FK & AI\_CHAT\_MESSAGE \\ \hline
+item\_id, chunk\_seq & Phân đoạn tri thức được trích dẫn & PK, FK & KNOWLEDGE\_ITEM\_CHUNK \\ \hline
+\end{xltabular}
+\endgroup
+
+\subsection{Thiết kế mô hình AI}
+
+\subsubsection{Module M1 -- Mô hình phân loại bệnh và cơ chế từ chối dự đoán}
+
+\noindent\textbf{a) Kiến trúc mạng và cấu trúc nhãn đầu ra}
+
+\begin{itemize}
+\item \textbf{Backbone trích xuất đặc trưng:} Sử dụng mạng EfficientNet-B0 \cite{ref82} tiền huấn luyện trên ImageNet \cite{ref83} (~5,3 triệu tham số), đảm bảo tốc độ suy luận trên CPU tại các nút biên (silo).
+\item \textbf{Đầu ra phân loại (Head A):} Sử dụng hàm kích hoạt \textit{Softmax} để ước lượng phân phối xác suất cho các nhóm triệu chứng bệnh trên lá.
+\item \textbf{Hệ thống nhãn chuẩn:} Gồm 6 lớp cơ bản: \texttt{healthy} (khỏe mạnh), \texttt{red\_spider\_mite} (nhện đỏ), \texttt{rust} (gỉ sắt), \texttt{leaf\_miner} (sâu vẽ bùa), \texttt{phoma} (thối gốc) và \texttt{cercospora} (đốm mắt cua).
+\end{itemize}
+
+\noindent\textbf{b) Quy trình huấn luyện mô hình}
+
+\begin{itemize}
+\item \textbf{Thuật toán tối ưu:} AdamW \cite{ref84} giúp kiểm soát quá khớp.
+\item \textbf{Tốc độ học phân tầng (discriminative learning rate):} Đặt tốc độ học lớn hơn cho lớp đầu ra (Heads) và giảm xuống $1\times10^{-4}$ cho thân mạng (Backbone) để bảo toàn đặc trưng tiền huấn luyện từ ImageNet.
+\item \textbf{Lịch điều phối và dừng sớm:} Kết hợp warmup ở các epoch đầu, giảm dần theo lịch Cosine (cosine annealing) \cite{ref85} trong 30--50 epochs và dừng sớm theo chỉ số Macro-F1 để xử lý mất cân bằng lớp.
+\item \textbf{Độ tin cậy thực nghiệm:} Chạy lặp lại trên tối thiểu 3 hạt giống ngẫu nhiên (seeds) để lấy kết quả trung bình thống kê.
+\end{itemize}
+
+\noindent\textbf{c) Cơ chế lọc và ba cổng từ chối nối tiếp}
+
+Để đảm bảo an toàn khi vận hành thực địa, mọi ảnh đầu vào phải vượt qua 3 cổng kiểm soát nối tiếp:
+\begin{enumerate}
+\item \textbf{Cổng 1 (Quality Gate):} Đánh giá chất lượng ảnh đầu vào (độ mờ nhòe, thiếu sáng, độ tương phản) nhằm loại bỏ ảnh không đạt chuẩn.
+\item \textbf{Cổng 2 (Cổng kiểm tra thực thể):} Xác thực sự xuất hiện của lá cà phê trong khung hình.
+\item \textbf{Cổng 3 (Cổng xác suất cực đại -- MSP \cite{ref2}):} Kiểm tra điều kiện $\mathrm{MSP} \ge \tau$. Nếu dưới ngưỡng $\tau$, mô hình từ chối kết luận và gợi ý chụp lại hoặc chuyển chuyên gia.
+\end{enumerate}
+
+Ngưỡng $\tau$ được xác định từ đường cong đánh đổi rủi ro -- độ bao phủ trên tập kiểm định dưới sự xác nhận của chuyên gia, có quản lý phiên bản riêng và được hạ thấp chủ động với nhóm bệnh nghiêm trọng để tránh bỏ sót dịch bệnh.
+
+\subsubsection{Module M2 -- Mô hình đánh giá dinh dưỡng}
+
+\noindent\textbf{a) Tính khả thi sinh học và chuẩn hóa đầu vào}
+
+\begin{itemize}
+\item \textbf{Phân nhóm dinh dưỡng theo khả năng biểu hiện trên ảnh RGB:}
+\begin{itemize}
+\item \textbf{Nhóm đa lượng (N, P, K):} Nitơ (N) có biểu hiện thị giác rõ nhất qua sắc tố diệp lục; Kali (K) và Phốt pho (P) yếu hơn nhưng vẫn trong phạm vi nhận diện.
+\item \textbf{Nhóm vi lượng (Fe, Zn, B, Mn\dots):} Khó phân biệt chính xác bằng ảnh RGB thông thường, nên hệ thống giới hạn ở mức cảnh báo tham khảo thay vì định lượng mức thiếu.
+\end{itemize}
+\item \textbf{Chuẩn hóa hình ảnh:} Ảnh đầu vào chụp kèm thẻ chuẩn màu để khử nhiễu ánh sáng thực địa trước khi qua Cổng 1 và Cổng 2 dùng chung với Module M1.
+\end{itemize}
+
+\noindent\textbf{b) Kiến trúc đa nhiệm và hợp nhất ngữ cảnh muộn}
+
+\begin{itemize}
+\item \textbf{Mạng nơ-ron đa nhiệm:} Dùng chung bộ trích xuất đặc trưng EfficientNet-B0 \cite{ref82} từ M1, tách thành hai nhánh đầu ra:
+\begin{itemize}
+\item Nhánh phân loại bệnh (Head bệnh) của Module M1.
+\item Nhánh dự đoán dinh dưỡng (Head dinh dưỡng) áp dụng học đa nhiệm (\textit{Multi-task Learning}) kèm hàm mất mát mặt nạ (\textit{Masked Loss}), hạ trọng số hoặc loại bỏ mẫu bị nhiễm bệnh nặng để tránh nhiễu chéo giữa triệu chứng bệnh và thiếu dinh dưỡng.
+\end{itemize}
+\item \textbf{Hợp nhất ngữ cảnh muộn:} Các đặc trưng phi thị giác (giống cây, độ tuổi lá, chỉ số SPAD nếu có, thời tiết thực địa) được mã hóa thành vector riêng rồi ghép với vector đặc trưng ảnh ở tầng muộn trước khi phân loại (Hình~\ref{fig:module_m2_arch}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{images/chuong5/congnghe/module_m2_arch.png}
+\caption{Kiến trúc mô hình đa nhiệm và hợp nhất ngữ cảnh muộn của Module M2}\label{fig:module_m2_arch}
+\end{figure}
+
+\subsubsection{Module M3 -- Hệ thống hỏi đáp và tư vấn kỹ thuật (RAG)}
+
+\noindent\textbf{a) Quy trình xử lý truy vấn (RAG Pipeline)}
+
+Mỗi câu hỏi gửi tới chatbot RAG \cite{ref87} đi qua 10 bước xử lý nối tiếp nhằm kiểm soát nguồn trích dẫn và hạn chế ảo giác thông tin:
+\begin{enumerate}
+\item \textbf{Che mờ thông tin định danh (PII Masking):} Làm sạch đầu vào và ẩn thông tin cá nhân nhạy cảm.
+\item \textbf{Phân loại ý định (Intent Classification):} Định tuyến câu hỏi vào 4 nhóm: tra cứu chung, hỏi về ca bệnh/dinh dưỡng thực tế, ngoài phạm vi hệ thống, hoặc tình huống dịch bệnh khẩn cấp.
+\item \textbf{Viết lại truy vấn (Query Rewriting):} Chuẩn hóa thuật ngữ địa phương và bổ sung ngữ cảnh hội thoại thành truy vấn tường minh.
+\item \textbf{Truy hồi lai kèm lọc Metadata (Hybrid Retrieval):} Tìm kiếm song song theo từ khóa (BM25 \cite{ref88}) và ngữ nghĩa (Dense Vector), kết hợp lọc cứng theo Metadata.
+\item \textbf{Tái xếp hạng tùy chọn (Optional Reranker):} Dùng Cross-Encoder tối ưu thứ tự các đoạn văn bản liên quan nhất khi cần.
+\item \textbf{Kiểm tra ngưỡng truy hồi (Retrieval Confidence Threshold):} Từ chối trả lời khi điểm tương quan dưới ngưỡng an toàn để tránh bịa thông tin.
+\item \textbf{Sinh câu trả lời ràng buộc (Bounded Generation):} Ép LLM chỉ tổng hợp câu trả lời dựa trên các đoạn tài liệu đã truy hồi.
+\item \textbf{Kiểm tra sau sinh (Post-Generation Guardrails):} Đối chiếu số liệu, đơn vị đo và tên hoạt chất khớp nguyên bản với tài liệu nguồn.
+\item \textbf{Phản hồi và trích nguồn (Output \& Citation):} Trả câu trả lời kèm nguồn tài liệu và ghi nhận đánh giá (Like/Dislike).
+\item \textbf{Vòng phản hồi tri thức (KB Feedback Loop):} Đưa các câu hỏi chưa trả lời được vào hàng đợi để chuyên gia bổ sung vào Cơ sở tri thức.
+\end{enumerate}
+
+\noindent\textbf{b) Cấu trúc dữ liệu tri thức chuẩn (KBItem Schema)}
+
+\begin{itemize}
+\item \textbf{Thông tin cơ bản:} \texttt{id} (khóa chính), \texttt{version}, \texttt{title}, \texttt{body}, \texttt{topic}.
+\item \textbf{applies\_to:} Bộ lọc ngữ cảnh động (giống cây, giai đoạn sinh trưởng, vùng địa lý, mùa vụ).
+\item \textbf{risk\_class:} Phân loại mức độ rủi ro thông tin gồm 3 cấp độ:
+\begin{itemize}
+\item \texttt{info}: Thông tin kỹ thuật canh tác chung.
+\item \texttt{caution}: Khuyến cáo có điều kiện ràng buộc.
+\item \texttt{requires\_expert}: Thông tin về liều lượng, công thức pha chế hoặc hoạt chất đặc trị nặng; hệ thống trích nguyên văn hướng dẫn đã được chuyên gia duyệt, không để LLM tự diễn giải.
+\end{itemize}
+\item \textbf{Quản trị và hiệu lực:} \texttt{source}, \texttt{reviewed\_by}, \texttt{reviewed\_at}, \texttt{valid\_until}, \texttt{visibility}.
+\end{itemize}
+
+\subsection{Thiết kế API}
+
+Các module của Business Backend giao tiếp với ứng dụng di động và web portal qua bộ RESTful API thiết kế theo hướng contract-first bằng OpenAPI 3.0.3 (xem đặc tả chi tiết tại \href{https://app.swaggerhub.com/apis-docs/hcmut-26b/CoffeeFedCareAPI/1.0.0?view=uiDocs}{SwaggerHub}). Các hình từ Hình~\ref{fig:api_identity} đến Hình~\ref{fig:api_admin} minh họa các nhóm endpoint chính của mười module nghiệp vụ.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/api/api_identity.png}
+\caption{Các API tiêu biểu của Module Identity (Quản lý tài khoản và người dùng)}\label{fig:api_identity}
+\end{figure}
+
+Module Identity cung cấp các API xử lý việc đăng nhập, đăng ký tài khoản nông dân, làm mới phiên làm việc (refresh token), xem thông tin cá nhân và lấy danh sách chuyên gia nông nghiệp trong hệ thống.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/api/api_cooperative.png}
+\caption{Các API tiêu biểu của Module Cooperative (Quản lý hợp tác xã và thành viên)}
+\end{figure}
+
+Module Cooperative cung cấp các API hỗ trợ tra cứu danh sách hợp tác xã, gửi và phê duyệt yêu cầu tham gia hợp tác xã, xem danh sách thành viên cũng như thực hiện rời hợp tác xã.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/api/api_farming.png}
+\caption{Các API tiêu biểu của Module Farming (Quản lý canh tác và sản xuất)}
+\end{figure}
+
+Module Farming quản lý danh sách khu trồng, khởi tạo mùa vụ, thêm nhật ký canh tác (thủ công hoặc qua chuyển đổi giọng nói), tra cứu thời tiết hiện tại và xem danh sách cảnh báo dịch bệnh khu vực.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/api/api_screening.png}
+\caption{Các API tiêu biểu của Module Screening (Sàng lọc sức khỏe cây trồng bằng AI)}
+\end{figure}
+
+Module Screening cung cấp các API bắt đầu đợt kiểm tra khu trồng, tải ảnh lá cây kèm đường dẫn upload URL, gửi phiếu kiểm tra để AI phân tích và tra cứu kết quả chẩn đoán.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/api/api_expertcase.png}
+\caption{Các API tiêu biểu của Module ExpertCase (Tư vấn chuyên gia nông nghiệp)}
+\end{figure}
+
+Module ExpertCase quản lý việc gửi yêu cầu chuyên gia xem xét ca bệnh, tiếp nhận ca cần xử lý, gửi yêu cầu bổ sung thông tin đến nông dân và ghi nhận đánh giá chuyên môn để hoàn tất ca tư vấn.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/api/api_knowledge.png}
+\caption{Các API tiêu biểu của Module Knowledge (Thư viện tri thức)}
+\end{figure}
+
+Module Knowledge cung cấp các API tra cứu danh mục tri thức, tìm kiếm bài viết kỹ thuật nông nghiệp, xem chi tiết nội dung tri thức và quản lý danh sách bài viết đã lưu của người dùng.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/api/api_chatbot.png}
+\caption{Các API tiêu biểu của Module Chatbot (Trợ lý AI hội thoại)}
+\end{figure}
+
+Module Chatbot hỗ trợ khởi tạo phiên hội thoại với trợ lý AI, gửi câu hỏi tương tác và nhận phản hồi, cùng tính năng gửi đánh giá phản hồi (like/dislike) để cải thiện chất lượng tư vấn.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/api/api_federated.png}
+\caption{Các API tiêu biểu của Module Federated (Huấn luyện liên kết và quản lý mô hình AI)}
+\end{figure}
+
+Module Federated xử lý việc đóng gói dữ liệu đã gán nhãn thành snapshot, khởi tạo vòng huấn luyện liên kết, gửi kết quả cập nhật cục bộ từ HTX và phát hành phiên bản mô hình AI mới đã qua kiểm thử.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/api/api_notification.png}
+\caption{Các API tiêu biểu của Module Notification (Thông báo đẩy)}
+\end{figure}
+
+Module Notification hỗ trợ xem danh sách thông báo cá nhân, đánh giá tất cả thông báo là đã đọc và đăng ký push token thiết bị để nhận thông báo đẩy thời gian thực qua FCM.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/api/api_administration.png}
+\caption{Các API tiêu biểu của Module Administration (Quản trị hệ thống)}\label{fig:api_admin}
+\end{figure}
+
+Module Administration cung cấp các API xem nhật ký hoạt động hệ thống (audit logs), truy xuất thông tin cấu hình hệ thống và kích hoạt quy trình sao lưu dữ liệu tự động.
+
+\subsection{Thiết kế UI/UX}
+
+\subsubsection{Giao diện Mobile App}
+
+Giao diện ứng dụng di động cho nông dân ưu tiên chữ rõ, ít bước thao tác và phân nhóm tính năng trực quan để người dùng lớn tuổi vẫn sử dụng được ngoài vườn (chi tiết thiết kế tại \href{https://www.figma.com/design/Yl7jap1diRtfr5tinLbaaW/Mobile-App-CoffeeFed-Care?node-id=417-1057&p=f&t=vn9o8n77d3uXdanO-0}{Figma}). Các màn hình chính gồm trang chủ và hồ sơ cá nhân (Hình~\ref{fig:ui_mobile_home}), luồng chụp ảnh sàng lọc AI và hỗ trợ (Hình~\ref{fig:ui_mobile_ai}), cùng màn hình quản lý khu trồng và nhật ký canh tác (Hình~\ref{fig:ui_mobile_farm}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.30\linewidth,height=0.42\textheight,keepaspectratio]{images/chuong5/uiux/mobile/ui_mobile_home_1.jpg} \hfill
+\includegraphics[width=0.30\linewidth,height=0.42\textheight,keepaspectratio]{images/chuong5/uiux/mobile/ui_mobile_home_2.jpg} \hfill
+\includegraphics[width=0.30\linewidth,height=0.42\textheight,keepaspectratio]{images/chuong5/uiux/mobile/ui_mobile_home_3.jpg}
+\caption{Giao diện trang chủ và hồ sơ người dùng}\label{fig:ui_mobile_home}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.235\linewidth,height=0.42\textheight,keepaspectratio]{images/chuong5/uiux/mobile/ui_mobile_ai_1.png} \hfill
+\includegraphics[width=0.235\linewidth,height=0.42\textheight,keepaspectratio]{images/chuong5/uiux/mobile/ui_mobile_ai_2.png} \hfill
+\includegraphics[width=0.235\linewidth,height=0.42\textheight,keepaspectratio]{images/chuong5/uiux/mobile/ui_mobile_ai_3.jpg} \hfill
+\includegraphics[width=0.235\linewidth,height=0.42\textheight,keepaspectratio]{images/chuong5/uiux/mobile/ui_mobile_ai_4.png}
+\caption{Giao diện sàng lọc AI và kênh thông tin hỗ trợ}\label{fig:ui_mobile_ai}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.30\linewidth,height=0.42\textheight,keepaspectratio]{images/chuong5/uiux/mobile/ui_mobile_farm_1.png} \hfill
+\includegraphics[width=0.30\linewidth,height=0.42\textheight,keepaspectratio]{images/chuong5/uiux/mobile/ui_mobile_farm_2.png} \hfill
+\includegraphics[width=0.30\linewidth,height=0.42\textheight,keepaspectratio]{images/chuong5/uiux/mobile/ui_mobile_farm_3.png}
+\caption{Giao diện quản lý khu trồng và nhật ký canh tác}\label{fig:ui_mobile_farm}
+\end{figure}
+
+\subsubsection{Giao diện Web}
+
+Hệ thống web CoffeeFed Care tách thành hai cổng chức năng theo vai trò tài khoản sau khi đăng nhập: Quản lý Hợp tác xã và Chuyên gia. Hai cổng dùng chung lớp xác thực và khung điều hướng thanh bên (sidebar), nhưng tách riêng dữ liệu hiển thị và quyền thao tác theo từng nghiệp vụ. Tại cổng Quản lý Hợp tác xã, người phụ trách xem số liệu vùng trồng trên trang tổng quan, xét duyệt yêu cầu tham gia của thành viên, quản lý bản đồ vùng canh tác, nhật ký chăm sóc và cảnh báo dịch bệnh. Phía cổng Chuyên gia tập trung vào công việc chuyên môn gồm thẩm định ca kiểm tra sức khỏe cây trồng, phản hồi tư vấn, biên soạn nội dung cho thư viện tri thức và kiểm thử mô hình chẩn đoán AI.
+
+\paragraph{Giao diện cho Quản lý Hợp tác xã}
+
+Cổng Quản lý Hợp tác xã phục vụ công tác điều phối thành viên và giám sát sản xuất trong phạm vi đơn vị. Ngay sau khi đăng nhập, trang tổng quan hiển thị các chỉ số chính cùng những hoạt động mới nhất của vùng trồng. Từ thanh điều hướng bên trái, người phụ trách có thể xét duyệt yêu cầu tham gia, cập nhật trạng thái thành viên, quản lý đội ngũ chuyên gia của hợp tác xã và chỉnh sửa thông tin đơn vị. Riêng các mục dữ liệu thực địa gồm bản đồ vùng canh tác, nhật ký chăm sóc, lịch sử kiểm tra sức khỏe cây trồng, cảnh báo dịch bệnh và thư viện tri thức được mở ở chế độ xem và tra cứu, giúp người quản lý bám sát tình hình vùng trồng mà không can thiệp vào dữ liệu gốc.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/uiux/web/ui_web_gioi_thieu.png}
+\caption{Giao diện trang giới thiệu hệ thống}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/uiux/web/ui_web_tong_quan_htx.png}
+\caption{Giao diện tổng quan Hợp tác xã}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\parbox[c][3.2cm][c]{0.85\linewidth}{\centering\textit{(Chưa có hình ảnh minh họa)}}}
+\caption{Giao diện Màn hình bản đồ tổng thể}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/uiux/web/ui_web_quan_ly_thanh_vien.png}
+\caption{Giao diện Quản lý thành viên}
+\end{figure}
+
+\paragraph{Giao diện cho Chuyên gia}
+
+Phân hệ dành cho Chuyên gia tập trung vào quy trình xử lý chuyên môn nông học và kiểm thử mô hình AI, áp dụng cho cả chuyên gia trực thuộc hợp tác xã lẫn chuyên gia cấp nền tảng. Từ màn hình tổng quan công việc, chuyên gia tiếp nhận và thẩm định các ca kiểm tra sức khỏe cây trồng, xem lại lịch sử xử lý và phản hồi yêu cầu tư vấn từ nông hộ. Bên cạnh việc theo dõi ca bệnh, giao diện cung cấp trình biên soạn để tạo và cập nhật bài viết trong thư viện tri thức, kèm màn hình kiểm thử trực tiếp mô hình chẩn đoán AI và mục cài đặt tài khoản cá nhân.
+
+\begin{figure}[!htbp]
+\centering
+\fbox{\parbox[c][3.2cm][c]{0.85\linewidth}{\centering\textit{(Chưa có hình ảnh minh họa)}}}
+\caption{Giao diện Không gian xử lý bệnh của chuyên gia}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/uiux/web/ui_web_thu_vien_tri_thuc.png}
+\caption{Giao diện Thư viện tri thức}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/uiux/web/ui_web_tham_van_chuyen_gia.png}
+\caption{Giao diện Tham vấn chuyên gia khác}
+\end{figure}
+
+\subsection{Thiết kế test case}
+
+Để đảm bảo chất lượng phần mềm và tối ưu số lượng kịch bản kiểm thử cho ứng dụng di động (Mobile App) dành cho nông dân, nhóm áp dụng năm kỹ thuật kiểm thử hộp đen (Black-box testing) nhằm đánh giá hành vi đầu vào và đầu ra từ góc nhìn người dùng cuối mà không phụ thuộc vào mã nguồn bên trong:
+
+\begin{itemize}
+
+\item \textbf{Phân vùng tương đương (Equivalence Partitioning – EP):} Chia miền dữ liệu đầu vào thành các lớp hợp lệ và không hợp lệ, chọn giá trị đại diện cho từng lớp. Áp dụng cho định dạng số điện thoại, từ khóa tìm kiếm trong Thư viện tri thức và bộ lọc HTX.
+
+\item \textbf{Phân tích giá trị biên (Boundary Value Analysis – BVA):} Tập trung kiểm thử tại các giá trị biên dưới, biên trên và sát biên nhằm phát hiện sớm lỗi ràng buộc dữ liệu (validation). Áp dụng cho độ dài mật khẩu, họ tên, mã OTP, số đỉnh đa giác khu trồng và năm sinh.
+
+\item \textbf{Bảng quyết định (Decision Table – DT):} Kiểm chứng tổ hợp các điều kiện nghiệp vụ dẫn đến hành vi giao diện khác nhau, như trạng thái khu trồng, các nhánh phản hồi/từ chối của AI và quy tắc khóa chỉnh sửa số điện thoại trên trang Thông tin cá nhân.
+
+\item \textbf{Chuyển đổi trạng thái (State Transition – ST):} Kiểm tra tính đúng đắn khi đối tượng chuyển đổi qua lại giữa các trạng thái trên giao diện (trạng thái thông báo, ghi âm nhật ký, đồng bộ ngoại tuyến, lưu bài viết và tư cách thành viên HTX).
+
+\item \textbf{Kiểm thử theo ca sử dụng (Use Case Testing – UC):} Mô phỏng chuỗi thao tác đầu – cuối gắn với quy trình thực tế của nông dân nhằm kiểm tra sự liên kết giữa các màn hình.
+
+\end{itemize}
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{1.85cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|}
+\caption{Test case nhóm Xác thực tài khoản (Auth)}\\
+\hline
+\rowcolor{headbg} \hd \textbf{ID} & \hd \textbf{Tên Testcase} & \hd \textbf{Tiền điều kiện} & \hd \textbf{Bước thực hiện} & \hd \textbf{Dữ liệu kiểm thử} & \hd \textbf{Kết quả mong đợi} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{ID} & \hd \textbf{Tên Testcase} & \hd \textbf{Tiền điều kiện} & \hd \textbf{Bước thực hiện} & \hd \textbf{Dữ liệu kiểm thử} & \hd \textbf{Kết quả mong đợi} \\ \hline
+\endhead
+TC-AUTH-01 & [EP] Đăng nhập thành công bằng SĐT hợp lệ & Người dùng đã có tài khoản và đang ở màn hình Đăng nhập. & 1. Nhập SĐT hợp lệ. \newline 2. Nhập mật khẩu đúng. \newline 3. Nhấn ‘Đăng nhập’. & SĐT: 0985993667 \newline Mật khẩu: Password123 & Đăng nhập thành công, cấp phiên làm việc và chuyển vào màn hình Trang chủ. \\ \hline
+TC-AUTH-02 & [EP] Đăng nhập thất bại khi sai định dạng SĐT & Đang ở màn hình Đăng nhập. & 1. Nhập SĐT sai đầu số Việt Nam. \newline 2. Nhập mật khẩu. \newline 3. Nhấn ‘Đăng nhập’. & SĐT: 0123456789 \newline Mật khẩu: Password123 & Chặn gửi yêu cầu, hiển thị thông báo lỗi ‘Số điện thoại không hợp lệ’. \\ \hline
+TC-AUTH-03 & [BVA] Kiểm tra biên độ dài mật khẩu khi đăng ký & Đang ở tab Đăng ký. & 1. Nhập Họ tên và SĐT hợp lệ. \newline 2. Thử mật khẩu 7 ký tự (dưới biên) và 8 ký tự (tại biên). \newline 3. Nhấn ‘Đăng ký’. & Case 1: Pass = ‘1234567’ (7 ký tự) \newline Case 2: Pass = ‘12345678’ (8 ký tự) & Case 1: Báo lỗi ‘Mật khẩu cần ít nhất 8 ký tự’. \newline Case 2: Hợp lệ, chuyển sang màn hình nhập OTP. \\ \hline
+TC-AUTH-04 & [BVA] Kiểm tra mật khẩu xác nhận không khớp và tên vượt 100 ký tự & Đang ở tab Đăng ký. & 1. Nhập Họ tên dài 101 ký tự. \newline 2. Nhập Mật khẩu và Xác nhận mật khẩu khác nhau. \newline 3. Nhấn ‘Đăng ký’. & Tên: 101 ký tự \newline Pass: ‘Password123’ \newline Confirm: ‘Password124’ & Hiển thị đồng thời lỗi ‘Tên tối đa 100 ký tự’ và ‘Mật khẩu xác nhận không khớp’. \\ \hline
+TC-AUTH-05 & [BVA] Xác thực mã OTP (5 chữ số và 6 chữ số) & Vừa gửi đăng ký hoặc quên mật khẩu, đang ở màn hình Xác thực OTP. & 1. Nhập 5 chữ số và nhấn ‘Xác nhận’. \newline 2. Nhập đủ 6 chữ số và nhấn ‘Xác nhận’. & Case 1: ‘12345’ \newline Case 2: ‘123456’ & Case 1: Báo lỗi ‘Mã xác nhận phải gồm đúng 6 chữ số’. \newline Case 2: Xác thực thành công và chuyển sang bước tiếp theo. \\ \hline
+TC-AUTH-06 & [UC] Luồng Quên mật khẩu và Đặt lại mật khẩu mới & Đang ở màn hình Đăng nhập. & 1. Nhấn ‘Quên mật khẩu’. \newline 2. Nhập SĐT, nhận và nhập OTP 6 chữ số. \newline 3. Nhập mật khẩu mới $\ge$ 8 ký tự và xác nhận. \newline 4. Nhấn ‘Xác nhận’. & SĐT: 0985993667 \newline OTP: 123456 \newline Pass mới: NewPass123 & Đặt lại mật khẩu thành công, hiển thị màn hình xác nhận và cho phép quay về Đăng nhập. \\ \hline
+TC-AUTH-07 & [UC] Đăng nhập bằng tài khoản Google lần đầu & Đang ở màn hình Đăng nhập; thiết bị có kết nối Internet. & 1. Nhấn ‘Đăng nhập bằng Google’. \newline 2. Chọn tài khoản Google chưa từng liên kết. \newline 3. Nhập SĐT và xác minh OTP 6 chữ số. & Google OAuth hợp lệ \newline SĐT: 0985993667 \newline OTP: 123456 & Hệ thống yêu cầu xác minh SĐT qua OTP cho lần đầu, khởi tạo tài khoản và chuyển vào Trang chủ. \\ \hline
+\end{xltabular}
+\endgroup
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{1.85cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|}
+\caption{Test case nhóm Thông báo}\\
+\hline
+\rowcolor{headbg} \hd \textbf{ID} & \hd \textbf{Tên Testcase} & \hd \textbf{Tiền điều kiện} & \hd \textbf{Bước thực hiện} & \hd \textbf{Dữ liệu kiểm thử} & \hd \textbf{Kết quả mong đợi} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{ID} & \hd \textbf{Tên Testcase} & \hd \textbf{Tiền điều kiện} & \hd \textbf{Bước thực hiện} & \hd \textbf{Dữ liệu kiểm thử} & \hd \textbf{Kết quả mong đợi} \\ \hline
+\endhead
+TC-NOTIF-01 & [EP] Xem và lọc thông báo theo nhóm & Người dùng đã đăng nhập; có thông báo thuộc cả nhóm Hoạt động và Cảnh báo. & 1. Mở màn hình Thông báo từ Trang chủ. \newline 2. Chuyển lần lượt giữa tab ‘Hoạt động’ và ‘Cảnh báo’. & Tab: ‘Hoạt động’, ‘Cảnh báo’ & Danh sách hiển thị đúng các thông báo thuộc từng nhóm, sắp xếp theo thời gian mới nhất. \\ \hline
+TC-NOTIF-02 & [ST] Chuyển trạng thái đọc thông báo (Chưa đọc $\rightarrow$ Đã đọc) & Có ít nhất 2 thông báo chưa đọc trong màn hình Thông báo. & 1. Nhấn vào 1 thông báo chưa đọc. \newline 2. Nhấn nút ‘Đánh dấu đã đọc’ trên thanh công cụ. & Tab: ‘Hoạt động’ & Thẻ thông báo đổi nền từ xanh nhạt sang trắng; sau bước 2 toàn bộ tab chuyển sang đã đọc và nút ‘Đánh dấu đã đọc’ chuyển trạng thái vô hiệu. \\ \hline
+\end{xltabular}
+\endgroup
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{1.85cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|}
+\caption{Test case nhóm Quản lý khu trồng và bản đồ ranh giới}\\
+\hline
+\rowcolor{headbg} \hd \textbf{ID} & \hd \textbf{Tên Testcase} & \hd \textbf{Tiền điều kiện} & \hd \textbf{Bước thực hiện} & \hd \textbf{Dữ liệu kiểm thử} & \hd \textbf{Kết quả mong đợi} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{ID} & \hd \textbf{Tên Testcase} & \hd \textbf{Tiền điều kiện} & \hd \textbf{Bước thực hiện} & \hd \textbf{Dữ liệu kiểm thử} & \hd \textbf{Kết quả mong đợi} \\ \hline
+\endhead
+TC-FIELD-01 & [BVA] Vẽ ranh giới đa giác trên bản đồ vệ tinh (2 đỉnh và 3 đỉnh) & Đang ở màn hình Tạo khu trồng và nhấn ‘Vẽ ranh giới trên bản đồ’. & 1. Chấm 2 điểm trên bản đồ và thử lưu. \newline 2. Chấm thêm điểm thứ 3 tạo đa giác kín và nhấn ‘Lưu ranh giới’. & Case 1: 2 tọa độ \newline Case 2: 3–4 tọa độ tại Đắk Lắk & Case 1: Chưa tính được diện tích và không cho hoàn tất đa giác. \newline Case 2: Tự động tính diện tích (ha) và tọa độ tâm (GeoPoint), trả về form Tạo khu trồng. \\ \hline
+TC-FIELD-02 & [DT] Chuyển trạng thái ‘Đã trồng’ $\leftrightarrow$ ‘Chưa trồng’ (cờ planted) & Đang ở màn hình Tạo / Cập nhật khu trồng. & 1. Chọn chip ‘Chưa trồng’. \newline 2. Quan sát các ô nhập thông tin cây trồng. \newline 3. Chọn lại ‘Đã trồng’. & planted = false $\rightarrow$ true & Khi ‘Chưa trồng’: ẩn các trường Loại cây, Giống, Năm trồng, Số cây, Mật độ và hiện ghi chú bổ sung sau. Khi ‘Đã trồng’: hiển thị đầy đủ các trường này. \\ \hline
+TC-FIELD-03 & [UC] Tạo khu trồng mới và xem lại chi tiết khu trồng & Đã vẽ xong đa giác hợp lệ trên bản đồ. & 1. Nhập tên khu trồng. \newline 2. Kiểm tra vị trí và tọa độ tâm tự động hiển thị. \newline 3. Chọn loại đất và nhấn ‘Tạo khu trồng’. & Tên: ‘Vườn cà phê 3’ \newline Đất: ‘Đất đỏ bazan’ & Lưu thành công và quay về danh sách; mở chi tiết hiển thị bản đồ đa giác, diện tích và các tab Tổng quan / Nhật ký / Kiểm tra. \\ \hline
+\end{xltabular}
+\endgroup
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{1.85cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|}
+\caption{Test case nhóm Niên vụ, nhật ký canh tác và lịch}\\
+\hline
+\rowcolor{headbg} \hd \textbf{ID} & \hd \textbf{Tên Testcase} & \hd \textbf{Tiền điều kiện} & \hd \textbf{Bước thực hiện} & \hd \textbf{Dữ liệu kiểm thử} & \hd \textbf{Kết quả mong đợi} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{ID} & \hd \textbf{Tên Testcase} & \hd \textbf{Tiền điều kiện} & \hd \textbf{Bước thực hiện} & \hd \textbf{Dữ liệu kiểm thử} & \hd \textbf{Kết quả mong đợi} \\ \hline
+\endhead
+TC-FARM-01 & [DT] Tạo nhật ký canh tác theo loại hoạt động & Đang ở chi tiết Khu trồng $\rightarrow$ tab Nhật ký $\rightarrow$ nhấn thêm nhật ký. & 1. Chọn loại hoạt động ‘Phun thuốc’ (hoặc ‘Bón phân’). \newline 2. Nhập thông tin chi tiết tương ứng. \newline 3. Nhấn ‘Lưu nhật ký’. & Hoạt động: Phun thuốc \newline Ngày: 24/10/2026 \newline Ghi chú: Phun phòng nấm & Form hiển thị đúng các trường đặc thù của hoạt động đã chọn; lưu thành công và hiển thị trong danh sách nhật ký. \\ \hline
+TC-FARM-02 & [ST] Ghi âm giọng nói tạo bản nháp nhật ký & Thiết bị đã cấp quyền Micro; đang ở màn hình Ghi âm nhật ký. & 1. Nhấn nút Micro để bắt đầu ghi (Chờ $\rightarrow$ Đang ghi). \newline 2. Nói nội dung công việc trong 5 giây. \newline 3. Nhấn Dừng để chuyển thành bản nháp (hoặc nhấn Hủy). & Audio 5 giây: ‘Bón 50kg NPK cho vườn số 1’ & Bộ đếm thời gian chạy khi ghi; dừng ghi tạo bản nháp tự điền sẵn vào form nhật ký; nếu nhấn Hủy thì dừng ghi và không tạo bản nháp. \\ \hline
+TC-FARM-03 & [ST] Lưu nhật ký canh tác ngoại tuyến và tự đồng bộ khi có mạng & Đã đăng nhập và mở sẵn Khu trồng; thiết bị đang ngắt kết nối Internet. & 1. Tạo và lưu 1 bản ghi nhật ký canh tác khi ngoại tuyến. \newline 2. Bật lại kết nối mạng và kiểm tra danh sách nhật ký. & Hoạt động: Tưới nước \newline Lượng nước: 20 m$^3$ \newline Mạng: Offline $\rightarrow$ Online & Bản ghi được lưu cục bộ (SQLite) kèm trạng thái chờ đồng bộ; khi có mạng, hệ thống tự động đồng bộ lên máy chủ mà không tạo bản ghi trùng lặp. \\ \hline
+\end{xltabular}
+\endgroup
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{1.85cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|}
+\caption{Test case nhóm Kiểm tra lá bằng AI và ca tư vấn chuyên gia}\\
+\hline
+\rowcolor{headbg} \hd \textbf{ID} & \hd \textbf{Tên Testcase} & \hd \textbf{Tiền điều kiện} & \hd \textbf{Bước thực hiện} & \hd \textbf{Dữ liệu kiểm thử} & \hd \textbf{Kết quả mong đợi} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{ID} & \hd \textbf{Tên Testcase} & \hd \textbf{Tiền điều kiện} & \hd \textbf{Bước thực hiện} & \hd \textbf{Dữ liệu kiểm thử} & \hd \textbf{Kết quả mong đợi} \\ \hline
+\endhead
+TC-AI-01 & [UC] Chụp ảnh lá $\rightarrow$ Khảo sát $\rightarrow$ Xem kết quả AI thành công & Đã cấp quyền Camera; đang ở tab Kiểm tra. & 1. Chụp hoặc chọn 1–2 ảnh lá cà phê. \newline 2. Hoàn thành khảo sát khu trồng. \newline 3. Chờ AI xử lý và xem màn hình Kết quả kiểm tra. & Khu trồng: Vườn cà phê số 1 \newline Ảnh lá rõ nét & Hiển thị ảnh đã gửi, chẩn đoán Sâu bệnh và Dinh dưỡng kèm độ tin cậy, nhận định AI và danh sách tài liệu Thư viện bấm mở được. \\ \hline
+TC-AI-02 & [DT] AI từ chối do ảnh kém chất lượng (LOW\_IMAGE\_QUALITY) & Đang ở tab Kiểm tra và đã chọn khu trồng. & 1. Tải ảnh bị mờ hoặc thiếu sáng để gửi kiểm tra. \newline 2. Quan sát cảnh báo và nút hành động trên màn hình kết quả. & Chất lượng ảnh: BLURRY, TOO\_DARK & Hiển thị badge cảnh báo LOW\_IMAGE\_QUALITY, liệt kê lỗi mờ/thiếu sáng, ẩn biểu đồ bệnh và hiển thị nút chính ‘Chụp lại ảnh’. \\ \hline
+TC-AI-03 & [DT] AI từ chối do không phải lá cà phê (NO\_COFFEE\_LEAF) & Đang ở tab Kiểm tra và đã chọn khu trồng. & 1. Tải ảnh không chứa lá cà phê. \newline 2. Quan sát kết quả và nhấn ‘Chụp lại ảnh’. & Ảnh chụp vật thể khác không phải lá cà phê & Hiển thị badge đỏ NO\_COFFEE\_LEAF kèm hướng dẫn đặt lá vào khung hình; nhấn ‘Chụp lại ảnh’ quay về màn hình Camera. \\ \hline
+TC-AI-04 & [DT] Độ tin cậy thấp tự mở ca chuyên gia (LOW\_CONFIDENCE) & Đang ở màn hình Kết quả kiểm tra có trạng thái LOW\_CONFIDENCE. & 1. Quan sát thông báo khi mô hình từ chối kết luận. \newline 2. Nhấn ‘Xem ca chuyên gia’. & rejected = true \newline reason = LOW\_CONFIDENCE & Thông báo hệ thống đã tự động mở ca tư vấn chuyên gia; hiển thị 2 nút ‘Chụp lại ảnh’ và ‘Xem ca chuyên gia’ điều hướng tới Lịch sử. \\ \hline
+TC-AI-05 & [UC] Gửi yêu cầu chuyên gia đánh giá từ kết quả AI & Đang ở màn hình Kết quả kiểm tra thành công. & 1. Nhấn nút ‘Yêu cầu chuyên gia’ và xác nhận đồng ý chia sẻ dữ liệu ca bệnh. \newline 2. Kiểm tra màn hình xác nhận. \newline 3. Nhấn ‘Quay về camera’. & Kết quả: Thán thư (92\%), Thiếu kali (84\%) & Hiển thị màn hình ‘Gửi yêu cầu thành công!’ kèm tóm tắt khu trồng, chẩn đoán AI đính kèm và badge ‘Đang chờ chuyên gia nhận’. \\ \hline
+\end{xltabular}
+\endgroup
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{1.85cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|}
+\caption{Test case nhóm Trợ lý Chatbot AI}\\
+\hline
+\rowcolor{headbg} \hd \textbf{ID} & \hd \textbf{Tên Testcase} & \hd \textbf{Tiền điều kiện} & \hd \textbf{Bước thực hiện} & \hd \textbf{Dữ liệu kiểm thử} & \hd \textbf{Kết quả mong đợi} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{ID} & \hd \textbf{Tên Testcase} & \hd \textbf{Tiền điều kiện} & \hd \textbf{Bước thực hiện} & \hd \textbf{Dữ liệu kiểm thử} & \hd \textbf{Kết quả mong đợi} \\ \hline
+\endhead
+TC-BOT-01 & [UC] Gửi câu hỏi sâu bệnh $\rightarrow$ hiển thị trích dẫn nguồn & Đang ở màn hình Trợ lý AI. & 1. Nhập câu hỏi về bệnh thán thư và gửi. \newline 2. Nhấn vào chip trích dẫn bài viết. & Prompt: ‘Cách phòng bệnh thán thư mùa mưa’ & Chatbot trả lời đúng trọng tâm kèm chip nguồn tham khảo; nhấn vào chip mở đúng bài viết tương ứng trong Thư viện tri thức. \\ \hline
+TC-BOT-02 & [ST] Đánh giá câu trả lời AI (Like / Dislike) & Có ít nhất 1 tin nhắn trả lời từ Trợ lý AI. & 1. Nhấn biểu tượng Thumbs Up. \newline 2. Nhấn lại Thumbs Up để bỏ chọn hoặc chuyển sang Thumbs Down. & Feedback: up $\rightarrow$ down & Biểu tượng đổi trạng thái highlight tương ứng và hiển thị thông báo (toast) xác nhận đã ghi nhận phản hồi. \\ \hline
+TC-BOT-03 & [ST] Mở lịch sử trò chuyện và tạo cuộc trò chuyện mới & Đang ở màn hình Trợ lý AI. & 1. Nhấn biểu tượng menu góc phải để mở drawer Lịch sử. \newline 2. Chọn 1 hội thoại cũ. \newline 3. Mở lại drawer và nhấn ‘Cuộc trò chuyện mới’. & Hội thoại cũ: ‘Cách bón phân đúng cách’ & Drawer hiển thị đầy đủ lịch sử; chọn hội thoại cũ tải lại nội dung; tạo mới xóa khung chat về màn hình chào. \\ \hline
+\end{xltabular}
+\endgroup
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{1.85cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|}
+\caption{Test case nhóm Thư viện tri thức (Knowledge)}\\
+\hline
+\rowcolor{headbg} \hd \textbf{ID} & \hd \textbf{Tên Testcase} & \hd \textbf{Tiền điều kiện} & \hd \textbf{Bước thực hiện} & \hd \textbf{Dữ liệu kiểm thử} & \hd \textbf{Kết quả mong đợi} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{ID} & \hd \textbf{Tên Testcase} & \hd \textbf{Tiền điều kiện} & \hd \textbf{Bước thực hiện} & \hd \textbf{Dữ liệu kiểm thử} & \hd \textbf{Kết quả mong đợi} \\ \hline
+\endhead
+TC-KB-01 & [EP] Tìm kiếm và lọc bài viết theo chuyên mục & Đang ở màn hình Thư viện tri thức. & 1. Nhập từ khóa hợp lệ (‘kali’) và quan sát kết quả. \newline 2. Xóa và nhập từ khóa không tồn tại (‘xyz123’). & Case 1: ‘kali’ \newline Case 2: ‘xyz123’ & Case 1: Lọc đúng các bài viết liên quan. \newline Case 2: Hiển thị trạng thái rỗng ‘Không tìm thấy bài viết phù hợp’. \\ \hline
+TC-KB-02 & [ST] Lưu / Bỏ lưu bài viết và kiểm tra tab ‘Đã lưu’ & Đang ở màn hình Thư viện tri thức. & 1. Nhấn biểu tượng Bookmark trên 1 bài viết. \newline 2. Chọn tab ‘Đã lưu’. \newline 3. Nhấn lại Bookmark để bỏ lưu. & Bài viết: ‘Bệnh thán thư trên lá cà phê’ & Bài viết xuất hiện trong tab ‘Đã lưu’ khi lưu và biến mất khỏi tab khi bỏ lưu. \\ \hline
+TC-KB-03 & [UC] Đọc chi tiết bài viết, nghe audio và chuyển tốc độ đọc & Đang mở 1 bài viết trong Thư viện tri thức. & 1. Nhấn nút Play trên thanh audio. \newline 2. Nhấn nút tốc độ ‘1.0x’ nhiều lần. \newline 3. Chuyển 4 tab Dấu hiệu / Nguyên nhân / Cách xử lý / Lưu ý. \newline 4. Chạm vào ảnh minh họa. & Tốc độ: 1.0x $\rightarrow$ 1.25x $\rightarrow$ 1.5x & Thanh tiến trình audio chạy, tốc độ xoay vòng 1.0x/1.25x/1.5x, nội dung 4 tab đổi mượt và chạm ảnh mở chế độ phóng to toàn màn hình. \\ \hline
+\end{xltabular}
+\endgroup
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{1.85cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|}
+\caption{Test case nhóm Hợp tác xã (HTX) và Thông tin cá nhân}\\
+\hline
+\rowcolor{headbg} \hd \textbf{ID} & \hd \textbf{Tên Testcase} & \hd \textbf{Tiền điều kiện} & \hd \textbf{Bước thực hiện} & \hd \textbf{Dữ liệu kiểm thử} & \hd \textbf{Kết quả mong đợi} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{ID} & \hd \textbf{Tên Testcase} & \hd \textbf{Tiền điều kiện} & \hd \textbf{Bước thực hiện} & \hd \textbf{Dữ liệu kiểm thử} & \hd \textbf{Kết quả mong đợi} \\ \hline
+\endhead
+TC-HTX-01 & [EP] Tìm kiếm và lọc HTX theo Tỉnh/Thành và Xã/Phường & Đang ở màn hình Tìm kiếm hợp tác xã. & 1. Nhập từ khóa tìm kiếm. \newline 2. Mở bộ lọc chọn Tỉnh = ‘Lâm Đồng’, Xã/Phường = ‘Phường Lộc Phát’. \newline 3. Nhấn ‘Áp dụng’. & Tỉnh: Lâm Đồng \newline Xã/Phường: Phường Lộc Phát & Chỉ hiển thị các hợp tác xã khớp đồng thời với từ khóa và bộ lọc địa bàn. \\ \hline
+TC-HTX-02 & [UC] Gửi yêu cầu gia nhập HTX và hủy yêu cầu chờ duyệt & Đang ở màn hình Chi tiết HTX (chưa tham gia). & 1. Nhấn ‘Gửi yêu cầu tham gia’. \newline 2. Nhập lời nhắn và chọn tệp đính kèm (tùy chọn). \newline 3. Nhấn gửi; ở màn hình Trạng thái nhấn ‘Hủy yêu cầu’ và xác nhận. & Lời nhắn: ‘Mong muốn tham gia HTX’ \newline Tệp: giay-chung-nhan.pdf & Gửi thành công lời nhắn và tệp đính kèm, chuyển sang trạng thái ‘Đang chờ duyệt’; xác nhận hủy quay lại trạng thái chưa tham gia. \\ \hline
+TC-HTX-03 & [ST] Rời hợp tác xã từ menu tùy chọn & Nông dân đang là thành viên chính thức của HTX. & 1. Nhấn biểu tượng bánh răng góc phải màn hình HTX. \newline 2. Chọn ‘Rời hợp tác xã’. \newline 3. Chọn ‘Rời HTX’ trên hộp thoại xác nhận. & HTX hiện tại: HTX Cà phê Xanh & Hiển thị hộp thoại xác nhận; sau khi đồng ý, giao diện chuyển về chế độ Chưa tham gia HTX và hiện toast ‘Đã rời HTX Cà phê Xanh’. \\ \hline
+TC-PROF-01 & [DT] Khóa chỉnh sửa Số điện thoại trên màn hình Thông tin cá nhân & Đang ở Tài khoản $\rightarrow$ Thông tin cá nhân. & 1. Quan sát dòng ‘Số điện thoại’. \newline 2. Nhấn trực tiếp vào dòng ‘Số điện thoại’. & SĐT hiện tại: +84 329 187 649 & Dòng SĐT hiển thị biểu tượng ổ khóa, không mở bàn phím hoặc cho phép chỉnh sửa trực tiếp. \\ \hline
+TC-PROF-02 & [BVA] Kiểm tra biên Năm sinh khi cập nhật Thông tin cá nhân & Đang ở màn hình Thông tin cá nhân. & 1. Nhập năm sinh ngoài biên (1899) và nhấn ‘Cập nhật’. \newline 2. Nhập năm sinh hợp lệ (1995), nhấn ‘Cập nhật’ rồi chạm ‘Lưu thay đổi’. & Case 1: 1899 (ngoài biên) \newline Case 2: 1995 (trong khoảng hợp lệ) & Case 1: Báo lỗi năm sinh không hợp lệ và chặn lưu. \newline Case 2: Cập nhật thành công, hiển thị toast ‘Đã lưu thông tin cá nhân’ và quay về màn hình Tài khoản. \\ \hline
+\end{xltabular}
+\endgroup

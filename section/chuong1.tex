@@ -1,0 +1,95 @@
+\chapter{Giới thiệu}\label{chap:1}
+
+\section{Động cơ của đề tài}
+
+Theo số liệu ngành nông nghiệp năm 2024, cà phê Việt Nam có tổng diện tích khoảng 716,6 nghìn ha và sản lượng cà phê nhân khoảng 1,95 triệu tấn \cite{ref7}; báo cáo cho niên vụ 2024–2025 ghi nhận xuất khẩu hơn 1,5 triệu tấn, giá trị hơn 8,4 tỷ USD \cite{ref8}. Sản xuất hiện do hộ tư nhân/hộ gia đình chi phối, nhiều trang trại nhỏ dưới 1 ha, tập trung ở Tây Nguyên \cite{ref10}, trong khi hạ tầng dữ liệu ngành còn khác biệt về phương pháp thu thập giữa các tỉnh và thiếu khả năng liên thông \cite{ref12}.
+
+Biểu hiện trên lá cà phê có thể thay đổi theo stress, dinh dưỡng, bóng che, độ cao và giống, khiến nhiều nguyên nhân dễ chồng lấn với nhau \cite{ref13}; giống và địa điểm cũng ảnh hưởng đến khả năng kháng gỉ sắt \cite{ref14}, và các khảo sát thực địa quy mô nhỏ chưa đủ cơ sở để suy rộng tỷ lệ bệnh cho toàn quốc \cite{ref15}. Vì vậy, một bộ phân loại ảnh đơn thuần không đủ để tự động kết luận nguyên nhân hay kê biện pháp xử lý -- cần một quy trình dữ liệu có kiểm soát, có chuyên gia tham gia xác nhận (human-in-the-loop). Bên cạnh đó, ảnh và nhật ký chăm sóc hiện nằm rải rác ở nhiều đơn vị, khác giống, địa điểm, thiết bị và cách gán nhãn, trong khi các rào cản về quyền riêng tư, bí mật thương mại và quyền kiểm soát dữ liệu giữa các nông trại/hợp tác xã vẫn chưa được giải quyết rõ ràng \cite{ref16}.
+
+Vì những giới hạn đó, một mô hình phân loại ảnh đứng riêng không đủ tin cậy để tự kết luận nguyên nhân hay đưa ra hướng xử lý. Hệ thống cần lưu kèm bối cảnh canh tác, kiểm tra chất lượng đầu vào và giữ chuyên gia nông nghiệp tham gia ở các ca không chắc chắn. Đồng thời, để nhiều HTX cùng cải thiện mô hình AI mà không phải gom toàn bộ ảnh gốc về một máy chủ chung, nhóm chọn thiết kế nền tảng CoffeeFed Care theo hướng quản trị dữ liệu phân tán ngay từ đầu.
+
+\section{Mục tiêu}
+
+Mục tiêu tổng quát của đề tài là xây dựng nền tảng CoffeeFed Care nhằm số hoá và quản lý quy trình theo dõi sức khỏe cây cà phê, từ ghi nhận dữ liệu tại nông trại, kiểm tra chất lượng hình ảnh, phân tích bằng AI, hỗ trợ chuyên gia đến quản lý dữ liệu phục vụ cải thiện mô hình.
+
+\noindent Các mục tiêu cụ thể bao gồm:
+
+\begin{itemize}
+
+\item Số hoá và quản lý dữ liệu nông trại, khu trồng và tình trạng cây cà phê, giúp thông tin về mùa vụ, hoạt động chăm sóc, quan sát và hình ảnh được lưu trữ có hệ thống và dễ truy vết.
+
+\item Ứng dụng AI để hỗ trợ nhận diện các vấn đề sức khỏe cây từ hình ảnh, cung cấp kết quả dự đoán và mức độ tin cậy để hỗ trợ người dùng trong quá trình theo dõi cây.
+
+\item Hỗ trợ học từ dữ liệu phân tán giữa nhiều nông trại thông qua Federated Learning, góp phần cải thiện mô hình mà không cần tập trung toàn bộ dữ liệu ảnh gốc về một nơi.
+
+\end{itemize}
+
+\section{Phạm vi}
+
+\subsection{Phạm vi chức năng}
+
+\begin{itemize}
+
+\item \textbf{Quản lý nông trại và canh tác:} Hỗ trợ quản lý HTX, thành viên, khu trồng, mùa vụ và nhật ký chăm sóc cây cà phê, giúp hình thành lịch sử canh tác có cấu trúc.
+
+\item \textbf{Sàng lọc sức khỏe cây bằng AI:} Phân tích hình ảnh lá cây cà phê để đưa ra kết quả sàng lọc và mức độ tin cậy. Các trường hợp không đủ chắc chắn được chuyển sang chuyên gia thay vì tự động đưa ra kết luận cuối cùng.
+
+\item \textbf{Đánh giá và tư vấn chuyên gia:} Chuyên gia có thể xem dữ liệu kiểm tra, kết quả AI, yêu cầu bổ sung thông tin, xác nhận hoặc điều chỉnh nhận định và cung cấp khuyến nghị chuyên môn.
+
+\item \textbf{Quản lý tri thức chuyên môn:} Cung cấp thư viện thông tin về các vấn đề sức khỏe cây cà phê, triệu chứng, hướng xử lý đã được kiểm soát nội dung, quy trình canh tác và các kiến thức liên quan đến cây cà phê.
+
+\item \textbf{Học liên kết giữa các HTX:} Cho phép nhiều HTX cùng cải thiện mô hình AI thông qua Federated Learning mà không cần tập trung toàn bộ ảnh gốc về một nơi.
+
+\item \textbf{Quản lý vòng đời mô hình:} Hỗ trợ theo dõi phiên bản mô hình, kết quả huấn luyện, phân phối mô hình mới đến HTX và quay lại phiên bản trước khi cần thiết.
+
+\end{itemize}
+
+\subsection{Phạm vi kỹ thuật}
+
+\noindent Để bảo đảm tính khả thi trong khuôn khổ đồ án, phạm vi kỹ thuật được giới hạn ở các khía cạnh sau:
+
+\begin{itemize}
+
+\item \textbf{Nền tảng người dùng:} Hệ thống bao gồm ứng dụng di động cho nông dân có hỗ trợ ghi nhận ngoại tuyến khi mất mạng tại vườn, cùng cổng web phục vụ chuyên gia nông nghiệp, quản lý HTX và quản trị viên.
+
+\item \textbf{Kiến trúc nghiệp vụ và cô lập dữ liệu:} Máy chủ nghiệp vụ tổ chức theo kiến trúc phân tách module, thiết kế API chuẩn hóa, hỗ trợ trao đổi thời gian thực và cô lập dữ liệu chặt chẽ giữa các HTX; toàn bộ ảnh gốc được lưu cục bộ tại nút biên của từng HTX.
+
+\item \textbf{Dịch vụ AI và học liên kết:} Hệ thống tích hợp ba nhóm chức năng AI gồm sàng lọc bệnh lá kèm cơ chế từ chối dự đoán khi độ tin cậy thấp, hỗ trợ đánh giá dinh dưỡng gắn ngữ cảnh và trợ lý hỏi đáp kỹ thuật dựa trên kho tri thức chuẩn hóa.
+
+\item \textbf{Giới hạn triển khai trong đồ án:} Quá trình học liên kết giữa nhiều HTX được kiểm chứng trên môi trường mô phỏng thay vì triển khai diện rộng trên hạ tầng vật lý ngoài thực địa; kết quả AI chỉ đóng vai trò sàng lọc hỗ trợ tham khảo kèm xác nhận của chuyên gia.
+
+\end{itemize}
+
+\section{Ý nghĩa}
+
+\subsection{Ý nghĩa thực tiễn}
+
+Với nông hộ và HTX, CoffeeFed Care thay thế cách ghi chép rời rạc bằng một hồ sơ theo dõi thống nhất theo từng khu trồng và mùa vụ, hỗ trợ ghi nhận ngay tại vườn kể cả khi kết nối mạng không ổn định. Nông dân có thể sàng lọc nhanh dấu hiệu bất thường trên lá; những ca mô hình không đủ tự tin sẽ được chuyển thẳng kèm lịch sử chăm sóc cho chuyên gia xem xét, giúp hạn chế tình trạng xử lý sai thuốc hoặc bón sai phân. Ở phía chuyên gia và ban quản lý HTX, việc tiếp cận đầy đủ ngữ cảnh canh tác (giống cây, giai đoạn sinh trưởng, nhật ký tưới tiêu và bón phân) giúp rút ngắn thời gian đánh giá ca bệnh, đồng thời cung cấp góc nhìn tổng hợp để kịp thời cảnh báo dịch hại trong phạm vi HTX. Về lâu dài, dữ liệu đã qua thẩm định tích lũy tại từng HTX trở thành nguồn mẫu sạch giúp cải thiện mô hình chung theo đặc thù vùng trồng, trong khi HTX vẫn giữ toàn quyền kiểm soát ảnh gốc và thông tin nội bộ.
+
+\subsection{Ý nghĩa khoa học}
+
+Ở góc độ kỹ thuật, đề tài giải quyết bài toán kết hợp vòng lặp chuyên gia (human-in-the-loop) vào hệ thống nhận diện bệnh cây trên nền tảng dữ liệu phân tán. Thay vì ép mô hình đưa ra kết luận ở mọi trường hợp, hệ thống tích hợp cơ chế kiểm tra chất lượng đầu vào và từ chối dự đoán dựa trên ngưỡng tin cậy (MSP) để phát hiện các mẫu mơ hồ hoặc ngoài phân bố, đồng thời kết hợp thêm ngữ cảnh canh tác nhằm giảm nhầm lẫn giữa bệnh hại và rối loạn dinh dưỡng. Bên cạnh đó, hệ thống tách biệt rõ nhãn dự đoán của AI với nhãn xác nhận của chuyên gia nhằm kiểm soát chất lượng dữ liệu và tránh nhiễm nhãn sai khi huấn luyện lại mô hình. Việc tổ chức học liên kết theo kiến trúc Horizontal Cross-Silo Federated Learning kết hợp các phương pháp thích ứng dị thể (như FedProx và hướng cá nhân hóa FedRep) còn tạo cơ sở kiểm chứng khả năng cộng tác huấn luyện giữa các đơn vị có phân bố dữ liệu không đồng nhất (Non-IID) và khác biệt không gian nhãn trong bối cảnh nông nghiệp thực tế.
+
+\section{Cấu trúc báo cáo}
+
+\noindent Nội dung báo cáo được tổ chức thành 8 chương chính như sau:
+
+\begin{itemize}
+
+\item \textbf{Chương 1 -- Giới thiệu:} Trình bày bối cảnh, động cơ, mục tiêu, phạm vi, ý nghĩa và bố cục chung của đồ án.
+
+\item \textbf{Chương 2 -- Cơ sở lý thuyết:} Tổng hợp kiến thức nông học về cây cà phê, tác nhân gây hại trên lá và nền tảng học máy phân tán theo mô hình Học liên kết.
+
+\item \textbf{Chương 3 -- Nghiên cứu liên quan:} Khảo sát, đối sánh các công trình khoa học và hệ thống nông nghiệp số hiện có để rút ra khoảng trống nghiên cứu và định vị đề tài.
+
+\item \textbf{Chương 4 -- Hệ thống đề xuất:} Mô tả tổng quan hệ thống, các nhóm người dùng và đặc tả yêu cầu chức năng, phi chức năng cùng yêu cầu dữ liệu.
+
+\item \textbf{Chương 5 -- Phân tích và thiết kế:} Mô hình hóa quy trình nghiệp vụ và tương tác, lựa chọn giải pháp công nghệ, thiết kế kiến trúc, cơ sở dữ liệu, API, giao diện và kịch bản kiểm thử.
+
+\item \textbf{Chương 6 -- Hiện thực và kiểm thử:} Trình bày quá trình hiện thực các thành phần hệ thống, tổ chức mã nguồn và kết quả kiểm thử.
+
+\item \textbf{Chương 7 -- Đánh giá hệ thống:} Đánh giá kết quả đạt được của hệ thống và mô hình AI, đối chiếu với các yêu cầu đề ra ban đầu.
+
+\item \textbf{Chương 8 -- Tổng kết:} Tóm tắt các công việc đã làm, kết quả đạt được và đề xuất lộ trình phát triển cho giai đoạn đồ án tốt nghiệp.
+
+\end{itemize}
