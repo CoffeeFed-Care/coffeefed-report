@@ -1078,6 +1078,7 @@ Giao diện ứng dụng di động cho nông dân ưu tiên chữ rõ, ít bư�
 \caption{Giao diện quản lý khu trồng và nhật ký canh tác}\label{fig:ui_mobile_farm}
 \end{figure}
 
+\FloatBarrier
 \subsubsection{Giao diện Web}
 
 Hệ thống web CoffeeFed Care tách thành hai cổng chức năng theo vai trò tài khoản sau khi đăng nhập: Quản lý Hợp tác xã và Chuyên gia. Hai cổng dùng chung lớp xác thực và khung điều hướng thanh bên (sidebar), nhưng tách riêng dữ liệu hiển thị và quyền thao tác theo từng nghiệp vụ. Tại cổng Quản lý Hợp tác xã, người phụ trách xem số liệu vùng trồng trên trang tổng quan, xét duyệt yêu cầu tham gia của thành viên, quản lý bản đồ vùng canh tác, nhật ký chăm sóc và cảnh báo dịch bệnh. Phía cổng Chuyên gia tập trung vào công việc chuyên môn gồm thẩm định ca kiểm tra sức khỏe cây trồng, phản hồi tư vấn, biên soạn nội dung cho thư viện tri thức và kiểm thử mô hình chẩn đoán AI.
@@ -1098,11 +1099,7 @@ Cổng Quản lý Hợp tác xã phục vụ công tác điều phối thành vi
 \caption{Giao diện tổng quan Hợp tác xã}
 \end{figure}
 
-\begin{figure}[!htbp]
-\centering
-\fbox{\parbox[c][3.2cm][c]{0.85\linewidth}{\centering\textit{(Chưa có hình ảnh minh họa)}}}
-\caption{Giao diện Màn hình bản đồ tổng thể}
-\end{figure}
+
 
 \begin{figure}[!htbp]
 \centering
@@ -1114,11 +1111,7 @@ Cổng Quản lý Hợp tác xã phục vụ công tác điều phối thành vi
 
 Phân hệ dành cho Chuyên gia tập trung vào quy trình xử lý chuyên môn nông học và kiểm thử mô hình AI, áp dụng cho cả chuyên gia trực thuộc hợp tác xã lẫn chuyên gia cấp nền tảng. Từ màn hình tổng quan công việc, chuyên gia tiếp nhận và thẩm định các ca kiểm tra sức khỏe cây trồng, xem lại lịch sử xử lý và phản hồi yêu cầu tư vấn từ nông hộ. Bên cạnh việc theo dõi ca bệnh, giao diện cung cấp trình biên soạn để tạo và cập nhật bài viết trong thư viện tri thức, kèm màn hình kiểm thử trực tiếp mô hình chẩn đoán AI và mục cài đặt tài khoản cá nhân.
 
-\begin{figure}[!htbp]
-\centering
-\fbox{\parbox[c][3.2cm][c]{0.85\linewidth}{\centering\textit{(Chưa có hình ảnh minh họa)}}}
-\caption{Giao diện Không gian xử lý bệnh của chuyên gia}
-\end{figure}
+
 
 \begin{figure}[!htbp]
 \centering
@@ -1132,6 +1125,7 @@ Phân hệ dành cho Chuyên gia tập trung vào quy trình xử lý chuyên m�
 \caption{Giao diện Tham vấn chuyên gia khác}
 \end{figure}
 
+\FloatBarrier
 \subsection{Thiết kế test case}
 
 Để đảm bảo chất lượng phần mềm và tối ưu số lượng kịch bản kiểm thử cho ứng dụng di động (Mobile App) dành cho nông dân, nhóm áp dụng năm kỹ thuật kiểm thử hộp đen (Black-box testing) nhằm đánh giá hành vi đầu vào và đầu ra từ góc nhìn người dùng cuối mà không phụ thuộc vào mã nguồn bên trong:
