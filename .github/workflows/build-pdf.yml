@@ -20,9 +20,8 @@ jobs:
         with:
           root_file: main.tex
           latexmk_use_xelatex: true
-          # Nếu bạn dùng thư mục fonts/ thì bỏ comment 2 dòng dưới:
-          # extra_fonts: |
-          #   fonts/*.ttf
+          extra_fonts: |
+            fonts/*.ttf
 
       - name: Upload PDF to Release
         uses: softprops/action-gh-release@v2
