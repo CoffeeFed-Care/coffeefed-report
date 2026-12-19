@@ -1,3 +1,140 @@
 \chapter{Đánh giá hệ thống}\label{chap:7}
 
-\placeholder{Nội dung đang được hoàn thiện.}
+\section{Đánh giá hiện thực Frontend Web (Desktop)}
+
+\subsection{Đánh giá hiệu năng và tối ưu hóa}
+
+Trong giai đoạn đầu tiên của đồ án, nhóm đã hoàn thiện ứng dụng giao diện người dùng web (Frontend) của hệ thống CoffeeFed Care (mã nguồn \texttt{fe-htx-chuyengia}) bằng React 19, TypeScript, Tailwind CSS v4 và công cụ đóng gói Vite 6. Giao diện web được thiết kế chuyên biệt cho môi trường Desktop (trình duyệt máy tính), phục vụ ba phân hệ chính: Trang giới thiệu nền tảng (Landing Page tại \texttt{/}), Cổng Quản lý Hợp tác xã (\texttt{COOPERATIVE\_MANAGER} tại \texttt{/dashboard}, \texttt{/members}, \texttt{/experts}, \texttt{/member-requests}, \texttt{/zones}, \texttt{/alerts}, \texttt{/health-checks}, \texttt{/knowledge}, \texttt{/settings}) và Cổng Chuyên gia Nông nghiệp (\texttt{EXPERT} tại \texttt{/expert/*}). Phân hệ dành cho Nông dân trên thiết bị di động được phát triển thành ứng dụng Mobile riêng biệt và nằm ngoài phạm vi đánh giá của mục này.
+
+Do tầng Backend chưa được ghép nối hoàn chỉnh ở thời điểm kiểm thử, quá trình đo lường và đánh giá được thực hiện trực tiếp trên bản đóng gói hoàn chỉnh (Production Build biên dịch bằng \texttt{npm run build} và phục vụ cục bộ tại \texttt{http://127.0.0.1:4173/} qua \texttt{vite preview}) với cấu hình dữ liệu giả lập phía máy khách (\texttt{VITE\_AUTH\_REQUIRED=false}). Nhóm sử dụng hai công cụ tiêu chuẩn công nghiệp là Google Lighthouse (phiên bản 13.9.1, cấu hình chuẩn Desktop) và Chrome DevTools để đo lường đối chứng hiệu năng trên cả ba trang đại diện quan trọng nhất của hệ thống web: Trang chủ (\texttt{/}), Cổng Quản lý HTX (\texttt{/dashboard}) và Cổng Chuyên gia Nông nghiệp (\texttt{/expert/dashboard}).
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{1.6cm}|>{\centering\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}X|}
+\caption{So sánh hiệu năng Desktop trên 3 phân hệ chính (Google Lighthouse 13.9.1)}\label{tab:fe_lighthouse}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{Trang chủ (\texttt{/})} & \hd \textbf{Cổng HTX (\texttt{/dashboard})} & \hd \textbf{Cổng Chuyên gia (\texttt{/expert/\allowbreak dashboard})} & \hd \textbf{Nhận xét kỹ thuật} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{Trang chủ (\texttt{/})} & \hd \textbf{Cổng HTX (\texttt{/dashboard})} & \hd \textbf{Cổng Chuyên gia (\texttt{/expert/\allowbreak dashboard})} & \hd \textbf{Nhận xét kỹ thuật} \\ \hline
+\endhead
+Performance & 79 & 98 & 100 & Hai cổng tác nghiệp đạt mức xuất sắc (98--100); Trang chủ đạt 79 do tải media giới thiệu và hiệu ứng Preloader. \\ \hline
+Accessibility & 92 & 96 & 100 & Cấu trúc HTML ngữ nghĩa và độ tương phản tốt trên toàn hệ thống (92--100). \\ \hline
+Best Practices & 96 & 96 & 96 & Đạt đồng đều 96/100; chỉ trừ nhẹ do thiếu tệp \texttt{/favicon.ico} (404) và source map production. \\ \hline
+SEO & 83 & 83 & 82 & Khai báo tiêu đề và ngôn ngữ chuẩn; chưa đạt 100 do thiếu thẻ \texttt{meta description} và \texttt{robots.txt}. \\ \hline
+FCP & \textbf{0.7 s} & \textbf{0.7 s} & \textbf{0.7 s} & Đồng nhất 0.7 s trên cả 3 phân hệ, bảo đảm phản hồi hiển thị ban đầu tức thì. \\ \hline
+LCP & \textbf{3.0 s} & \textbf{1.0 s} & \textbf{0.7 s} & Hai cổng tác nghiệp tải nội dung chính rất nhanh (0.7--1.0 s); Trang chủ mất 3.0 s do màn hình chờ Preloader GSAP ($\sim$1.57 s). \\ \hline
+TBT & 90 ms & 0 ms & 0 ms & Bằng 0 ms trên cả hai cổng tác nghiệp; Trang chủ ở mức rất thấp (90 ms), không gây khựng luồng chính. \\ \hline
+CLS & 0.004 & 0 & 0 & Gần như tuyệt đối bằng 0 trên cả 3 trang, bố cục ổn định hoàn toàn khi dựng trang. \\ \hline
+Speed Index & 1.8 s & 0.7 s & 0.7 s & Hiển thị trực quan cực nhanh trên Cổng HTX và Chuyên gia (0.7 s). \\ \hline
+\end{xltabular}
+\endgroup
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth,height=0.41\textheight,keepaspectratio]{images/chuong7/01_lighthouse_desktop_landing.png}
+\caption{Kết quả đánh giá Google Lighthouse (Desktop) trên Trang chủ (\texttt{/})}\label{fig:lh_landing}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth,height=0.41\textheight,keepaspectratio]{images/chuong7/02_lighthouse_desktop_htx.png}
+\caption{Kết quả đánh giá Google Lighthouse (Desktop) trên Cổng Quản lý HTX (\texttt{/dashboard})}\label{fig:lh_htx}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth,height=0.41\textheight,keepaspectratio]{images/chuong7/03_lighthouse_desktop_expert.png}
+\caption{Kết quả đánh giá Google Lighthouse (Desktop) trên Cổng Chuyên gia Nông nghiệp (\texttt{/expert/dashboard})}\label{fig:lh_expert}
+\end{figure}
+
+\FloatBarrier
+Kết quả đối chứng tại Bảng~\ref{tab:fe_lighthouse} và các Hình~\ref{fig:lh_landing}--\ref{fig:lh_expert} cho thấy sự phân hóa rõ rệt và hợp lý về đặc thù kỹ thuật giữa hai nhóm trang:
+
+\begin{itemize}
+\item \textbf{Hai cổng tác nghiệp Desktop đạt hiệu năng gần như tuyệt đối:} Cổng Quản lý HTX (\texttt{/dashboard}) đạt 98 điểm Performance (LCP 1.0 s, TBT 0 ms, CLS 0) và Cổng Chuyên gia Nông nghiệp (\texttt{/expert/dashboard}) đạt điểm tuyệt đối 100 Performance cùng 100 Accessibility (LCP 0.7 s, TBT 0 ms, CLS 0). Kết quả này khẳng định kiến trúc ứng dụng đơn trang (SPA) bằng React 19 kết hợp Tailwind CSS v4 vận hành gọn nhẹ, đáp ứng phản hồi tức thì cho các tác vụ quản trị và thẩm định dữ liệu cường độ cao trên máy tính.
+\item \textbf{Nguyên nhân chênh lệch tại Trang chủ (\texttt{/}):} Trang giới thiệu công khai đạt 79 điểm Performance với LCP là 3.0 s. Phân tích chi tiết từ Lighthouse LCP Breakdown chỉ ra phần tử LCP (ảnh \texttt{hero-coffee-branch.png}, dung lượng 1.95 MB) chịu độ trễ hiển thị phần tử (\textit{Element Render Delay}) lên tới 1.574 ms do màn che hoạt ảnh khởi động \texttt{LandingPreloader} (timeline GSAP khoảng 1.95 s), dù thời gian máy chủ phản hồi (TTFB) chỉ mất 24.5 ms và thời gian tải ảnh chỉ mất 49.3 ms.
+\item \textbf{Các điểm trừ nhỏ dễ khắc phục ở Best Practices và SEO:} Cả ba phân hệ đều đạt đồng đều 96 điểm Best Practices (chỉ trừ nhẹ do thiếu tệp \texttt{/favicon.ico} gây lỗi 404 và chưa xuất source map cho bản production) và 82--83 điểm SEO (do thiếu thẻ \texttt{<meta name="description">} trong \texttt{index.html} cùng tệp \texttt{public/robots.txt}).
+\end{itemize}
+
+\subsection{Thời gian tải và cấu trúc gói mã nguồn}
+
+Để đánh giá sâu hơn khả năng tải tài nguyên và tối ưu hóa gói mã nguồn, nhóm ghi nhận kết quả đóng gói sản phẩm từ lệnh \texttt{npm run build} (Vite v6.4.6) gồm 169 module được biên dịch trong 5.36 giây, đồng thời đo thời gian tải mạng thực tế (Network Waterfall) bằng Chrome DevTools Protocol trên môi trường Desktop trong điều kiện tắt bộ nhớ đệm (\textit{Disable cache}).
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.6cm}|>{\centering\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{3.25cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.4cm}|}
+\caption{Thông số đóng gói sản phẩm (\texttt{npm run build}) và tải mạng Desktop (\textit{Disable cache})}\label{tab:fe_network}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Phân hệ đo (Desktop)} & \hd \textbf{Số Requests} & \hd \textbf{Dung lượng truyền tải} & \hd \textbf{DOMContentLoaded} & \hd \textbf{Load} & \hd \textbf{Finish} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Phân hệ đo (Desktop)} & \hd \textbf{Số Requests} & \hd \textbf{Dung lượng truyền tải} & \hd \textbf{DOMContentLoaded} & \hd \textbf{Load} & \hd \textbf{Finish} \\ \hline
+\endhead
+Trang chủ (\texttt{/}) & 34 & 12.15 MB & 367 ms & 368 ms & 1.06 s \\ \hline
+Cổng HTX (\texttt{/dashboard}) & 31 & 0.87 MB & 355 ms & 356 ms & 883 ms \\ \hline
+Cổng Chuyên gia (\texttt{/expert/dashboard}) & 17 & 0.85 MB & 244 ms & 245 ms & 784 ms \\ \hline
+\end{xltabular}
+\endgroup
+
+Dựa trên kết quả biên dịch của Vite và biểu đồ thác nước mạng (Waterfall) ở Bảng~\ref{tab:fe_network} cùng Hình~\ref{fig:net_waterfall}, nhóm rút ra các nhận định chính sau:
+
+\begin{itemize}
+\item \textbf{Cấu trúc tệp đóng gói (\texttt{dist/}):} Tệp \texttt{index.html} chỉ nặng 0.91 kB (0.52 kB gzip) và tệp CSS hợp nhất của Tailwind CSS v4 nặng 130.91 kB (24.19 kB gzip). Tuy nhiên, tệp JavaScript chính (\texttt{index-BQ6c4yMJ.js}) hiện có dung lượng 1.276,42 kB (321.38 kB sau nén gzip), vượt ngưỡng cảnh báo 500 kB của Vite do gộp chung toàn bộ 169 module của cả ba phân hệ vào một chunk duy nhất.
+\item \textbf{Tốc độ tải của hai cổng tác nghiệp rất gọn nhẹ:} Cổng Quản lý HTX (\texttt{/dashboard}) chỉ truyền tải 0.87 MB (890.0 kB transferred trên tổng 1.94 MB tài nguyên, 31 requests), đạt \texttt{DOMContentLoaded} sau 355 ms và hoàn tất toàn bộ (\textit{Finish}) sau 883 ms. Tương tự, Cổng Chuyên gia (\texttt{/expert/dashboard}) chỉ tải 0.85 MB (17 requests) với thời gian \texttt{DOMContentLoaded} là 244 ms và \textit{Finish} là 784 ms.
+\item \textbf{Dung lượng truyền tải cao tập trung riêng ở Trang chủ (\texttt{/}):} Trang chủ truyền tải 12.15 MB (34 requests, Finish 1.06 s), trong đó hai tệp media chưa nén là video \texttt{farmer-scanning-coffee-leaf.mp4} (8.14 MB) và ảnh \texttt{hero-coffee-branch.png} (1.90 MB) chiếm hơn 82\% tổng dung lượng tải.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{images/chuong7/04_network_waterfall_htx.png}
+\caption{Kết quả phân tích tải mạng (Network Waterfall) trên Cổng Quản lý HTX (\texttt{/dashboard} -- 31 requests, 890.0 kB transferred, DOMContentLoaded: 355 ms, Finish: 883 ms)}\label{fig:net_waterfall}
+\end{figure}
+
+Trong giai đoạn tích hợp tiếp theo, nhóm xác định bốn hướng tối ưu hóa trực tiếp cho tầng Frontend Web: (1) áp dụng tách mã nguồn động (\texttt{React.lazy} kết hợp \texttt{manualChunks} trong Vite) theo từng cụm route (Landing, HTX, Chuyên gia) để hạ kích thước gói JS khởi đầu xuống dưới 500 kB; (2) nén ảnh PNG sang định dạng WebP/AVIF kèm thuộc tính \texttt{loading="lazy"} và cấu hình \texttt{preload="metadata"} cho video trên Trang chủ; (3) rút ngắn hoặc loại bỏ độ trễ từ màn che \texttt{LandingPreloader} nhằm đưa chỉ số LCP Trang chủ xuống dưới 2.0 s; và (4) bổ sung \texttt{favicon.ico}, thẻ \texttt{meta description} cùng tệp \texttt{robots.txt} để hoàn thiện điểm Best Practices và SEO.
+
+\subsection{Đánh giá giao diện và tính tương thích trên Desktop}
+
+Về mặt giao diện và bố cục, do hệ thống web CoffeeFed Care phục vụ công việc điều phối HTX và thẩm định chuyên môn trên máy tính, nhóm tiến hành kiểm thử tự động bằng Playwright trên ba độ phân giải màn hình Desktop/Laptop phổ biến nhất hiện nay: Laptop HD+ (1366$\times$768), Desktop tiêu chuẩn (1440$\times$900) và màn hình Full HD (1920$\times$1080) trên cả ba phân hệ chính (Bảng~\ref{tab:fe_responsive}).
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{2.2cm}|>{\centering\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}X|}
+\caption{Kết quả kiểm thử tương thích đa độ phân giải Desktop/Laptop (Playwright)}\label{tab:fe_responsive}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Độ phân giải màn hình} & \hd \textbf{Trang chủ (\texttt{/})} & \hd \textbf{Cổng HTX (\texttt{/dashboard})} & \hd \textbf{Cổng Chuyên gia (\texttt{/expert/\allowbreak dashboard})} & \hd \textbf{Đánh giá bố cục} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Độ phân giải màn hình} & \hd \textbf{Trang chủ (\texttt{/})} & \hd \textbf{Cổng HTX (\texttt{/dashboard})} & \hd \textbf{Cổng Chuyên gia (\texttt{/expert/\allowbreak dashboard})} & \hd \textbf{Đánh giá bố cục} \\ \hline
+\endhead
+Laptop HD+ (1366 $\times$ 768) & 0 px tràn ngang & 0 px tràn ngang & 0 px tràn ngang & Đạt -- thanh Sidebar, bảng dữ liệu và thẻ KPI hiển thị gọn gàng. \\ \hline
+Desktop chuẩn (1440 $\times$ 900) & 0 px tràn ngang & 0 px tràn ngang & 0 px tràn ngang & Đạt -- không gian biểu đồ, bản đồ vùng trồng và chi tiết ca cân đối. \\ \hline
+Màn hình Full HD (1920 $\times$ 1080) & 0 px tràn ngang & 0 px tràn ngang & 0 px tràn ngang & Đạt -- căn chỉnh vùng nội dung hợp lý, không bị giãn vỡ tỷ lệ. \\ \hline
+\end{xltabular}
+\endgroup
+
+Kết quả kiểm thử trên trình duyệt Chromium cùng ảnh chụp thực tế tại các Hình~\ref{fig:ui_landing}--\ref{fig:ui_expert} cho thấy giao diện hiển thị đồng nhất và ổn định trên toàn bộ các độ phân giải mục tiêu:
+
+\begin{itemize}
+\item \textbf{Độ hoàn thiện giao diện và tính nhất quán:} Giao diện được hiện thực sát thiết kế với hệ thống Design Tokens thống nhất (bảng màu Highland Emerald \& Roast Amber trong \texttt{tokens.css}) cùng bộ phông chữ hỗ trợ đầy đủ dấu tiếng Việt (Be Vietnam Pro, Newsreader, Inter, IBM Plex Mono). Hai cổng tác nghiệp phân tách rõ thanh điều hướng bên trái (Sidebar), thanh lọc và vùng nội dung chính, giúp quản lý HTX và chuyên gia thao tác trực quan.
+\item \textbf{Tính tương thích đa độ phân giải máy tính:} Cả 9 tổ hợp kiểm thử (3 độ phân giải $\times$ 3 phân hệ) trong Bảng~\ref{tab:fe_responsive} đều đạt 0 px tràn ngang (\texttt{scrollWidth = innerWidth}). Các thành phần có mật độ thông tin cao như lưới thẻ KPI, bảng danh sách thành viên/ca bệnh, biểu đồ so sánh, bản đồ GIS vùng trồng và khung soạn thảo tri thức tự động co giãn mượt mà từ màn hình laptop nhỏ (1366$\times$768) đến màn hình lớn Full HD (1920$\times$1080).
+\item \textbf{Trạng thái tương tác và giới hạn phạm vi đánh giá:} Các luồng điều hướng phía máy khách (React Router v7), bộ lọc dữ liệu, phân trang, hộp thoại xác nhận và hiệu ứng chuyển động (GSAP, Lenis trên Landing Page) phản hồi trơn tru, không ghi nhận lỗi treo hay vỡ khung. Do hệ thống đang vận hành ở chế độ dữ liệu giả lập (chưa kết nối Backend), các phép đo độ trễ gọi REST API, tải ảnh qua đường hầm Node HTX và đồng bộ thời gian thực qua WebSocket (\texttt{/ws/cases/*}, \texttt{/ws/inspections/*}) sẽ được bổ sung sau khi hoàn tất tích hợp toàn hệ thống.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.45\textheight,keepaspectratio]{images/chuong7/05_ui_landing_desktop.jpg}
+\caption{Giao diện Trang chủ CoffeeFed Care (\texttt{/}) trên Desktop (1440$\times$900)}\label{fig:ui_landing}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.45\textheight,keepaspectratio]{images/chuong7/06_ui_htx_dashboard_desktop.png}
+\caption{Giao diện Cổng Quản lý Hợp tác xã (\texttt{/dashboard}) trên Desktop (1440$\times$900)}\label{fig:ui_htx}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.45\textheight,keepaspectratio]{images/chuong7/07_ui_expert_dashboard_desktop.png}
+\caption{Giao diện Cổng Chuyên gia Nông nghiệp (\texttt{/expert/dashboard}) trên Desktop (1440$\times$900)}\label{fig:ui_expert}
+\end{figure}
