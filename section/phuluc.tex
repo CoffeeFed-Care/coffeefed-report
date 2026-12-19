@@ -1,12 +1,10 @@
-\chapter*{Phụ lục}\addcontentsline{toc}{chapter}{Phụ lục}
+\chapter{Mô tả chi tiết các kiểu thực thể và mối liên kết trong lược đồ EERD}\label{app:eerd}
 
-\section*{Mô tả chi tiết các thực thể và mối quan hệ trong lược đồ EERD}
+Phụ lục này trình bày chi tiết các nhóm kiểu thực thể cốt lõi, thuộc tính nghiệp vụ, các mối liên kết, kiểu thực thể yếu và cây chuyên biệt hoá trong lược đồ thực thể liên kết mở rộng (EERD) của hệ thống CoffeeFed Care (Mục 5.3.4.1).
 
-Phụ lục này trình bày chi tiết các nhóm thực thể cốt lõi, thuộc tính nghiệp vụ và các loại mối quan hệ trong lược đồ thực thể liên kết mở rộng (EERD) của hệ thống CoffeeFed Care (Mục 5.3.4.1).
+\section{Các nhóm kiểu thực thể tiêu biểu}
 
-\subsection*{1. Các nhóm thực thể tiêu biểu}
-
-\noindent\textbf{a) Thực thể quản lý Người dùng và Hệ thống}
+\noindent\textbf{a) Kiểu thực thể quản lý Người dùng và Hệ thống}
 
 \begin{itemize}
 \item \textbf{Account:} Lưu user\_id, email, email\_verified, phone\_number, password\_hash, google\_id, full\_name, gender, avatar\_object\_key, địa chỉ phức hợp (house\_number, street, ward, province), role, status, must\_change\_password, locked\_at, lock\_reason và last\_login\_at.
@@ -16,7 +14,7 @@ Phụ lục này trình bày chi tiết các nhóm thực thể cốt lõi, thu�
 \item \textbf{RefreshToken, DeviceToken, BackupJob, RestoreJob và IdempotencyKey:} Quản lý phiên đăng nhập, mã thiết bị nhận thông báo, tiến trình sao lưu/khôi phục và khoá chống trùng lặp thao tác ghi.
 \end{itemize}
 
-\noindent\textbf{b) Thực thể Hợp tác xã, Nút biên và Đồng thuận dữ liệu}
+\noindent\textbf{b) Kiểu thực thể Hợp tác xã, Nút biên và Đồng thuận dữ liệu}
 
 \begin{itemize}
 \item \textbf{Cooperative:} Lưu name, registration\_number, description, location, địa chỉ phức hợp, email, phone\_number, logo\_object\_key, uses\_platform\_experts, fl\_opt\_in, trạng thái duyệt/tạm ngưng và thông tin thoả thuận dữ liệu (data\_agreement\_version, data\_agreement\_signed\_at, data\_withdrawn\_at).
@@ -26,7 +24,7 @@ Phụ lục này trình bày chi tiết các nhóm thực thể cốt lõi, thu�
 \item \textbf{ImageDeletionRequest:} Lưu yêu cầu xoá ảnh cục bộ của nông dân với status, reason, image\_count, reviewed\_at, ordered\_at và completed\_at.
 \end{itemize}
 
-\noindent\textbf{c) Thực thể Canh tác và Cảnh báo}
+\noindent\textbf{c) Kiểu thực thể Canh tác và Cảnh báo}
 
 \begin{itemize}
 \item \textbf{Field và Planting:} Field lưu name, address, location, boundary (không gian), total\_area\_ha, soil\_type và status. Planting lưu plant\_variety, planting\_date, number\_plant, removed\_at và thuộc tính dẫn xuất density\_per\_ha.
@@ -35,17 +33,17 @@ Phụ lục này trình bày chi tiết các nhóm thực thể cốt lõi, thu�
 \item \textbf{DiseaseAlert và WeatherRecord:} DiseaseAlert lưu cảnh báo theo ward, province, severity, window\_start, window\_end và thuộc tính dẫn xuất case\_count; WeatherRecord lưu dữ liệu thời tiết theo khoá hợp (location\_key, kind, recorded\_at).
 \end{itemize}
 
-\noindent\textbf{d) Thực thể Ảnh cục bộ, Sàng lọc và Ca chuyên gia}
+\noindent\textbf{d) Kiểu thực thể Ảnh cục bộ, Sàng lọc và Ca chuyên gia}
 
 \begin{itemize}
 \item \textbf{NodeImage và ba lớp con:} NodeImage lưu storage\_bucket, object\_key, sha256, thumbnail\_key, file\_name, content\_type, size\_bytes và captured\_at trên nút biên. LeafImage bổ sung quality\_status, quality\_score và thuộc tính đa trị quality\_issues; FieldImage và LogImage lần lượt gắn ảnh với khu trồng và nhật ký canh tác.
 \item \textbf{Inspection và AIResult:} Inspection lưu status, sharing\_intent\_at, submitted\_at, completed\_at và failure\_reason. AIResult lưu disease\_confidence, disease\_probabilities, nutrition\_result, threshold\_used, rejected, reject\_reason, explanation và inferred\_at.
-\item \textbf{ImageLabel:} Thực thể mạnh lưu label\_id, source (AI hay chuyên gia), proposed\_label\_name, confidence và labeled\_at, liên kết tới LeafImage và DiseaseLabel.
+\item \textbf{ImageLabel:} Kiểu thực thể mạnh lưu label\_id, source (AI hay chuyên gia), proposed\_label\_name, confidence và labeled\_at, liên kết tới LeafImage và DiseaseLabel.
 \item \textbf{ExpertCase và ExpertAssessment:} ExpertCase lưu handling\_tier, transfer\_consented\_at, creation\_source, farmer\_note, priority, status, close\_reason, assignment\_attempts, opened\_at và resolved\_at. ExpertAssessment lưu verdict, nutrition\_assessment, severity và assessment\_details.
 \item \textbf{InfoRequest, Consultation, ConsultationReply và CaseMessage:} Lưu yêu cầu bổ sung ảnh lá từ chuyên gia, quá trình hội chẩn có kiểm soát đồng thuận và lịch sử tin nhắn trao đổi trực tiếp trong từng ca.
 \end{itemize}
 
-\noindent\textbf{e) Thực thể Học liên kết, Mô hình AI và Tri thức}
+\noindent\textbf{e) Kiểu thực thể Học liên kết, Mô hình AI và Tri thức}
 
 \begin{itemize}
 \item \textbf{DiseaseLabel và ModelVersionLabel:} DiseaseLabel chuẩn hoá danh mục nhãn bệnh (label\_code, label\_kind, name\_vi, description, status); ModelVersionLabel ánh xạ từng nhãn vào đúng vị trí đầu ra (head, slot\_index) của từng phiên bản mô hình.
@@ -55,39 +53,41 @@ Phụ lục này trình bày chi tiết các nhóm thực thể cốt lõi, thu�
 \item \textbf{AiChatSession và AiChatMessage:} Quản lý phiên hỏi đáp với chatbot; AiChatMessage lưu role, content, intent, handover\_suggested cùng đánh giá của nông dân (feedback\_rating, feedback\_comment).
 \end{itemize}
 
-\subsection*{2. Các mối quan hệ giữa thực thể}
+\section{Các mối liên kết giữa các kiểu thực thể}
 
-Ngoài thuộc tính của từng thực thể, 99 mối quan hệ trong lược đồ mô tả cách dữ liệu gắn kết xuyên suốt các luồng nghiệp vụ.
+Ngoài thuộc tính của từng kiểu thực thể, 99 mối liên kết trong lược đồ mô tả cách dữ liệu gắn kết xuyên suốt các luồng nghiệp vụ.
 
-\noindent\textbf{a) Quan hệ hai ngôi và quan hệ nhiều--nhiều}
+\noindent\textbf{a) Mối liên kết hai ngôi và mối liên kết nhiều--nhiều}
 
 \begin{itemize}
-\item \textbf{Farmer -- Field (owns):} Quan hệ 1:N. Một nông dân sở hữu nhiều khu trồng; mỗi khu trồng thuộc đúng một nông dân.
-\item \textbf{Field -- Planting (planted) và Field -- Season -- CultivationLog (has\_season, records):} Chuỗi quan hệ 1:N, cho phép một khu trồng có nhiều đợt trồng giống, nhiều mùa vụ và nhiều nhật ký canh tác.
-\item \textbf{Cooperative -- Node (runs):} Quan hệ 1:1. Mỗi hợp tác xã vận hành một nút biên riêng để lưu ảnh gốc và chạy huấn luyện cục bộ.
-\item \textbf{CooperativeManager -- Cooperative (manages) và Cooperative -- Expert (employs):} Quan hệ N:1 và 1:N. Mỗi hợp tác xã có người quản lý điều hành và có thể có chuyên gia tuyến 1 trực thuộc.
-\item \textbf{Farmer -- Membership -- Cooperative (has, at):} Tách thành thực thể Membership nối giữa Farmer và Cooperative (có thể gắn với JoinRequest gốc) để giữ đủ lịch sử gia nhập và rời hợp tác xã.
-\item \textbf{Node -- NodeImage (stores) và Inspection -- LeafImage (contains):} Quan hệ 1:N. Nút biên lưu toàn bộ ảnh phát sinh; mỗi phiếu kiểm tra gồm ít nhất một ảnh lá và được một nút biên xử lý (served\_by).
+\item \textbf{Farmer -- Field (owns):} Mối liên kết 1:N. Một nông dân sở hữu nhiều khu trồng; mỗi khu trồng thuộc đúng một nông dân.
+\item \textbf{Field -- Planting (planted) và Field -- Season -- CultivationLog (has\_season, records):} Chuỗi mối liên kết 1:N, cho phép một khu trồng có nhiều đợt trồng giống, nhiều mùa vụ và nhiều nhật ký canh tác.
+\item \textbf{Cooperative -- Node (runs):} Mối liên kết 1:1. Mỗi hợp tác xã vận hành một nút biên riêng để lưu ảnh gốc và chạy huấn luyện cục bộ.
+\item \textbf{CooperativeManager -- Cooperative (manages) và Cooperative -- Expert (employs):} Mối liên kết N:1 và 1:N. Mỗi hợp tác xã có người quản lý điều hành và có thể có chuyên gia tuyến 1 trực thuộc.
+\item \textbf{Farmer -- Membership -- Cooperative (has, at):} Tách thành kiểu thực thể Membership nối giữa Farmer và Cooperative (có thể gắn với JoinRequest gốc) để giữ đủ lịch sử gia nhập và rời hợp tác xã.
+\item \textbf{Node -- NodeImage (stores) và Inspection -- LeafImage (contains):} Mối liên kết 1:N. Nút biên lưu toàn bộ ảnh phát sinh; mỗi phiếu kiểm tra gồm ít nhất một ảnh lá và được một nút biên xử lý (served\_by).
 \item \textbf{Inspection -- AIResult (screens) và ModelVersion -- AIResult (inferred\_by):} Mỗi phiếu kiểm tra sinh tối đa một kết quả suy luận (1:1); mỗi kết quả gắn với phiên bản mô hình đã chạy và nhãn bệnh dự đoán (diagnoses).
-\item \textbf{AIResult -- ExpertCase (escalates) và Expert -- ExpertCase (handles):} Quan hệ 1:N, truy vết từ kết quả AI sang ca chuyên gia (kể cả khi mở lại ca) và xác định chuyên gia đang thụ lý.
-\item \textbf{ConsentKey -- ConsentGrant (signs) -- DataRelease (authorises):} Chuỗi quan hệ 1:N yêu cầu mọi đợt chia sẻ ảnh ra ngoài nút biên đều có chữ ký đồng thuận hợp lệ.
-\item \textbf{DataRelease -- NodeImage (releases):} Quan hệ M:N có thuộc tính central\_object\_key, copied\_at và purged\_at, ghi rõ từng ảnh được sao chép tạm lên trung tâm và thời điểm xoá.
-\item \textbf{TrainingRound -- RoundParticipant -- Node (has\_participant, participates\_as):} Thực thể liên kết RoundParticipant nối vòng huấn luyện với từng nút biên tham gia, vì quá trình huấn luyện cục bộ chạy trực tiếp trên Node.
-\item \textbf{DatasetSnapshot -- ImageLabel (includes):} Quan hệ M:N có thuộc tính split và image\_sha256, chốt danh sách nhãn ảnh thuộc từng tập train/val/test để có thể chạy lại thí nghiệm với cùng dữ liệu.
-\item \textbf{AIResult -- KnowledgeItem (recommends) và AiChatMessage -- KnowledgeItemChunk (cites):} Hai quan hệ M:N mang thuộc tính rank, lưu thứ hạng bài tri thức khuyến nghị sau sàng lọc và thứ hạng đoạn tri thức được chatbot trích dẫn.
+\item \textbf{AIResult -- ExpertCase (escalates) và Expert -- ExpertCase (handles):} Mối liên kết 1:N, truy vết từ kết quả AI sang ca chuyên gia (kể cả khi mở lại ca) và xác định chuyên gia đang thụ lý.
+\item \textbf{ConsentKey -- ConsentGrant (signs) -- DataRelease (authorises):} Chuỗi mối liên kết 1:N yêu cầu mọi đợt chia sẻ ảnh ra ngoài nút biên đều có chữ ký đồng thuận hợp lệ.
+\item \textbf{DataRelease -- NodeImage (releases):} Mối liên kết M:N có thuộc tính central\_object\_key, copied\_at và purged\_at, ghi rõ từng ảnh được sao chép tạm lên trung tâm và thời điểm xoá.
+\item \textbf{TrainingRound -- RoundParticipant -- Node (has\_participant, participates\_as):} Kiểu thực thể liên kết RoundParticipant nối vòng huấn luyện với từng nút biên tham gia, vì quá trình huấn luyện cục bộ chạy trực tiếp trên Node.
+\item \textbf{DatasetSnapshot -- ImageLabel (includes):} Mối liên kết M:N có thuộc tính split và image\_sha256, chốt danh sách nhãn ảnh thuộc từng tập train/val/test để có thể chạy lại thí nghiệm với cùng dữ liệu.
+\item \textbf{AIResult -- KnowledgeItem (recommends) và AiChatMessage -- KnowledgeItemChunk (cites):} Hai mối liên kết M:N mang thuộc tính rank, lưu thứ hạng bài tri thức khuyến nghị sau sàng lọc và thứ hạng đoạn tri thức được chatbot trích dẫn.
 \end{itemize}
 
-\noindent\textbf{b) Quan hệ đệ quy}
+\noindent\textbf{b) Mối liên kết đệ quy}
 
 \begin{itemize}
 \item \textbf{Account -- Account (locks, 1:N):} Ghi tài khoản quản trị đã thực hiện khoá một tài khoản khác.
 \item \textbf{ExpertCase -- ExpertCase (supersedes, 1:1):} Nối ca chuyên gia mở lại với ca trước đó bị thay thế, giữ nguyên lịch sử xử lý cũ.
-\item \textbf{ModelVersion -- ModelVersion (derived\_from, 1:N):} Ghi quan hệ phiên bản cha -- phiên bản con khi tinh chỉnh hoặc tổng hợp mô hình mới.
+\item \textbf{ModelVersion -- ModelVersion (derived\_from, 1:N):} Ghi mối liên kết phiên bản cha -- phiên bản con khi tinh chỉnh hoặc tổng hợp mô hình mới.
 \end{itemize}
 
-\noindent\textbf{c) Thực thể yếu}
+\section{Các kiểu thực thể yếu và cây chuyên biệt hoá}
 
-Lược đồ có 16 thực thể yếu không tồn tại độc lập; khoá của chúng gồm khoá chính thực thể chủ ghép với khoá bộ phận (seq, cert\_seq, reply\_seq, chunk\_seq hoặc format):
+\noindent\textbf{a) Kiểu thực thể yếu}
+
+Lược đồ có 16 kiểu thực thể yếu không tồn tại độc lập; khoá của chúng gồm khoá chính kiểu thực thể chủ ghép với khoá bộ phận (seq, cert\_seq, reply\_seq, chunk\_seq hoặc format):
 
 \begin{itemize}
 \item \textbf{Tài khoản và hợp tác xã:} Notification (theo Account), CooperativeDocument và CooperativeRegistrationReview (theo Cooperative), JoinRequestAttachment (theo JoinRequest).
@@ -97,7 +97,7 @@ Lược đồ có 16 thực thể yếu không tồn tại độc lập; khoá c
 \item \textbf{Tri thức và chatbot:} KnowledgeItemChunk (theo KnowledgeItem) và AiChatMessage (theo AiChatSession).
 \end{itemize}
 
-\noindent\textbf{d) Chuyên biệt hoá}
+\noindent\textbf{b) Chuyên biệt hoá}
 
 \begin{itemize}
 \item \textbf{Account $\rightarrow$ \{Farmer, CooperativeManager, Expert, SystemAdmin, BusinessOperator, AIEngineer\}:} Rời nhau, tham gia toàn phần. Mỗi tài khoản thuộc đúng một vai trò.
@@ -105,16 +105,13 @@ Lược đồ có 16 thực thể yếu không tồn tại độc lập; khoá c
 \item \textbf{NodeImage $\rightarrow$ \{LeafImage, FieldImage, LogImage\}:} Rời nhau, tham gia toàn phần. Mỗi ảnh tại nút biên thuộc đúng một loại: ảnh lá sàng lọc, ảnh khu trồng hoặc ảnh minh hoạ nhật ký.
 \end{itemize}
 
-\clearpage
-\section*{Bổ sung các lược đồ tuần tự chi tiết theo từng module}
-\renewcommand{\thefigure}{A.\arabic{figure}}
-\setcounter{figure}{0}
+\chapter{Bổ sung các lược đồ tuần tự chi tiết theo từng module}\label{app:seq}
 
-Trong Mục 5.3.2, báo cáo đã trình bày 7 lược đồ tuần tự tiêu biểu cho các luồng cốt lõi của hệ thống (1.1, 1.2, 3.1, 3.3, 3.4, 4.4 và 4.6). Phần phụ lục dưới đây bổ sung toàn bộ 65 lược đồ tuần tự còn lại của 5 module nghiệp vụ cùng mô tả tóm tắt tương ứng.
+Trong Mục 5.3.3, báo cáo đã trình bày 7 lược đồ tuần tự tiêu biểu cho các luồng cốt lõi của hệ thống (1.1, 1.2, 3.1, 3.3, 3.4, 4.4 và 4.6). Phụ lục này bổ sung toàn bộ 65 lược đồ tuần tự còn lại của 5 module nghiệp vụ cùng mô tả tóm tắt tương ứng.
 
-\subsection*{1. Module 1: Quản lý tài khoản, xác thực và chữ ký đồng thuận}
+\section{Module 1: Quản lý tài khoản, xác thực và chữ ký đồng thuận}
 
-Hai lược đồ cốt lõi gồm đăng ký tài khoản (1.1) và đăng nhập bằng mật khẩu (1.2) đã được trình bày ở Mục 5.3.2; dưới đây là 16 lược đồ tuần tự còn lại của Module 1.
+Hai lược đồ cốt lõi gồm đăng ký tài khoản (1.1) và đăng nhập bằng mật khẩu (1.2) đã được trình bày ở Mục 5.3.3; dưới đây là 16 lược đồ tuần tự còn lại của Module 1.
 
 \begin{figure}[H]
 \centering
@@ -229,7 +226,7 @@ Hai lược đồ cốt lõi gồm đăng ký tài khoản (1.1) và đăng nh�
 \noindent\textit{Mô tả:} Cho phép ứng dụng xin phiếu truy cập ngắn hạn từ máy chủ trung tâm sau khi kiểm tra quyền sở hữu/phạm vi truy cập \texttt{NodeImage}, sau đó dùng token này truy xuất trực tiếp tệp ảnh cục bộ trên \texttt{LocalStorage} tại Node HTX.
 
 \FloatBarrier
-\subsection*{2. Module 2: Quản lý hợp tác xã, thành viên và nút biên}
+\section{Module 2: Quản lý hợp tác xã, thành viên và nút biên}
 
 Trình bày đầy đủ 13 lược đồ tuần tự thuộc Module 2, bao quát vòng đời đăng ký hợp tác xã, quản lý thành viên, đội ngũ chuyên gia và vận hành nút biên (Node HTX).
 
@@ -325,9 +322,9 @@ Trình bày đầy đủ 13 lược đồ tuần tự thuộc Module 2, bao quá
 \noindent\textit{Mô tả:} Sau khi rời hợp tác xã, nông dân có thể gửi yêu cầu xóa ảnh cục bộ còn lưu tại nút biên cũ; hệ thống xác minh tư cách thành viên đã kết thúc, lưu \texttt{ImageDeletionRequest}, chờ xác nhận và ra lệnh cho \texttt{NodeAgent} xóa vật lý tệp ảnh.
 
 \FloatBarrier
-\subsection*{3. Module 3: Quản lý khu trồng, canh tác và cảnh báo dịch hại}
+\section{Module 3: Quản lý khu trồng, canh tác và cảnh báo dịch hại}
 
-Ba lược đồ cốt lõi gồm xem/thêm khu trồng (3.1), quản lý mùa vụ (3.3) và ghi nhận nhật ký canh tác (3.4) đã được trình bày ở Mục 5.3.2; dưới đây là 8 lược đồ tuần tự bổ sung của Module 3.
+Ba lược đồ cốt lõi gồm xem/thêm khu trồng (3.1), quản lý mùa vụ (3.3) và ghi nhận nhật ký canh tác (3.4) đã được trình bày ở Mục 5.3.3; dưới đây là 8 lược đồ tuần tự bổ sung của Module 3.
 
 \begin{figure}[H]
 \centering
@@ -386,9 +383,9 @@ Ba lược đồ cốt lõi gồm xem/thêm khu trồng (3.1), quản lý mùa v
 \noindent\textit{Mô tả:} Chuyên gia tuyến nền tảng tra cứu, sắp xếp thứ tự, thêm mới hoặc cập nhật bộ mẫu công việc chăm sóc \texttt{StageTaskTemplate} tương ứng từng giai đoạn sinh trưởng của cây cà phê kèm ghi nhận \texttt{AuditLog}.
 
 \FloatBarrier
-\subsection*{4. Module 4: Sàng lọc sức khỏe cây và quy trình ca chuyên gia}
+\section{Module 4: Sàng lọc sức khỏe cây và quy trình ca chuyên gia}
 
-Hai lược đồ cốt lõi gồm sàng lọc AI tại nút biên (4.4) và yêu cầu chuyên gia xem xét/theo dõi ca bệnh (4.6) đã được trình bày ở Mục 5.3.2; dưới đây là 14 lược đồ tuần tự còn lại của Module 4.
+Hai lược đồ cốt lõi gồm sàng lọc AI tại nút biên (4.4) và yêu cầu chuyên gia xem xét/theo dõi ca bệnh (4.6) đã được trình bày ở Mục 5.3.3; dưới đây là 14 lược đồ tuần tự còn lại của Module 4.
 
 \begin{figure}[H]
 \centering
@@ -489,7 +486,7 @@ Hai lược đồ cốt lõi gồm sàng lọc AI tại nút biên (4.4) và yê
 \noindent\textit{Mô tả:} Quản lý hợp tác xã tra cứu danh sách phiên kiểm tra và kết quả sàng lọc AI của thành viên thuộc đơn vị mình sau khi hệ thống xác nhận nông dân vẫn là thành viên hiện tại, kèm tải ảnh thu nhỏ từ Node HTX.
 
 \FloatBarrier
-\subsection*{5. Module 5: Kho tri thức, trợ lý RAG và học liên kết}
+\section{Module 5: Kho tri thức, trợ lý RAG và học liên kết}
 
 Trình bày đầy đủ 14 lược đồ tuần tự thuộc Module 5, bao gồm kho tri thức nông học, trợ lý hỏi đáp RAG và toàn bộ vòng đời huấn luyện, đánh giá, triển khai mô hình học liên kết (Cross-Silo FL).
 
