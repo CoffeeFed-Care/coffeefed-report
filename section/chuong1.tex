@@ -6,7 +6,7 @@ Theo số liệu ngành nông nghiệp năm 2024, cà phê Việt Nam có tổng
 
 Biểu hiện trên lá cà phê có thể thay đổi theo stress, dinh dưỡng, bóng che, độ cao và giống, khiến nhiều nguyên nhân dễ chồng lấn với nhau \cite{ref13}; giống và địa điểm cũng ảnh hưởng đến khả năng kháng gỉ sắt \cite{ref14}, và các khảo sát thực địa quy mô nhỏ chưa đủ cơ sở để suy rộng tỷ lệ bệnh cho toàn quốc \cite{ref15}. Vì vậy, một bộ phân loại ảnh đơn thuần không đủ để tự động kết luận nguyên nhân hay kê biện pháp xử lý -- cần một quy trình dữ liệu có kiểm soát, có chuyên gia tham gia xác nhận (human-in-the-loop). Bên cạnh đó, ảnh và nhật ký chăm sóc hiện nằm rải rác ở nhiều đơn vị, khác giống, địa điểm, thiết bị và cách gán nhãn, trong khi các rào cản về quyền riêng tư, bí mật thương mại và quyền kiểm soát dữ liệu giữa các nông trại/hợp tác xã vẫn chưa được giải quyết rõ ràng \cite{ref16}.
 
-Vì những giới hạn đó, một mô hình phân loại ảnh đứng riêng không đủ tin cậy để tự kết luận nguyên nhân hay đưa ra hướng xử lý. Hệ thống cần lưu kèm bối cảnh canh tác, kiểm tra chất lượng đầu vào và giữ chuyên gia nông nghiệp tham gia ở các ca không chắc chắn. Đồng thời, để nhiều HTX cùng cải thiện mô hình AI mà không phải gom toàn bộ ảnh gốc về một máy chủ chung, nhóm chọn thiết kế nền tảng CoffeeFed Care theo hướng quản trị dữ liệu phân tán ngay từ đầu.
+Trong ngữ cảnh nghiệp vụ thực tế, mỗi hợp tác xã (HTX) hoạt động như một đơn vị quản trị dữ liệu độc lập, tự sở hữu và lưu trữ riêng biệt toàn bộ dữ liệu thô phát sinh từ các nông hộ thành viên --- bao gồm ảnh gốc lá cây, hồ sơ khu trồng và nhật ký canh tác --- ngay trên hạ tầng cục bộ (nút biên) của riêng mình, tuyệt đối không gom tập trung hay trộn chung dữ liệu thô giữa các HTX vào một kho dùng chung. Mọi dữ liệu nghiệp vụ đều được cô lập chặt chẽ theo phạm vi từng HTX; trường hợp cần chuyển ảnh tạm thời cho chuyên gia tuyến trên xem xét chỉ diễn ra khi có xác nhận đồng thuận minh bạch. Xuất phát từ bối cảnh và những giới hạn đó, một mô hình phân loại ảnh đứng riêng không đủ tin cậy để tự kết luận nguyên nhân hay đưa ra hướng xử lý. Hệ thống cần lưu kèm bối cảnh canh tác, kiểm tra chất lượng đầu vào và giữ chuyên gia nông nghiệp tham gia ở các ca không chắc chắn; đồng thời thiết kế nền tảng CoffeeFed Care theo hướng quản trị dữ liệu phân tán ngay từ đầu để nhiều HTX cùng cộng tác cải thiện mô hình AI thông qua trao đổi tham số cập nhật mà vẫn giữ trọn quyền sở hữu dữ liệu gốc của từng đơn vị.
 
 \section{Mục tiêu}
 
@@ -20,7 +20,7 @@ Mục tiêu tổng quát của đề tài là xây dựng nền tảng CoffeeFed
 
 \item Ứng dụng AI để hỗ trợ nhận diện các vấn đề sức khỏe cây từ hình ảnh, cung cấp kết quả dự đoán và mức độ tin cậy để hỗ trợ người dùng trong quá trình theo dõi cây.
 
-\item Hỗ trợ học từ dữ liệu phân tán giữa nhiều nông trại thông qua Federated Learning, góp phần cải thiện mô hình mà không cần tập trung toàn bộ dữ liệu ảnh gốc về một nơi.
+\item Hỗ trợ học từ dữ liệu phân tán giữa nhiều HTX thông qua Federated Learning, góp phần cải thiện mô hình chung trong khi mỗi HTX vẫn tự nắm giữ và lưu trữ riêng dữ liệu thô, không tập trung hay trộn chung ảnh gốc về một kho dữ liệu dùng chung.
 
 \end{itemize}
 
@@ -38,7 +38,7 @@ Mục tiêu tổng quát của đề tài là xây dựng nền tảng CoffeeFed
 
 \item \textbf{Quản lý tri thức chuyên môn:} Cung cấp thư viện thông tin về các vấn đề sức khỏe cây cà phê, triệu chứng, hướng xử lý đã được kiểm soát nội dung, quy trình canh tác và các kiến thức liên quan đến cây cà phê.
 
-\item \textbf{Học liên kết giữa các HTX:} Cho phép nhiều HTX cùng cải thiện mô hình AI thông qua Federated Learning mà không cần tập trung toàn bộ ảnh gốc về một nơi.
+\item \textbf{Học liên kết giữa các HTX:} Cho phép nhiều HTX cùng cải thiện mô hình AI thông qua Federated Learning bằng cách chỉ trao đổi tham số cập nhật mô hình, bảo đảm mỗi HTX tự sở hữu và lưu trữ riêng dữ liệu gốc mà không trộn chung dữ liệu thô giữa các đơn vị.
 
 \item \textbf{Quản lý vòng đời mô hình:} Hỗ trợ theo dõi phiên bản mô hình, kết quả huấn luyện, phân phối mô hình mới đến HTX và quay lại phiên bản trước khi cần thiết.
 
@@ -52,7 +52,7 @@ Mục tiêu tổng quát của đề tài là xây dựng nền tảng CoffeeFed
 
 \item \textbf{Nền tảng người dùng:} Hệ thống bao gồm ứng dụng di động cho nông dân có hỗ trợ ghi nhận ngoại tuyến khi mất mạng tại vườn, cùng cổng web phục vụ chuyên gia nông nghiệp, quản lý HTX và quản trị viên.
 
-\item \textbf{Kiến trúc nghiệp vụ và cô lập dữ liệu:} Máy chủ nghiệp vụ tổ chức theo kiến trúc phân tách module, thiết kế API chuẩn hóa, hỗ trợ trao đổi thời gian thực và cô lập dữ liệu chặt chẽ giữa các HTX; toàn bộ ảnh gốc được lưu cục bộ tại nút biên của từng HTX.
+\item \textbf{Kiến trúc nghiệp vụ và cô lập dữ liệu:} Máy chủ nghiệp vụ tổ chức theo kiến trúc phân tách module, thiết kế API chuẩn hóa, hỗ trợ trao đổi thời gian thực và cô lập dữ liệu chặt chẽ theo phạm vi từng HTX; mỗi HTX tự sở hữu và lưu trữ riêng toàn bộ ảnh gốc tại nút biên cục bộ, không trộn chung dữ liệu thô giữa các đơn vị.
 
 \item \textbf{Dịch vụ AI và học liên kết:} Hệ thống tích hợp ba nhóm chức năng AI gồm sàng lọc bệnh lá kèm cơ chế từ chối dự đoán khi độ tin cậy thấp, hỗ trợ đánh giá dinh dưỡng gắn ngữ cảnh và trợ lý hỏi đáp kỹ thuật dựa trên kho tri thức chuẩn hóa.
 
