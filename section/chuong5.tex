@@ -90,9 +90,7 @@ Chuyên gia lọc và mở hồ sơ ca bệnh gồm ảnh chụp, kết quả AI
 \caption{Sơ đồ hoạt động huấn luyện liên kết (Federated Learning) và triển khai mô hình}
 \end{figure}
 
-Kỹ sư AI mở rộng lớp đầu ra nếu có nhóm bệnh mới, chọn mô hình cơ sở, tuyển chọn các Node tham gia và thiết lập siêu tham số. FL Server phân phối mô hình xuống các Node HTX để huấn luyện cục bộ rồi gộp trọng số thành mô hình toàn cục mới cho Kỹ sư AI kiểm thử. Nếu chưa đạt ngưỡng thì điều chỉnh cấu hình huấn luyện lại; nếu đạt, hệ thống lưu phiên bản mới để Quản lý HTX duyệt và Node Agent tải về áp dụng.
-
-\noindent\textit{\textbf{\href{https://drive.google.com/file/d/1CkEgrffZV3gJKKE0k7CXnl2mp4p8bevo/view?usp=drivesdk}{Xem chi tiết tại đây}}}\par
+Kỹ sư AI mở rộng lớp đầu ra nếu có nhóm bệnh mới, chọn mô hình cơ sở, tuyển chọn các Node tham gia và thiết lập siêu tham số. FL Server phân phối mô hình xuống các Node HTX để huấn luyện cục bộ rồi gộp trọng số thành mô hình toàn cục mới cho Kỹ sư AI kiểm thử. Nếu chưa đạt ngưỡng thì điều chỉnh cấu hình huấn luyện lại; nếu đạt, hệ thống lưu phiên bản mới để Quản lý HTX duyệt và Node Agent tải về áp dụng (bộ sơ đồ hoạt động gốc xem tại Phụ lục~\ref{app:links}).
 
 \subsection{Mô hình hóa tương tác}
 
@@ -221,7 +219,7 @@ Module tri thức hệ thống và model AI quản lý kho tài liệu kỹ thu�
 
 \end{itemize}
 
-\noindent\textit{\href{https://drive.google.com/file/d/18tUbSdDBMGPKMr58lLjPA0BtcJhrizT6/view?usp=sharing}{Xem chi tiết tại đây}}\par
+Toàn bộ bộ sơ đồ Use Case gốc của 5 module được tổng hợp đường dẫn tại Phụ lục~\ref{app:links}.
 
 \section{Giải pháp công nghệ}
 
@@ -512,7 +510,7 @@ CoffeeFed Care kết hợp kiến trúc phân tầng tập trung (Spring Boot Mo
 
 \subsection{Thiết kế sitemap}
 
-Sitemap của CoffeeFed Care mô tả cấu trúc các trang và điều hướng giữa chúng, tổ chức theo tính năng. Từ trang gốc, hệ thống chia thành năm nhóm: Hệ thống, Hợp tác xã, Canh tác, Sàng lọc, và Tri thức và AI, mỗi nhóm có tối đa ba cấp trang. Bảy loại người dùng được biểu thị bằng bảy màu; màu của ô cho biết vai trò nào dùng trang đó, và trang dùng chung nhiều vai trò có nhiều sọc màu ở mép trái. Nhờ vậy sơ đồ thể hiện được sự tương tác giữa các vai trò trong từng tính năng, ví dụ Nông dân gửi yêu cầu tham gia HTX và Quản lý HTX duyệt yêu cầu đó. Đường nét đứt biểu thị liên kết giữa các tính năng. Tài liệu thiết kế Sitemap chi tiết nằm tại đường dẫn sau: \href{https://drive.google.com/file/d/1Zgm2yfKO5NQk2F1g6YAGesoxYlnZa5xj/view?usp=sharing}{Xem chi tiết tại đây}
+Sitemap của CoffeeFed Care mô tả cấu trúc các trang và điều hướng giữa chúng, tổ chức theo tính năng. Từ trang gốc, hệ thống chia thành năm nhóm: Hệ thống, Hợp tác xã, Canh tác, Sàng lọc, và Tri thức và AI, mỗi nhóm có tối đa ba cấp trang. Bảy loại người dùng được biểu thị bằng bảy màu; màu của ô cho biết vai trò nào dùng trang đó, và trang dùng chung nhiều vai trò có nhiều sọc màu ở mép trái. Nhờ vậy sơ đồ thể hiện được sự tương tác giữa các vai trò trong từng tính năng, ví dụ Nông dân gửi yêu cầu tham gia HTX và Quản lý HTX duyệt yêu cầu đó. Đường nét đứt biểu thị liên kết giữa các tính năng. Tài liệu thiết kế Sitemap độ phân giải gốc được tổng hợp tại Phụ lục~\ref{app:links}.
 
 \begin{figure}[!htbp]
 \centering
@@ -634,26 +632,22 @@ Nghiệp vụ sàng lọc bắt đầu từ việc lưu ảnh cục bộ tại n
 \caption{Lược đồ thực thể liên kết mở rộng (EERD)}\label{fig:eerd}
 \end{figure}
 
-\noindent\textit{Xem chi tiết tại đây}\par
-
 \subsubsection{Thiết kế luận lý}
 
-Thiết kế luận lý thực hiện ánh xạ (mapping) lược đồ EERD sang mô hình quan hệ gồm các lược đồ bảng, khoá chính, khoá ngoại và liên kết giữa chúng. Từ 71 thực thể ban đầu, quá trình ánh xạ thu được 72 bảng quan hệ dựa trên các quy tắc sau:
+Thiết kế luận lý thực hiện ánh xạ (mapping) lược đồ EERD sang mô hình quan hệ gồm các lược đồ bảng, khoá chính, khoá ngoại và liên kết giữa chúng. Từ 71 kiểu thực thể ban đầu, quá trình ánh xạ thu được 72 bảng quan hệ dựa trên các quy tắc sau:
 \begin{itemize}
 \item \textbf{Ánh xạ cây chuyên biệt hoá:} Hai cây chuyên biệt hoá \texttt{Account} và \texttt{CultivationLog} tách thành bảng cha và các bảng con dùng chung khoá chính (kèm cột phân loại \texttt{role}, \texttt{activity\_type} để ràng buộc tính rời nhau ở mức dữ liệu). Riêng cây \texttt{NodeImage} gộp ba lớp con (\texttt{LeafImage}, \texttt{FieldImage}, \texttt{LogImage}) vào chung một bảng \texttt{NODE\_IMAGE} theo cột \texttt{image\_kind} nhằm tránh phép nối bảng thừa khi truy vấn ảnh cục bộ (giảm 3 bảng).
-\item \textbf{Ánh xạ quan hệ nhiều--nhiều (M:N):} Bốn quan hệ nhiều--nhiều được tách thành 4 bảng trung gian gồm \texttt{AI\_RESULT\_RECOMMENDATION}, \texttt{AI\_CHAT\_MESSAGE\_CITATION}, \texttt{DATASET\_SNAPSHOT\_IMAGE\_LABEL} và \texttt{DATA\_RELEASE\_IMAGE}.
+\item \textbf{Ánh xạ mối liên kết nhiều--nhiều (M:N):} Bốn mối liên kết nhiều--nhiều được tách thành 4 bảng trung gian gồm \texttt{AI\_RESULT\_RECOMMENDATION}, \texttt{AI\_CHAT\_MESSAGE\_CITATION}, \texttt{DATASET\_SNAPSHOT\_IMAGE\_LABEL} và \texttt{DATA\_RELEASE\_IMAGE}.
 \item \textbf{Ánh xạ thuộc tính đa trị và dẫn xuất:} Hai thuộc tính đa trị \texttt{EXPERT.specialization} và \texttt{NODE\_IMAGE.quality\_issues} được giữ trực tiếp dạng cột mảng phù hợp với PostgreSQL; thuộc tính dẫn xuất \texttt{SEASON.actual\_yield\_kg} được tính từ dữ liệu thu hoạch nên không lưu thành cột riêng.
 \end{itemize}
 
-Hình~\ref{fig:relational_schema} thể hiện lược đồ quan hệ ánh xạ đầy đủ gồm 72 bảng cùng khoá chính, khoá ngoại và liên kết giữa các bảng.
+Hình~\ref{fig:relational_schema} thể hiện lược đồ quan hệ ánh xạ đầy đủ gồm 72 bảng cùng khoá chính, khoá ngoại và liên kết giữa các bảng (tệp lược đồ gốc được tổng hợp tại Phụ lục~\ref{app:links}).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/database/relational_schema.png}
 \caption{Lược đồ quan hệ ánh xạ từ EERD}\label{fig:relational_schema}
 \end{figure}
-
-\noindent\textit{\href{https://drive.google.com/file/d/1j_CpZj3bkMTKxpA0v5AK16GbcsSdrnBf/view?usp=sharing}{Xem chi tiết tại đây}}\par
 
 \subsubsection{Thiết kế vật lý}
 
@@ -965,7 +959,7 @@ Mỗi câu hỏi gửi tới chatbot RAG \cite{ref87} đi qua 10 bước xử l�
 
 \subsection{Thiết kế API}
 
-Các module của Business Backend giao tiếp với ứng dụng di động và web portal qua bộ RESTful API thiết kế theo hướng contract-first bằng OpenAPI 3.0.3 (xem đặc tả chi tiết tại \href{https://app.swaggerhub.com/apis-docs/hcmut-26b/CoffeeFedCareAPI/1.0.0?view=uiDocs}{SwaggerHub}). Các hình từ Hình~\ref{fig:api_identity} đến Hình~\ref{fig:api_admin} minh họa các nhóm endpoint chính của mười module nghiệp vụ.
+Các module của Business Backend giao tiếp với ứng dụng di động và web portal qua bộ RESTful API thiết kế theo hướng contract-first bằng OpenAPI 3.0.3 (đường dẫn đặc tả chi tiết trên SwaggerHub được tổng hợp tại Phụ lục~\ref{app:links}). Các hình từ Hình~\ref{fig:api_identity} đến Hình~\ref{fig:api_admin} minh họa các nhóm endpoint chính của mười module nghiệp vụ.
 
 \begin{figure}[!htbp]
 \centering
@@ -1051,7 +1045,7 @@ Module Administration cung cấp các API xem nhật ký hoạt động hệ th�
 
 \subsubsection{Giao diện Mobile App}
 
-Giao diện ứng dụng di động cho nông dân ưu tiên chữ rõ, ít bước thao tác và phân nhóm tính năng trực quan để người dùng lớn tuổi vẫn sử dụng được ngoài vườn (chi tiết thiết kế tại \href{https://www.figma.com/design/Yl7jap1diRtfr5tinLbaaW/Mobile-App-CoffeeFed-Care?node-id=417-1057&p=f&t=vn9o8n77d3uXdanO-0}{Figma}). Các màn hình chính gồm trang chủ và hồ sơ cá nhân (Hình~\ref{fig:ui_mobile_home}), luồng chụp ảnh sàng lọc AI và hỗ trợ (Hình~\ref{fig:ui_mobile_ai}), cùng màn hình quản lý khu trồng và nhật ký canh tác (Hình~\ref{fig:ui_mobile_farm}).
+Giao diện ứng dụng di động cho nông dân ưu tiên chữ rõ, ít bước thao tác và phân nhóm tính năng trực quan để người dùng lớn tuổi vẫn sử dụng được ngoài vườn (đường dẫn thiết kế giao diện Figma chi tiết được tổng hợp tại Phụ lục~\ref{app:links}). Các màn hình chính gồm trang chủ và hồ sơ cá nhân (Hình~\ref{fig:ui_mobile_home}), luồng chụp ảnh sàng lọc AI và hỗ trợ (Hình~\ref{fig:ui_mobile_ai}), cùng màn hình quản lý khu trồng và nhật ký canh tác (Hình~\ref{fig:ui_mobile_farm}).
 
 \begin{figure}[!htbp]
 \centering

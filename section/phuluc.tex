@@ -587,3 +587,48 @@ Trình bày đầy đủ 14 lược đồ tuần tự thuộc Module 5, bao gồ
 \caption{Sơ đồ tuần tự quản lý tập dữ liệu kiểm thử chuẩn của hệ thống (5.14)}
 \end{figure}
 \noindent\textit{Mô tả:} Kỹ sư AI quản lý các bản chụp tập kiểm thử độc lập (\texttt{DatasetSnapshot} loại \texttt{TEST\_SET}), theo dõi số lượng ảnh, phân bố nhãn và lịch sử sử dụng trong các lần đánh giá \texttt{ModelEvaluation} kèm ghi nhật ký \texttt{AuditLog}.
+
+\chapter{Danh mục đường dẫn tài liệu và lược đồ thiết kế chi tiết}\label{app:links}
+
+Phụ lục này tổng hợp đường dẫn tới các tệp lược đồ độ phân giải gốc, đặc tả API và bản thiết kế giao diện được tham chiếu trong Chương 5. Các hạng mục chưa có liên kết lưu trữ được để trống để nhóm bổ sung sau.
+
+\urldef\urlActivity\url{https://drive.google.com/file/d/1CkEgrffZV3gJKKE0k7CXnl2mp4p8bevo/view?usp=drivesdk}
+\urldef\urlUseCase\url{https://drive.google.com/file/d/18tUbSdDBMGPKMr58lLjPA0BtcJhrizT6/view?usp=sharing}
+\urldef\urlSitemap\url{https://drive.google.com/file/d/1Zgm2yfKO5NQk2F1g6YAGesoxYlnZa5xj/view?usp=sharing}
+\urldef\urlSeqOne\url{https://drive.google.com/file/d/1rLGV4gcsUgVw7ftNWq67jcH_E53t5YNC/view?usp=drivesdk}
+\urldef\urlSeqTwo\url{https://drive.google.com/file/d/1S1P-FBRqiINDylt4eXHwKZ8X_HZeqOXo/view?usp=drivesdk}
+\urldef\urlSeqThree\url{https://drive.google.com/file/d/1bbiRrCCfuJF4W2ozMsPFD-VqgbX5GOP5/view?usp=drivesdk}
+\urldef\urlSeqFour\url{https://drive.google.com/file/d/1mHnP1iPngPZi3LGI3QH_aVQWzvSH942K/view?usp=drivesdk}
+\urldef\urlSeqFive\url{https://drive.google.com/file/d/1g7uC7DVUV5n5ZYLrYm5XG34OF8cZ08zK/view?usp=drivesdk}
+\urldef\urlMapping\url{https://drive.google.com/file/d/1j_CpZj3bkMTKxpA0v5AK16GbcsSdrnBf/view?usp=sharing}
+\urldef\urlApi\url{https://app.swaggerhub.com/apis-docs/hcmut-26b/CoffeeFedCareAPI/1.0.0?view=uiDocs}
+\urldef\urlFigmaMobile\url{https://www.figma.com/design/Yl7jap1diRtfr5tinLbaaW/Mobile-App-CoffeeFed-Care?node-id=417-1057&p=f&t=vn9o8n77d3uXdanO-0}
+
+\begingroup\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\centering\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|}
+\caption{Tổng hợp đường dẫn tài liệu và lược đồ thiết kế chi tiết}\label{tab:app_links}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Hạng mục tài liệu / lược đồ} & \hd \textbf{Mục tham chiếu} & \hd \textbf{Đường dẫn chi tiết} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Hạng mục tài liệu / lược đồ} & \hd \textbf{Mục tham chiếu} & \hd \textbf{Đường dẫn chi tiết} \\ \hline
+\endhead
+Sơ đồ hoạt động (Activity Diagrams) & Mục 5.1.1 & \urlActivity \\ \hline
+Sơ đồ Use Case (5 module) & Mục 5.1.2 & \urlUseCase \\ \hline
+Sơ đồ kiến trúc hệ thống (Component Diagram) & Mục 5.3.1 &  \\ \hline
+Sơ đồ thiết kế Sitemap & Mục 5.3.2 & \urlSitemap \\ \hline
+Lược đồ tuần tự -- Module 1 (.drawio) & Mục 5.3.3, Phụ lục B.1 & \urlSeqOne \\ \hline
+Lược đồ tuần tự -- Module 2 (.drawio) & Mục 5.3.3, Phụ lục B.2 & \urlSeqTwo \\ \hline
+Lược đồ tuần tự -- Module 3 (.drawio) & Mục 5.3.3, Phụ lục B.3 & \urlSeqThree \\ \hline
+Lược đồ tuần tự -- Module 4 (.drawio) & Mục 5.3.3, Phụ lục B.4 & \urlSeqFour \\ \hline
+Lược đồ tuần tự -- Module 5 (.drawio) & Mục 5.3.3, Phụ lục B.5 & \urlSeqFive \\ \hline
+Lược đồ thực thể liên kết mở rộng (EERD) & Mục 5.3.4.1, Phụ lục A &  \\ \hline
+Lược đồ ánh xạ từ EERD (Mapping) & Mục 5.3.4.2 & \urlMapping \\ \hline
+Kiến trúc mô hình AI (M1, M2, M3) & Mục 5.3.5 &  \\ \hline
+Đặc tả RESTful API (OpenAPI 3.0.3 -- SwaggerHub) & Mục 5.3.6 & \urlApi \\ \hline
+Thiết kế giao diện Mobile App (Figma) & Mục 5.3.7.1 & \urlFigmaMobile \\ \hline
+Thiết kế giao diện Web Portal (Figma) & Mục 5.3.7.2 &  \\ \hline
+\end{xltabular}
+\endgroup
