@@ -1,8 +1,10 @@
-\chapter{Mô tả chi tiết các kiểu thực thể và mối liên kết trong lược đồ EERD}\label{app:eerd}
+\frontchapter{Phụ lục}
+
+\section{Mô tả chi tiết các kiểu thực thể và mối liên kết trong lược đồ EERD}\label{app:eerd}
 
 Phụ lục này trình bày chi tiết các nhóm kiểu thực thể cốt lõi, thuộc tính nghiệp vụ, các mối liên kết, kiểu thực thể yếu và cây chuyên biệt hoá trong lược đồ thực thể liên kết mở rộng (EERD) của hệ thống CoffeeFed Care (Mục 5.3.4.1).
 
-\section{Các nhóm kiểu thực thể tiêu biểu}
+\subsection{Các nhóm kiểu thực thể tiêu biểu}
 
 \noindent\textbf{a) Kiểu thực thể quản lý Người dùng và Hệ thống}
 
@@ -53,7 +55,7 @@ Phụ lục này trình bày chi tiết các nhóm kiểu thực thể cốt lõ
 \item \textbf{AiChatSession và AiChatMessage:} Quản lý phiên hỏi đáp với chatbot; AiChatMessage lưu role, content, intent, handover\_suggested cùng đánh giá của nông dân (feedback\_rating, feedback\_comment).
 \end{itemize}
 
-\section{Các mối liên kết giữa các kiểu thực thể}
+\subsection{Các mối liên kết giữa các kiểu thực thể}
 
 Ngoài thuộc tính của từng kiểu thực thể, 99 mối liên kết trong lược đồ mô tả cách dữ liệu gắn kết xuyên suốt các luồng nghiệp vụ.
 
@@ -83,7 +85,7 @@ Ngoài thuộc tính của từng kiểu thực thể, 99 mối liên kết tron
 \item \textbf{ModelVersion -- ModelVersion (derived\_from, 1:N):} Ghi mối liên kết phiên bản cha -- phiên bản con khi tinh chỉnh hoặc tổng hợp mô hình mới.
 \end{itemize}
 
-\section{Các kiểu thực thể yếu và cây chuyên biệt hoá}
+\subsection{Các kiểu thực thể yếu và cây chuyên biệt hoá}
 
 \noindent\textbf{a) Kiểu thực thể yếu}
 
@@ -105,11 +107,11 @@ Lược đồ có 16 kiểu thực thể yếu không tồn tại độc lập; 
 \item \textbf{NodeImage $\rightarrow$ \{LeafImage, FieldImage, LogImage\}:} Rời nhau, tham gia toàn phần. Mỗi ảnh tại nút biên thuộc đúng một loại: ảnh lá sàng lọc, ảnh khu trồng hoặc ảnh minh hoạ nhật ký.
 \end{itemize}
 
-\chapter{Bổ sung các lược đồ tuần tự chi tiết theo từng module}\label{app:seq}
+\section{Bổ sung các lược đồ tuần tự chi tiết theo từng module}\label{app:seq}
 
 Trong Mục 5.3.3, báo cáo đã trình bày 7 lược đồ tuần tự tiêu biểu cho các luồng cốt lõi của hệ thống (1.1, 1.2, 3.1, 3.3, 3.4, 4.4 và 4.6). Phụ lục này bổ sung toàn bộ 65 lược đồ tuần tự còn lại của 5 module nghiệp vụ cùng mô tả tóm tắt tương ứng.
 
-\section{Module 1: Quản lý tài khoản, xác thực và chữ ký đồng thuận}
+\subsection{Module 1: Quản lý tài khoản, xác thực và chữ ký đồng thuận}
 
 Hai lược đồ cốt lõi gồm đăng ký tài khoản (1.1) và đăng nhập bằng mật khẩu (1.2) đã được trình bày ở Mục 5.3.3; dưới đây là 16 lược đồ tuần tự còn lại của Module 1.
 
@@ -226,7 +228,7 @@ Hai lược đồ cốt lõi gồm đăng ký tài khoản (1.1) và đăng nh�
 \noindent\textit{Mô tả:} Cho phép ứng dụng xin phiếu truy cập ngắn hạn từ máy chủ trung tâm sau khi kiểm tra quyền sở hữu/phạm vi truy cập \texttt{NodeImage}, sau đó dùng token này truy xuất trực tiếp tệp ảnh cục bộ trên \texttt{LocalStorage} tại Node HTX.
 
 \FloatBarrier
-\section{Module 2: Quản lý hợp tác xã, thành viên và nút biên}
+\subsection{Module 2: Quản lý hợp tác xã, thành viên và nút biên}
 
 Trình bày đầy đủ 13 lược đồ tuần tự thuộc Module 2, bao quát vòng đời đăng ký hợp tác xã, quản lý thành viên, đội ngũ chuyên gia và vận hành nút biên (Node HTX).
 
@@ -322,7 +324,7 @@ Trình bày đầy đủ 13 lược đồ tuần tự thuộc Module 2, bao quá
 \noindent\textit{Mô tả:} Sau khi rời hợp tác xã, nông dân có thể gửi yêu cầu xóa ảnh cục bộ còn lưu tại nút biên cũ; hệ thống xác minh tư cách thành viên đã kết thúc, lưu \texttt{ImageDeletionRequest}, chờ xác nhận và ra lệnh cho \texttt{NodeAgent} xóa vật lý tệp ảnh.
 
 \FloatBarrier
-\section{Module 3: Quản lý khu trồng, canh tác và cảnh báo dịch hại}
+\subsection{Module 3: Quản lý khu trồng, canh tác và cảnh báo dịch hại}
 
 Ba lược đồ cốt lõi gồm xem/thêm khu trồng (3.1), quản lý mùa vụ (3.3) và ghi nhận nhật ký canh tác (3.4) đã được trình bày ở Mục 5.3.3; dưới đây là 8 lược đồ tuần tự bổ sung của Module 3.
 
@@ -383,7 +385,7 @@ Ba lược đồ cốt lõi gồm xem/thêm khu trồng (3.1), quản lý mùa v
 \noindent\textit{Mô tả:} Chuyên gia tuyến nền tảng tra cứu, sắp xếp thứ tự, thêm mới hoặc cập nhật bộ mẫu công việc chăm sóc \texttt{StageTaskTemplate} tương ứng từng giai đoạn sinh trưởng của cây cà phê kèm ghi nhận \texttt{AuditLog}.
 
 \FloatBarrier
-\section{Module 4: Sàng lọc sức khỏe cây và quy trình ca chuyên gia}
+\subsection{Module 4: Sàng lọc sức khỏe cây và quy trình ca chuyên gia}
 
 Hai lược đồ cốt lõi gồm sàng lọc AI tại nút biên (4.4) và yêu cầu chuyên gia xem xét/theo dõi ca bệnh (4.6) đã được trình bày ở Mục 5.3.3; dưới đây là 14 lược đồ tuần tự còn lại của Module 4.
 
@@ -486,7 +488,7 @@ Hai lược đồ cốt lõi gồm sàng lọc AI tại nút biên (4.4) và yê
 \noindent\textit{Mô tả:} Quản lý hợp tác xã tra cứu danh sách phiên kiểm tra và kết quả sàng lọc AI của thành viên thuộc đơn vị mình sau khi hệ thống xác nhận nông dân vẫn là thành viên hiện tại, kèm tải ảnh thu nhỏ từ Node HTX.
 
 \FloatBarrier
-\section{Module 5: Kho tri thức, trợ lý RAG và học liên kết}
+\subsection{Module 5: Kho tri thức, trợ lý RAG và học liên kết}
 
 Trình bày đầy đủ 14 lược đồ tuần tự thuộc Module 5, bao gồm kho tri thức nông học, trợ lý hỏi đáp RAG và toàn bộ vòng đời huấn luyện, đánh giá, triển khai mô hình học liên kết (Cross-Silo FL).
 
@@ -588,7 +590,7 @@ Trình bày đầy đủ 14 lược đồ tuần tự thuộc Module 5, bao gồ
 \end{figure}
 \noindent\textit{Mô tả:} Kỹ sư AI quản lý các bản chụp tập kiểm thử độc lập (\texttt{DatasetSnapshot} loại \texttt{TEST\_SET}), theo dõi số lượng ảnh, phân bố nhãn và lịch sử sử dụng trong các lần đánh giá \texttt{ModelEvaluation} kèm ghi nhật ký \texttt{AuditLog}.
 
-\chapter{Danh mục đường dẫn tài liệu và lược đồ thiết kế chi tiết}\label{app:links}
+\section{Danh mục đường dẫn tài liệu và lược đồ thiết kế chi tiết}\label{app:links}
 
 Phụ lục này tổng hợp đường dẫn tới các tệp lược đồ độ phân giải gốc, đặc tả API và bản thiết kế giao diện được tham chiếu trong Chương 5. Các hạng mục chưa có liên kết lưu trữ được để trống để nhóm bổ sung sau.
 

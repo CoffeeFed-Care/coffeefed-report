@@ -161,7 +161,7 @@
 \fancypagestyle{plain}{}  % trang mở đầu chương dùng cùng header/footer
 
 % Chương không đánh số nhưng có trong mục lục
-\newcommand{\frontchapter}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
+\newcommand{\frontchapter}[1]{\cleardoublepage\phantomsection\chapter*{#1}\addcontentsline{toc}{chapter}{#1}\markboth{#1}{#1}}
 
 %=====================================================================
 \begin{document}
@@ -250,9 +250,18 @@ SỨC KHỎE CÂY CÀ PHÊ LIÊN NÔNG TRẠI.\par}
 \input{section/chuong8}
 \input{section/tailieuthamkhao}
 \appendix
-\titleformat{\chapter}[hang]
-  {\normalfont\setstretch{1.05}\LARGE\bfseries\raggedright}{\appendixname\ \thechapter.}{0.5em}{}
-\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{Phụ lục~}\protect\setlength{\protect\cftchapnumwidth}{5.8em}}
+\captionsetup{list=no}
+\setcounter{section}{0}
+\setcounter{subsection}{0}
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\theHsection}{app.\Alph{section}}
+\renewcommand{\theHsubsection}{app.\Alph{section}.\arabic{subsection}}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\titleformat{\section}{\normalfont\setstretch{1.05}\large\bfseries\color{primary}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\setstretch{1.05}\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\addtocontents{toc}{\protect\renewcommand{\protect\cftsecaftersnum}{.}\protect\setlength{\protect\cftsecnumwidth}{1.8em}}
 \input{section/phuluc}
 
 \end{document}
