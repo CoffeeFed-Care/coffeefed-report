@@ -1,12 +1,10 @@
-\chapter*{Phụ lục}\addcontentsline{toc}{chapter}{Phụ lục}
+\chapter{Mô tả chi tiết các kiểu thực thể và mối liên kết trong lược đồ EERD}\label{app:eerd}
 
-\section*{Mô tả chi tiết các thực thể và mối quan hệ trong lược đồ EERD}
+Phụ lục này trình bày chi tiết các nhóm kiểu thực thể cốt lõi, thuộc tính nghiệp vụ, các mối liên kết, kiểu thực thể yếu và cây chuyên biệt hoá trong lược đồ thực thể liên kết mở rộng (EERD) của hệ thống CoffeeFed Care (Mục 5.3.4.1).
 
-Phụ lục này trình bày chi tiết các nhóm thực thể cốt lõi, thuộc tính nghiệp vụ và các loại mối quan hệ trong lược đồ thực thể liên kết mở rộng (EERD) của hệ thống CoffeeFed Care (Mục 5.3.4.1).
+\section{Các nhóm kiểu thực thể tiêu biểu}
 
-\subsection*{1. Các nhóm thực thể tiêu biểu}
-
-\noindent\textbf{a) Thực thể quản lý Người dùng và Hệ thống}
+\noindent\textbf{a) Kiểu thực thể quản lý Người dùng và Hệ thống}
 
 \begin{itemize}
 \item \textbf{Account:} Lưu user\_id, email, email\_verified, phone\_number, password\_hash, google\_id, full\_name, gender, avatar\_object\_key, địa chỉ phức hợp (house\_number, street, ward, province), role, status, must\_change\_password, locked\_at, lock\_reason và last\_login\_at.
@@ -16,7 +14,7 @@ Phụ lục này trình bày chi tiết các nhóm thực thể cốt lõi, thu�
 \item \textbf{RefreshToken, DeviceToken, BackupJob, RestoreJob và IdempotencyKey:} Quản lý phiên đăng nhập, mã thiết bị nhận thông báo, tiến trình sao lưu/khôi phục và khoá chống trùng lặp thao tác ghi.
 \end{itemize}
 
-\noindent\textbf{b) Thực thể Hợp tác xã, Nút biên và Đồng thuận dữ liệu}
+\noindent\textbf{b) Kiểu thực thể Hợp tác xã, Nút biên và Đồng thuận dữ liệu}
 
 \begin{itemize}
 \item \textbf{Cooperative:} Lưu name, registration\_number, description, location, địa chỉ phức hợp, email, phone\_number, logo\_object\_key, uses\_platform\_experts, fl\_opt\_in, trạng thái duyệt/tạm ngưng và thông tin thoả thuận dữ liệu (data\_agreement\_version, data\_agreement\_signed\_at, data\_withdrawn\_at).
@@ -26,7 +24,7 @@ Phụ lục này trình bày chi tiết các nhóm thực thể cốt lõi, thu�
 \item \textbf{ImageDeletionRequest:} Lưu yêu cầu xoá ảnh cục bộ của nông dân với status, reason, image\_count, reviewed\_at, ordered\_at và completed\_at.
 \end{itemize}
 
-\noindent\textbf{c) Thực thể Canh tác và Cảnh báo}
+\noindent\textbf{c) Kiểu thực thể Canh tác và Cảnh báo}
 
 \begin{itemize}
 \item \textbf{Field và Planting:} Field lưu name, address, location, boundary (không gian), total\_area\_ha, soil\_type và status. Planting lưu plant\_variety, planting\_date, number\_plant, removed\_at và thuộc tính dẫn xuất density\_per\_ha.
@@ -35,17 +33,17 @@ Phụ lục này trình bày chi tiết các nhóm thực thể cốt lõi, thu�
 \item \textbf{DiseaseAlert và WeatherRecord:} DiseaseAlert lưu cảnh báo theo ward, province, severity, window\_start, window\_end và thuộc tính dẫn xuất case\_count; WeatherRecord lưu dữ liệu thời tiết theo khoá hợp (location\_key, kind, recorded\_at).
 \end{itemize}
 
-\noindent\textbf{d) Thực thể Ảnh cục bộ, Sàng lọc và Ca chuyên gia}
+\noindent\textbf{d) Kiểu thực thể Ảnh cục bộ, Sàng lọc và Ca chuyên gia}
 
 \begin{itemize}
 \item \textbf{NodeImage và ba lớp con:} NodeImage lưu storage\_bucket, object\_key, sha256, thumbnail\_key, file\_name, content\_type, size\_bytes và captured\_at trên nút biên. LeafImage bổ sung quality\_status, quality\_score và thuộc tính đa trị quality\_issues; FieldImage và LogImage lần lượt gắn ảnh với khu trồng và nhật ký canh tác.
 \item \textbf{Inspection và AIResult:} Inspection lưu status, sharing\_intent\_at, submitted\_at, completed\_at và failure\_reason. AIResult lưu disease\_confidence, disease\_probabilities, nutrition\_result, threshold\_used, rejected, reject\_reason, explanation và inferred\_at.
-\item \textbf{ImageLabel:} Thực thể mạnh lưu label\_id, source (AI hay chuyên gia), proposed\_label\_name, confidence và labeled\_at, liên kết tới LeafImage và DiseaseLabel.
+\item \textbf{ImageLabel:} Kiểu thực thể mạnh lưu label\_id, source (AI hay chuyên gia), proposed\_label\_name, confidence và labeled\_at, liên kết tới LeafImage và DiseaseLabel.
 \item \textbf{ExpertCase và ExpertAssessment:} ExpertCase lưu handling\_tier, transfer\_consented\_at, creation\_source, farmer\_note, priority, status, close\_reason, assignment\_attempts, opened\_at và resolved\_at. ExpertAssessment lưu verdict, nutrition\_assessment, severity và assessment\_details.
 \item \textbf{InfoRequest, Consultation, ConsultationReply và CaseMessage:} Lưu yêu cầu bổ sung ảnh lá từ chuyên gia, quá trình hội chẩn có kiểm soát đồng thuận và lịch sử tin nhắn trao đổi trực tiếp trong từng ca.
 \end{itemize}
 
-\noindent\textbf{e) Thực thể Học liên kết, Mô hình AI và Tri thức}
+\noindent\textbf{e) Kiểu thực thể Học liên kết, Mô hình AI và Tri thức}
 
 \begin{itemize}
 \item \textbf{DiseaseLabel và ModelVersionLabel:} DiseaseLabel chuẩn hoá danh mục nhãn bệnh (label\_code, label\_kind, name\_vi, description, status); ModelVersionLabel ánh xạ từng nhãn vào đúng vị trí đầu ra (head, slot\_index) của từng phiên bản mô hình.
@@ -55,39 +53,41 @@ Phụ lục này trình bày chi tiết các nhóm thực thể cốt lõi, thu�
 \item \textbf{AiChatSession và AiChatMessage:} Quản lý phiên hỏi đáp với chatbot; AiChatMessage lưu role, content, intent, handover\_suggested cùng đánh giá của nông dân (feedback\_rating, feedback\_comment).
 \end{itemize}
 
-\subsection*{2. Các mối quan hệ giữa thực thể}
+\section{Các mối liên kết giữa các kiểu thực thể}
 
-Ngoài thuộc tính của từng thực thể, 99 mối quan hệ trong lược đồ mô tả cách dữ liệu gắn kết xuyên suốt các luồng nghiệp vụ.
+Ngoài thuộc tính của từng kiểu thực thể, 99 mối liên kết trong lược đồ mô tả cách dữ liệu gắn kết xuyên suốt các luồng nghiệp vụ.
 
-\noindent\textbf{a) Quan hệ hai ngôi và quan hệ nhiều--nhiều}
+\noindent\textbf{a) Mối liên kết hai ngôi và mối liên kết nhiều--nhiều}
 
 \begin{itemize}
-\item \textbf{Farmer -- Field (owns):} Quan hệ 1:N. Một nông dân sở hữu nhiều khu trồng; mỗi khu trồng thuộc đúng một nông dân.
-\item \textbf{Field -- Planting (planted) và Field -- Season -- CultivationLog (has\_season, records):} Chuỗi quan hệ 1:N, cho phép một khu trồng có nhiều đợt trồng giống, nhiều mùa vụ và nhiều nhật ký canh tác.
-\item \textbf{Cooperative -- Node (runs):} Quan hệ 1:1. Mỗi hợp tác xã vận hành một nút biên riêng để lưu ảnh gốc và chạy huấn luyện cục bộ.
-\item \textbf{CooperativeManager -- Cooperative (manages) và Cooperative -- Expert (employs):} Quan hệ N:1 và 1:N. Mỗi hợp tác xã có người quản lý điều hành và có thể có chuyên gia tuyến 1 trực thuộc.
-\item \textbf{Farmer -- Membership -- Cooperative (has, at):} Tách thành thực thể Membership nối giữa Farmer và Cooperative (có thể gắn với JoinRequest gốc) để giữ đủ lịch sử gia nhập và rời hợp tác xã.
-\item \textbf{Node -- NodeImage (stores) và Inspection -- LeafImage (contains):} Quan hệ 1:N. Nút biên lưu toàn bộ ảnh phát sinh; mỗi phiếu kiểm tra gồm ít nhất một ảnh lá và được một nút biên xử lý (served\_by).
+\item \textbf{Farmer -- Field (owns):} Mối liên kết 1:N. Một nông dân sở hữu nhiều khu trồng; mỗi khu trồng thuộc đúng một nông dân.
+\item \textbf{Field -- Planting (planted) và Field -- Season -- CultivationLog (has\_season, records):} Chuỗi mối liên kết 1:N, cho phép một khu trồng có nhiều đợt trồng giống, nhiều mùa vụ và nhiều nhật ký canh tác.
+\item \textbf{Cooperative -- Node (runs):} Mối liên kết 1:1. Mỗi hợp tác xã vận hành một nút biên riêng để lưu ảnh gốc và chạy huấn luyện cục bộ.
+\item \textbf{CooperativeManager -- Cooperative (manages) và Cooperative -- Expert (employs):} Mối liên kết N:1 và 1:N. Mỗi hợp tác xã có người quản lý điều hành và có thể có chuyên gia tuyến 1 trực thuộc.
+\item \textbf{Farmer -- Membership -- Cooperative (has, at):} Tách thành kiểu thực thể Membership nối giữa Farmer và Cooperative (có thể gắn với JoinRequest gốc) để giữ đủ lịch sử gia nhập và rời hợp tác xã.
+\item \textbf{Node -- NodeImage (stores) và Inspection -- LeafImage (contains):} Mối liên kết 1:N. Nút biên lưu toàn bộ ảnh phát sinh; mỗi phiếu kiểm tra gồm ít nhất một ảnh lá và được một nút biên xử lý (served\_by).
 \item \textbf{Inspection -- AIResult (screens) và ModelVersion -- AIResult (inferred\_by):} Mỗi phiếu kiểm tra sinh tối đa một kết quả suy luận (1:1); mỗi kết quả gắn với phiên bản mô hình đã chạy và nhãn bệnh dự đoán (diagnoses).
-\item \textbf{AIResult -- ExpertCase (escalates) và Expert -- ExpertCase (handles):} Quan hệ 1:N, truy vết từ kết quả AI sang ca chuyên gia (kể cả khi mở lại ca) và xác định chuyên gia đang thụ lý.
-\item \textbf{ConsentKey -- ConsentGrant (signs) -- DataRelease (authorises):} Chuỗi quan hệ 1:N yêu cầu mọi đợt chia sẻ ảnh ra ngoài nút biên đều có chữ ký đồng thuận hợp lệ.
-\item \textbf{DataRelease -- NodeImage (releases):} Quan hệ M:N có thuộc tính central\_object\_key, copied\_at và purged\_at, ghi rõ từng ảnh được sao chép tạm lên trung tâm và thời điểm xoá.
-\item \textbf{TrainingRound -- RoundParticipant -- Node (has\_participant, participates\_as):} Thực thể liên kết RoundParticipant nối vòng huấn luyện với từng nút biên tham gia, vì quá trình huấn luyện cục bộ chạy trực tiếp trên Node.
-\item \textbf{DatasetSnapshot -- ImageLabel (includes):} Quan hệ M:N có thuộc tính split và image\_sha256, chốt danh sách nhãn ảnh thuộc từng tập train/val/test để có thể chạy lại thí nghiệm với cùng dữ liệu.
-\item \textbf{AIResult -- KnowledgeItem (recommends) và AiChatMessage -- KnowledgeItemChunk (cites):} Hai quan hệ M:N mang thuộc tính rank, lưu thứ hạng bài tri thức khuyến nghị sau sàng lọc và thứ hạng đoạn tri thức được chatbot trích dẫn.
+\item \textbf{AIResult -- ExpertCase (escalates) và Expert -- ExpertCase (handles):} Mối liên kết 1:N, truy vết từ kết quả AI sang ca chuyên gia (kể cả khi mở lại ca) và xác định chuyên gia đang thụ lý.
+\item \textbf{ConsentKey -- ConsentGrant (signs) -- DataRelease (authorises):} Chuỗi mối liên kết 1:N yêu cầu mọi đợt chia sẻ ảnh ra ngoài nút biên đều có chữ ký đồng thuận hợp lệ.
+\item \textbf{DataRelease -- NodeImage (releases):} Mối liên kết M:N có thuộc tính central\_object\_key, copied\_at và purged\_at, ghi rõ từng ảnh được sao chép tạm lên trung tâm và thời điểm xoá.
+\item \textbf{TrainingRound -- RoundParticipant -- Node (has\_participant, participates\_as):} Kiểu thực thể liên kết RoundParticipant nối vòng huấn luyện với từng nút biên tham gia, vì quá trình huấn luyện cục bộ chạy trực tiếp trên Node.
+\item \textbf{DatasetSnapshot -- ImageLabel (includes):} Mối liên kết M:N có thuộc tính split và image\_sha256, chốt danh sách nhãn ảnh thuộc từng tập train/val/test để có thể chạy lại thí nghiệm với cùng dữ liệu.
+\item \textbf{AIResult -- KnowledgeItem (recommends) và AiChatMessage -- KnowledgeItemChunk (cites):} Hai mối liên kết M:N mang thuộc tính rank, lưu thứ hạng bài tri thức khuyến nghị sau sàng lọc và thứ hạng đoạn tri thức được chatbot trích dẫn.
 \end{itemize}
 
-\noindent\textbf{b) Quan hệ đệ quy}
+\noindent\textbf{b) Mối liên kết đệ quy}
 
 \begin{itemize}
 \item \textbf{Account -- Account (locks, 1:N):} Ghi tài khoản quản trị đã thực hiện khoá một tài khoản khác.
 \item \textbf{ExpertCase -- ExpertCase (supersedes, 1:1):} Nối ca chuyên gia mở lại với ca trước đó bị thay thế, giữ nguyên lịch sử xử lý cũ.
-\item \textbf{ModelVersion -- ModelVersion (derived\_from, 1:N):} Ghi quan hệ phiên bản cha -- phiên bản con khi tinh chỉnh hoặc tổng hợp mô hình mới.
+\item \textbf{ModelVersion -- ModelVersion (derived\_from, 1:N):} Ghi mối liên kết phiên bản cha -- phiên bản con khi tinh chỉnh hoặc tổng hợp mô hình mới.
 \end{itemize}
 
-\noindent\textbf{c) Thực thể yếu}
+\section{Các kiểu thực thể yếu và cây chuyên biệt hoá}
 
-Lược đồ có 16 thực thể yếu không tồn tại độc lập; khoá của chúng gồm khoá chính thực thể chủ ghép với khoá bộ phận (seq, cert\_seq, reply\_seq, chunk\_seq hoặc format):
+\noindent\textbf{a) Kiểu thực thể yếu}
+
+Lược đồ có 16 kiểu thực thể yếu không tồn tại độc lập; khoá của chúng gồm khoá chính kiểu thực thể chủ ghép với khoá bộ phận (seq, cert\_seq, reply\_seq, chunk\_seq hoặc format):
 
 \begin{itemize}
 \item \textbf{Tài khoản và hợp tác xã:} Notification (theo Account), CooperativeDocument và CooperativeRegistrationReview (theo Cooperative), JoinRequestAttachment (theo JoinRequest).
@@ -97,10 +97,538 @@ Lược đồ có 16 thực thể yếu không tồn tại độc lập; khoá c
 \item \textbf{Tri thức và chatbot:} KnowledgeItemChunk (theo KnowledgeItem) và AiChatMessage (theo AiChatSession).
 \end{itemize}
 
-\noindent\textbf{d) Chuyên biệt hoá}
+\noindent\textbf{b) Chuyên biệt hoá}
 
 \begin{itemize}
 \item \textbf{Account $\rightarrow$ \{Farmer, CooperativeManager, Expert, SystemAdmin, BusinessOperator, AIEngineer\}:} Rời nhau, tham gia toàn phần. Mỗi tài khoản thuộc đúng một vai trò.
 \item \textbf{CultivationLog $\rightarrow$ \{Irrigation, Fertilization, Spraying, WeedControl, Pruning, Harvesting\}:} Rời nhau, tham gia toàn phần. Mỗi nhật ký thuộc đúng một loại hoạt động canh tác.
 \item \textbf{NodeImage $\rightarrow$ \{LeafImage, FieldImage, LogImage\}:} Rời nhau, tham gia toàn phần. Mỗi ảnh tại nút biên thuộc đúng một loại: ảnh lá sàng lọc, ảnh khu trồng hoặc ảnh minh hoạ nhật ký.
 \end{itemize}
+
+\chapter{Bổ sung các lược đồ tuần tự chi tiết theo từng module}\label{app:seq}
+
+Trong Mục 5.3.3, báo cáo đã trình bày 7 lược đồ tuần tự tiêu biểu cho các luồng cốt lõi của hệ thống (1.1, 1.2, 3.1, 3.3, 3.4, 4.4 và 4.6). Phụ lục này bổ sung toàn bộ 65 lược đồ tuần tự còn lại của 5 module nghiệp vụ cùng mô tả tóm tắt tương ứng.
+
+\section{Module 1: Quản lý tài khoản, xác thực và chữ ký đồng thuận}
+
+Hai lược đồ cốt lõi gồm đăng ký tài khoản (1.1) và đăng nhập bằng mật khẩu (1.2) đã được trình bày ở Mục 5.3.3; dưới đây là 16 lược đồ tuần tự còn lại của Module 1.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m1-1.3-Sign-in-with-Google.png}
+\caption{Sơ đồ tuần tự đăng nhập bằng tài khoản Google (1.3)}
+\end{figure}
+\noindent\textit{Mô tả:} Mô tả luồng đăng nhập bằng Google OAuth dành cho vai trò nông dân: ứng dụng lấy \texttt{idToken} từ Google Sign-In SDK, máy chủ xác thực chữ ký token qua Google JWKS, ánh xạ hoặc khởi tạo tài khoản tương ứng và cấp cặp token phiên làm việc.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m1-1.4-Refresh-tokens-and-sign-out.png}
+\caption{Sơ đồ tuần tự làm mới phiên đăng nhập và đăng xuất (1.4)}
+\end{figure}
+\noindent\textit{Mô tả:} Trình bày cơ chế xoay vòng (rotate) \texttt{refreshToken} khi phiên hết hạn, phát hiện tái sử dụng token để thu hồi toàn bộ họ token nhằm ngăn chặn chiếm đoạt phiên, đồng thời gỡ push token thiết bị trước khi hủy phiên khi người dùng đăng xuất.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m1-1.5-Reset-or-change-password.png}
+\caption{Sơ đồ tuần tự đặt lại và đổi mật khẩu (1.5)}
+\end{figure}
+\noindent\textit{Mô tả:} Thể hiện hai luồng đặt lại mật khẩu qua mã OTP lưu trên Redis (khi quên mật khẩu) và đổi mật khẩu trực tiếp khi đã đăng nhập; sau khi đặt lại mật khẩu thành công, toàn bộ phiên đang hoạt động trước đó đều bị thu hồi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m1-1.6-Manage-my-profile-and-avatar.png}
+\caption{Sơ đồ tuần tự quản lý hồ sơ cá nhân và ảnh đại diện (1.6)}
+\end{figure}
+\noindent\textit{Mô tả:} Mô tả quá trình tải thông tin hồ sơ hiện tại (\texttt{GET /me}), cập nhật các trường thông tin cá nhân, tải ảnh đại diện mới qua đối tượng lưu trữ trung tâm và đặt lại trạng thái xác minh nếu người dùng thay đổi địa chỉ email.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m1-1.7-Browse-and-create-users.png}
+\caption{Sơ đồ tuần tự tra cứu và tạo mới tài khoản người dùng (1.7)}
+\end{figure}
+\noindent\textit{Mô tả:} Cho phép quản trị viên hệ thống tìm kiếm, lọc danh sách tài khoản theo vai trò và trạng thái, xem chi tiết người dùng và khởi tạo tài khoản nội bộ (kèm ràng buộc cấp tuyến chuyên gia) có ghi nhận vào nhật ký kiểm toán \texttt{AuditLog}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m1-1.8-Change-role-lock-reset-password.png}
+\caption{Sơ đồ tuần tự thay đổi vai trò, khóa/mở khóa và đặt lại mật khẩu người dùng (1.8)}
+\end{figure}
+\noindent\textit{Mô tả:} Mô tả các thao tác quản trị tài khoản của quản trị viên gồm đổi vai trò, khóa hoặc mở khóa tài khoản và đặt lại mật khẩu cưỡng bức; khi khóa hoặc đổi vai trò, hệ thống thu hồi token phiên, gỡ \texttt{DeviceToken} và ghi vết \texttt{AuditLog}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m1-1.9-System-configuration-and-activity-log.png}
+\caption{Sơ đồ tuần tự quản lý cấu hình hệ thống và nhật ký hoạt động (1.9)}
+\end{figure}
+\noindent\textit{Mô tả:} Trình bày luồng xem và cập nhật tham số cấu hình toàn hệ thống kèm kiểm tra kiểu dữ liệu (\texttt{value\_type}) và miền ràng buộc (\texttt{constraints}), đồng thời cho phép quản trị viên tra cứu nhật ký kiểm toán hoạt động.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m1-1.10-Back-up-and-restore.png}
+\caption{Sơ đồ tuần tự sao lưu và khôi phục dữ liệu (1.10)}
+\end{figure}
+\noindent\textit{Mô tả:} Mô tả quy trình sao lưu dữ liệu trung tâm (chống chạy song song hai tiến trình sao lưu), cơ chế sao lưu độc lập được mã hóa đầu--cuối tại Node HTX báo nhịp định kỳ qua đường hầm, và luồng khôi phục có xác nhận cùng bước đối soát lại đối tượng lưu trữ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m1-1.11-Deliver-and-read-notifications.png}
+\caption{Sơ đồ tuần tự gửi và đọc thông báo (1.11)}
+\end{figure}
+\noindent\textit{Mô tả:} Thể hiện luồng đăng ký mã thiết bị nhận thông báo đẩy, cơ chế các dịch vụ nghiệp vụ lưu bản ghi \texttt{Notification} và đẩy thông báo qua FCM, cùng thao tác người dùng xem danh sách và đánh dấu đã đọc.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m1-1.12-Shared---Request-OTP-by-SMS.png}
+\caption{Sơ đồ tuần tự dùng chung -- Yêu cầu mã OTP qua SMS (1.12)}
+\end{figure}
+\noindent\textit{Mô tả:} Luồng dùng chung kiểm soát giới hạn tần suất (rate limit) theo số điện thoại và địa chỉ IP, kiểm tra điều kiện tồn tại tài khoản theo mục đích sử dụng, sinh mã OTP lưu tạm trên Redis và gửi tin nhắn qua nhà cung cấp SMS.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m1-1.13-Shared---Authenticate-request.png}
+\caption{Sơ đồ tuần tự dùng chung -- Xác thực yêu cầu API (1.13)}
+\end{figure}
+\noindent\textit{Mô tả:} Bộ lọc bảo mật \texttt{SecurityFilter} xác minh chữ ký JWT RS256 và thời hạn token, đối chiếu mốc \texttt{validFrom} để phát hiện phiên đã bị thu hồi, kiểm tra phân quyền vai trò (RBAC) và thiết lập ngữ cảnh cô lập dữ liệu (tenant context) trước khi chuyển vào controller.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m1-1.14-Shared---Upload-via-presigned-URL.png}
+\caption{Sơ đồ tuần tự dùng chung -- Tải tệp qua liên kết ký sẵn (1.14)}
+\end{figure}
+\noindent\textit{Mô tả:} Trình bày cơ chế cấp phiếu tải tệp gồm bước kiểm tra định dạng và dung lượng hợp lệ theo mục đích, sinh liên kết PUT ký sẵn (presigned URL) có thời hạn 15 phút để ứng dụng tải tệp trực tiếp lên kho lưu trữ trung tâm.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m1-1.15-Set-up-the-consent-signing-key.png}
+\caption{Sơ đồ tuần tự thiết lập khóa ký đồng thuận trên thiết bị (1.15)}
+\end{figure}
+\noindent\textit{Mô tả:} Mô tả quy trình sinh cặp khóa mật mã Ed25519 ngay trong Secure Enclave của thiết bị di động (khóa bí mật không rời khỏi thiết bị) và đăng ký khóa công khai tương ứng lên nút biên \texttt{NodeAgent} tại hợp tác xã.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m1-1.16-Re-register-and-cancel-the-consent-key.png}
+\caption{Sơ đồ tuần tự đăng ký lại và hủy khóa ký đồng thuận (1.16)}
+\end{figure}
+\noindent\textit{Mô tả:} Xử lý tình huống người dùng đổi thiết bị hoặc mất khóa ký: sinh cặp khóa Ed25519 mới, gửi yêu cầu đăng ký lại hoặc hủy khóa cũ qua đường hầm tới nút biên, cập nhật trạng thái \texttt{ConsentKey} và thông báo cho các bên liên quan.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m1-1.17-Shared---Sign-a-consent-grant.png}
+\caption{Sơ đồ tuần tự dùng chung -- Ký cấp quyền đồng thuận chia sẻ dữ liệu (1.17)}
+\end{figure}
+\noindent\textit{Mô tả:} Luồng dùng chung xác thực mục đích chia sẻ và băm SHA-256 danh sách ảnh tại nút biên, kiểm tra trạng thái khóa ký hợp lệ, yêu cầu thiết bị ký thử thách bằng khóa bí mật trong Secure Enclave và lưu chứng thư \texttt{ConsentGrant} làm bằng chứng đồng thuận.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m1-1.18-Shared---Node-object-access-token.png}
+\caption{Sơ đồ tuần tự dùng chung -- Cấp mã truy cập đối tượng tại Node HTX (1.18)}
+\end{figure}
+\noindent\textit{Mô tả:} Cho phép ứng dụng xin phiếu truy cập ngắn hạn từ máy chủ trung tâm sau khi kiểm tra quyền sở hữu/phạm vi truy cập \texttt{NodeImage}, sau đó dùng token này truy xuất trực tiếp tệp ảnh cục bộ trên \texttt{LocalStorage} tại Node HTX.
+
+\FloatBarrier
+\section{Module 2: Quản lý hợp tác xã, thành viên và nút biên}
+
+Trình bày đầy đủ 13 lược đồ tuần tự thuộc Module 2, bao quát vòng đời đăng ký hợp tác xã, quản lý thành viên, đội ngũ chuyên gia và vận hành nút biên (Node HTX).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m2-2.1-Register-cooperative.png}
+\caption{Sơ đồ tuần tự đăng ký hợp tác xã mới (2.1)}
+\end{figure}
+\noindent\textit{Mô tả:} Mô tả luồng đại diện hợp tác xã điền thông tin đơn vị, hồ sơ pháp lý, lựa chọn chính sách dùng chuyên gia nền tảng và tham gia học liên kết (\texttt{flOptIn}), xác thực OTP và gửi hồ sơ đăng ký chờ xét duyệt.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m2-2.2-Review-cooperative-registration.png}
+\caption{Sơ đồ tuần tự xét duyệt hồ sơ đăng ký hợp tác xã (2.2)}
+\end{figure}
+\noindent\textit{Mô tả:} Nhân viên vận hành nghiệp vụ (\texttt{Business Operator}) tra cứu danh sách hồ sơ chờ duyệt, xem chi tiết tài liệu đính kèm, phê duyệt hoặc từ chối kèm lý do; khi duyệt thành công, hệ thống kích hoạt hợp tác xã, khởi tạo bản ghi nút biên, ghi \texttt{AuditLog} và gửi thông báo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m2-2.3-Browse-cooperatives-and-memberships.png}
+\caption{Sơ đồ tuần tự tra cứu hợp tác xã và thông tin thành viên (2.3)}
+\end{figure}
+\noindent\textit{Mô tả:} Cho phép nông dân tìm kiếm các hợp tác xã đang hoạt động theo tên và địa bàn (tỉnh, xã), xem thông tin công khai của hợp tác xã cũng như theo dõi trạng thái và lịch sử tư cách thành viên của chính mình.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m2-2.4-Send-and-cancel-join-request.png}
+\caption{Sơ đồ tuần tự gửi và hủy yêu cầu gia nhập hợp tác xã (2.4)}
+\end{figure}
+\noindent\textit{Mô tả:} Nông dân soạn đơn xin gia nhập kèm tệp đính kèm và gửi yêu cầu có khóa chống trùng lặp (\texttt{Idempotency-Key}); hệ thống kiểm tra điều kiện chưa phải thành viên đang hoạt động, lưu \texttt{JoinRequest}, thông báo cho quản lý HTX và hỗ trợ hủy đơn khi đang chờ duyệt.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m2-2.5-Review-join-requests.png}
+\caption{Sơ đồ tuần tự xét duyệt yêu cầu gia nhập hợp tác xã (2.5)}
+\end{figure}
+\noindent\textit{Mô tả:} Quản lý hợp tác xã xem danh sách đơn xin gia nhập thuộc đơn vị mình, kiểm tra hồ sơ đính kèm rồi phê duyệt (tạo bản ghi \texttt{Membership} hiệu lực) hoặc từ chối có lý do, đồng thời gửi thông báo kết quả cho nông dân.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m2-2.6-Update-cooperative-information.png}
+\caption{Sơ đồ tuần tự cập nhật thông tin hồ sơ hợp tác xã (2.6)}
+\end{figure}
+\noindent\textit{Mô tả:} Quản lý hợp tác xã xem thông tin chi tiết đơn vị (kèm số lượng thành viên và trạng thái tham gia học liên kết), tải logo mới qua cơ chế presigned URL và cập nhật các thông tin hồ sơ được phép chỉnh sửa.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m2-2.7-Manage-cooperative-members.png}
+\caption{Sơ đồ tuần tự quản lý danh sách thành viên hợp tác xã (2.7)}
+\end{figure}
+\noindent\textit{Mô tả:} Hỗ trợ quản lý hợp tác xã tìm kiếm, lọc thành viên theo trạng thái, xem hồ sơ chi tiết từng nông dân và thực hiện tạm ngưng hoặc chấm dứt tư cách thành viên có ghi nhận \texttt{AuditLog} và thông báo tới nông dân.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m2-2.8-Supervise-cooperatives.png}
+\caption{Sơ đồ tuần tự giám sát và quản trị hợp tác xã (2.8)}
+\end{figure}
+\noindent\textit{Mô tả:} Nhân viên vận hành nghiệp vụ theo dõi danh sách toàn bộ hợp tác xã đang hoạt động hoặc bị tạm ngưng, kiểm tra trạng thái nút biên liên kết và thực hiện tạm ngưng hoặc khôi phục hoạt động hợp tác xã kèm thông báo tự động.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m2-2.9-Enrol-cooperative-node.png}
+\caption{Sơ đồ tuần tự đăng ký và kết nối nút biên cho hợp tác xã (2.9)}
+\end{figure}
+\noindent\textit{Mô tả:} Quản lý hợp tác xã xin mã kích hoạt (enrollment code) cho nút biên, tác nhân \texttt{NodeAgent} dùng mã này trao đổi với hệ thống và tổ chức chứng thực (\texttt{CertificateAuthority}) để cấp chứng chỉ số mTLS và thiết lập đường hầm bảo mật.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m2-2.10-Monitor-node-and-certificates.png}
+\caption{Sơ đồ tuần tự giám sát trạng thái nút biên và chứng chỉ số (2.10)}
+\end{figure}
+\noindent\textit{Mô tả:} Mô tả luồng \texttt{NodeAgent} gửi tín hiệu nhịp tim (heartbeat) mang thông tin phiên bản, dung lượng đĩa và thời điểm sao lưu cuối; tác vụ định kỳ kiểm tra nút mất kết nối hoặc chứng chỉ sắp hết hạn để cảnh báo và kích hoạt gia hạn chứng chỉ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m2-2.11-Approve-node-software-update.png}
+\caption{Sơ đồ tuần tự phê duyệt cập nhật phần mềm tác nhân nút biên (2.11)}
+\end{figure}
+\noindent\textit{Mô tả:} Kỹ sư AI công bố bản phát hành \texttt{NodeAgent} mới kèm chữ ký số và ghi chú thay đổi; quản lý hợp tác xã xem xét và phê duyệt áp dụng bản cập nhật để nút biên tải, xác minh chữ ký và cập nhật an toàn.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m2-2.12-Manage-cooperative-expert-team.png}
+\caption{Sơ đồ tuần tự quản lý đội ngũ chuyên gia trực thuộc hợp tác xã (2.12)}
+\end{figure}
+\noindent\textit{Mô tả:} Cho phép quản lý hợp tác xã xem danh sách chuyên gia tuyến 1 cùng số ca đang phụ trách, thêm hoặc gỡ chuyên gia khỏi đội ngũ hợp tác xã và xử lý chuyển giao/cập nhật trạng thái các ca đang mở liên quan.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m2-2.13-Request-image-deletion-at-former-node.png}
+\caption{Sơ đồ tuần tự yêu cầu xóa ảnh tại nút biên của hợp tác xã cũ (2.13)}
+\end{figure}
+\noindent\textit{Mô tả:} Sau khi rời hợp tác xã, nông dân có thể gửi yêu cầu xóa ảnh cục bộ còn lưu tại nút biên cũ; hệ thống xác minh tư cách thành viên đã kết thúc, lưu \texttt{ImageDeletionRequest}, chờ xác nhận và ra lệnh cho \texttt{NodeAgent} xóa vật lý tệp ảnh.
+
+\FloatBarrier
+\section{Module 3: Quản lý khu trồng, canh tác và cảnh báo dịch hại}
+
+Ba lược đồ cốt lõi gồm xem/thêm khu trồng (3.1), quản lý mùa vụ (3.3) và ghi nhận nhật ký canh tác (3.4) đã được trình bày ở Mục 5.3.3; dưới đây là 8 lược đồ tuần tự bổ sung của Module 3.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m3-3.2-View-field-weather-update-field.png}
+\caption{Sơ đồ tuần tự xem chi tiết khu trồng, thời tiết và cập nhật khu trồng (3.2)}
+\end{figure}
+\noindent\textit{Mô tả:} Nông dân xem thông tin chi tiết khu trồng kèm đợt trồng giống và mùa vụ hiện tại, truy xuất dữ liệu thời tiết tại tọa độ vườn qua \texttt{WeatherService}/Weather API và cập nhật ranh giới hoặc thông tin khu trồng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m3-3.5-Record-cultivation-log-by-voice.png}
+\caption{Sơ đồ tuần tự ghi nhận nhật ký canh tác bằng giọng nói (3.5)}
+\end{figure}
+\noindent\textit{Mô tả:} Nông dân thu âm tối đa 120 giây ngay tại vườn; ứng dụng gửi tệp âm thanh lên máy chủ kiểm tra định dạng và chuyển đổi giọng nói sang văn bản qua dịch vụ Speech-to-Text để điền sẵn biểu mẫu nhật ký canh tác.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m3-3.6-Cultivation-history-and-task-suggestions.png}
+\caption{Sơ đồ tuần tự xem lịch sử canh tác và gợi ý công việc theo giai đoạn (3.6)}
+\end{figure}
+\noindent\textit{Mô tả:} Trình bày luồng xem lịch sử nhật ký canh tác theo bộ lọc kèm tải hàng loạt ảnh thu nhỏ từ Node HTX, kết hợp truy xuất danh sách mẫu công việc \texttt{StageTaskTemplate} và bài tri thức liên quan theo giai đoạn sinh trưởng của mùa vụ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m3-3.7-Disease-alerts.png}
+\caption{Sơ đồ tuần tự xem cảnh báo dịch hại quanh khu trồng (3.7)}
+\end{figure}
+\noindent\textit{Mô tả:} Nông dân mở màn hình cảnh báo để nhận danh sách các \texttt{DiseaseAlert} đang hiệu lực được lọc tự động theo địa bàn (xã/phường) chứa các khu trồng của mình và xem chi tiết mức độ nghiêm trọng cùng khuyến nghị phòng trừ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m3-3.8-Monitor-member-farming.png}
+\caption{Sơ đồ tuần tự quản lý HTX theo dõi tổng quan canh tác thành viên (3.8)}
+\end{figure}
+\noindent\textit{Mô tả:} Quản lý hợp tác xã truy xuất bức tranh tổng quan diện tích, mùa vụ và hoạt động canh tác tổng hợp từ các thành viên đang hoạt động (\texttt{ACTIVE}), đồng thời xem chi tiết khu trồng và ảnh minh họa qua phiếu truy cập nút biên.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m3-3.9-Manage-plantings-and-replanting.png}
+\caption{Sơ đồ tuần tự quản lý đợt trồng giống và tái canh (3.9)}
+\end{figure}
+\noindent\textit{Mô tả:} Cho phép nông dân xem lịch sử các đợt trồng giống (kể cả đợt đã kết thúc), ghi nhận giống cây mới, ngày trồng, mật độ cây trên hecta và thực hiện cập nhật hoặc kết thúc đợt trồng khi tái canh.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m3-3.10-Generate-disease-alerts.png}
+\caption{Sơ đồ tuần tự quét định kỳ và sinh cảnh báo dịch hại tự động (3.10)}
+\end{figure}
+\noindent\textit{Mô tả:} Tác vụ định kỳ thu thập các đánh giá chuyên gia đã xác nhận và các kết quả AI độ tin cậy cao ($\ge 0{,}85$) trong 14 ngày gần nhất, gom nhóm theo địa bàn xã/tỉnh để phát hiện cụm bùng phát, tạo bản ghi \texttt{DiseaseAlert} và gửi thông báo tới các nông hộ trong vùng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m3-3.11-Manage-stage-task-templates.png}
+\caption{Sơ đồ tuần tự quản lý mẫu công việc theo giai đoạn sinh trưởng (3.11)}
+\end{figure}
+\noindent\textit{Mô tả:} Chuyên gia tuyến nền tảng tra cứu, sắp xếp thứ tự, thêm mới hoặc cập nhật bộ mẫu công việc chăm sóc \texttt{StageTaskTemplate} tương ứng từng giai đoạn sinh trưởng của cây cà phê kèm ghi nhận \texttt{AuditLog}.
+
+\FloatBarrier
+\section{Module 4: Sàng lọc sức khỏe cây và quy trình ca chuyên gia}
+
+Hai lược đồ cốt lõi gồm sàng lọc AI tại nút biên (4.4) và yêu cầu chuyên gia xem xét/theo dõi ca bệnh (4.6) đã được trình bày ở Mục 5.3.3; dưới đây là 14 lược đồ tuần tự còn lại của Module 4.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m4-4.1-Start-inspection.png}
+\caption{Sơ đồ tuần tự khởi tạo phiên kiểm tra sức khỏe cây (4.1)}
+\end{figure}
+\noindent\textit{Mô tả:} Nông dân chọn khu trồng để bắt đầu kiểm tra; hệ thống trả về hướng dẫn chụp ảnh lá cùng giới hạn số lượng ảnh từ \texttt{SystemConfig}, kiểm tra tư cách thành viên và khởi tạo phiếu \texttt{Inspection} mới gắn với nút biên HTX.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m4-4.2-Capture-and-upload-leaf-photos.png}
+\caption{Sơ đồ tuần tự chụp và tải ảnh lá lên nút biên HTX (4.2)}
+\end{figure}
+\noindent\textit{Mô tả:} Ứng dụng tính mã băm SHA-256 của ảnh ngay trên thiết bị, đăng ký siêu dữ liệu với khóa chống trùng lặp, tải ảnh gốc trực tiếp vào lưu trữ cục bộ tại Node HTX và kích hoạt kiểm tra chất lượng ảnh lá sơ bộ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m4-4.3-Submit-inspection-and-view-result.png}
+\caption{Sơ đồ tuần tự nộp phiên kiểm tra và xem kết quả sàng lọc (4.3)}
+\end{figure}
+\noindent\textit{Mô tả:} Nông dân ký cấp quyền đồng thuận xem xét chuyên gia (nếu cần), gửi yêu cầu nộp phiếu kiểm tra; hệ thống kích hoạt suy luận AI tại Node HTX, cập nhật trạng thái thời gian thực qua WebSocket và hiển thị kết quả \texttt{AIResult} kèm khuyến nghị.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m4-4.5-Open-and-assign-expert-case.png}
+\caption{Sơ đồ tuần tự mở và phân công ca chuyên gia tự động (4.5)}
+\end{figure}
+\noindent\textit{Mô tả:} Khi AI từ chối dự đoán hoặc nông dân yêu cầu xem xét, dịch vụ \texttt{ExpertCaseService} kiểm tra cấu hình HTX và số lượng chuyên gia tuyến 1 sẵn sàng nhận ca để tự động phân công phù hợp, lưu \texttt{ExpertCaseAssignment} và gửi thông báo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m4-4.7-Review-assigned-cases.png}
+\caption{Sơ đồ tuần tự chuyên gia xem xét danh sách ca được phân công (4.7)}
+\end{figure}
+\noindent\textit{Mô tả:} Chuyên gia xem danh sách ca được phân công theo trạng thái và mức độ ưu tiên, mở chi tiết từng ca kèm lịch sử canh tác, kết quả sàng lọc AI và truy xuất ảnh lá từ Node HTX hoặc kho tạm trung tâm.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m4-4.8-Information-request-loop.png}
+\caption{Sơ đồ tuần tự vòng lặp yêu cầu nông dân bổ sung thông tin/ảnh (4.8)}
+\end{figure}
+\noindent\textit{Mô tả:} Khi dữ liệu hiện có chưa đủ để kết luận, chuyên gia tạo yêu cầu bổ sung \texttt{InfoRequest} có thời hạn phản hồi; nông dân nhận thông báo, chụp bổ sung ảnh lá hoặc mô tả thêm vào nút biên để chuyên gia tiếp tục đánh giá.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m4-4.9-Consult-experts-at-the-same-tier.png}
+\caption{Sơ đồ tuần tự tham vấn chuyên gia đồng cấp (4.9)}
+\end{figure}
+\noindent\textit{Mô tả:} Chuyên gia đang thụ lý tìm kiếm đồng nghiệp cùng cấp tuyến theo chuyên môn, gửi yêu cầu hội chẩn \texttt{Consultation} và trao đổi phản hồi chuyên môn (\texttt{ConsultationReply}) trực tiếp trong phạm vi dữ liệu đã được phép truy cập.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m4-4.10-Relabel-and-assess.png}
+\caption{Sơ đồ tuần tự gán lại nhãn ảnh lá và lập đánh giá chuyên môn (4.10)}
+\end{figure}
+\noindent\textit{Mô tả:} Chuyên gia thẩm định và gán nhãn chuẩn xác cho từng ảnh lá theo không gian nhãn của phiên bản mô hình, đồng bộ nhãn mới về nút biên để làm nguồn dữ liệu sạch cho học liên kết, sau đó lập kết luận \texttt{ExpertAssessment} và đóng ca.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m4-4.11-Consent-and-data-release.png}
+\caption{Sơ đồ tuần tự kiểm tra đồng thuận và phát hành dữ liệu ảnh tạm thời (4.11)}
+\end{figure}
+\noindent\textit{Mô tả:} Khi chuyên gia tuyến nền tảng cần xem ảnh lá nằm tại Node HTX, hệ thống xác minh chứng thư \texttt{ConsentGrant} hợp lệ của nông dân, tạo bản ghi \texttt{DataRelease}, sao chép tạm ảnh lên kho trung tâm kèm thời điểm hết hạn để tự động xóa sạch về sau.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m4-4.12-Cross-tier-consultation-with-farmer-consent.png}
+\caption{Sơ đồ tuần tự tham vấn chuyên gia khác cấp có xác nhận đồng thuận của nông dân (4.12)}
+\end{figure}
+\noindent\textit{Mô tả:} Mô tả luồng chuyên gia tuyến hợp tác xã xin hội chẩn chuyên gia tuyến nền tảng: hệ thống tạm giữ yêu cầu hội chẩn, gửi thông báo xin chữ ký đồng thuận chia sẻ ảnh của nông dân và chỉ mở quyền truy cập dữ liệu sau khi nông dân phê duyệt.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m4-4.13-Transfer-case-to-platform-tier.png}
+\caption{Sơ đồ tuần tự chuyển tiếp ca treo lên tuyến chuyên gia nền tảng (4.13)}
+\end{figure}
+\noindent\textit{Mô tả:} Quản lý hợp tác xã theo dõi các ca mở chưa có chuyên gia tuyến 1 tiếp nhận trong thời gian dài và thực hiện chuyển tiếp ca lên hàng đợi tuyến nền tảng sau khi có sự đồng ý của nông dân.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m4-4.14-Farmer-expert-case-chat.png}
+\caption{Sơ đồ tuần tự trao đổi trực tiếp theo ca giữa nông dân và chuyên gia (4.14)}
+\end{figure}
+\noindent\textit{Mô tả:} Thiết lập kênh kết nối WebSocket bảo mật (xác thực đúng hai bên tham gia ca bệnh), tải lịch sử tin nhắn \texttt{CaseMessage}, gửi/nhận trao đổi thời gian thực kèm hỗ trợ đọc văn bản thành giọng nói (Text-to-Speech) trên thiết bị nông dân.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m4-4.15-Platform-queue-assign-and-claim.png}
+\caption{Sơ đồ tuần tự hàng đợi tuyến nền tảng -- Phân công và nhận xử lý ca (4.15)}
+\end{figure}
+\noindent\textit{Mô tả:} Chuyên gia tuyến nền tảng duyệt hàng đợi các ca chưa phân công kèm nhãn dự đoán và độ tin cậy của AI để chủ động nhận xử lý (claim), hoặc nhận điều phối từ quản lý; hệ thống kiểm soát tranh chấp đồng thời và ghi lịch sử phân công.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m4-4.16-Manager-views-member-screening-results.png}
+\caption{Sơ đồ tuần tự quản lý HTX xem kết quả sàng lọc của thành viên (4.16)}
+\end{figure}
+\noindent\textit{Mô tả:} Quản lý hợp tác xã tra cứu danh sách phiên kiểm tra và kết quả sàng lọc AI của thành viên thuộc đơn vị mình sau khi hệ thống xác nhận nông dân vẫn là thành viên hiện tại, kèm tải ảnh thu nhỏ từ Node HTX.
+
+\FloatBarrier
+\section{Module 5: Kho tri thức, trợ lý RAG và học liên kết}
+
+Trình bày đầy đủ 14 lược đồ tuần tự thuộc Module 5, bao gồm kho tri thức nông học, trợ lý hỏi đáp RAG và toàn bộ vòng đời huấn luyện, đánh giá, triển khai mô hình học liên kết (Cross-Silo FL).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m5-5.1-Browse-knowledge-library.png}
+\caption{Sơ đồ tuần tự duyệt và tìm kiếm thư viện tri thức (5.1)}
+\end{figure}
+\noindent\textit{Mô tả:} Cho phép mọi người dùng (kể cả khách) xem danh mục tri thức đang hoạt động, tìm kiếm toàn văn các bài hướng dẫn kỹ thuật canh tác và phòng trừ sâu bệnh đã được xuất bản.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m5-5.2-Maintain-knowledge-items.png}
+\caption{Sơ đồ tuần tự biên tập và duy trì nội dung kho tri thức (5.2)}
+\end{figure}
+\noindent\textit{Mô tả:} Chuyên gia tuyến nền tảng tạo mới hoặc cập nhật bài tri thức kèm phân mức rủi ro và trạng thái duyệt; hệ thống kích hoạt \texttt{RAGService} phân mảnh văn bản thành các \texttt{KnowledgeItemChunk} và tạo vector nhúng phục vụ truy hồi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m5-5.3-Ask-the-RAG-chatbot.png}
+\caption{Sơ đồ tuần tự hỏi đáp với trợ lý RAG Chatbot (5.3)}
+\end{figure}
+\noindent\textit{Mô tả:} Nông dân khởi tạo phiên trò chuyện và đặt câu hỏi kỹ thuật; \texttt{RAGService} truy hồi các đoạn tri thức liên quan nhất từ kho vector, kết hợp cổng \texttt{LLM Gateway} sinh câu trả lời có trích dẫn nguồn, lưu lịch sử và ghi nhận đánh giá phản hồi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m5-5.4-Select-base-model-extend-labels.png}
+\caption{Sơ đồ tuần tự chọn mô hình nền và mở rộng không gian nhãn bệnh (5.4)}
+\end{figure}
+\noindent\textit{Mô tả:} Kỹ sư AI duyệt kho phiên bản mô hình \texttt{ModelVersion}, chọn mô hình nền phù hợp và đăng ký mở rộng thêm nhãn bệnh mới từ danh mục \texttt{DiseaseLabel} nhằm chuẩn bị kiến trúc đầu ra trước khi huấn luyện vòng mới.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m5-5.5-Configure-training-round.png}
+\caption{Sơ đồ tuần tự cấu hình vòng huấn luyện học liên kết (5.5)}
+\end{figure}
+\noindent\textit{Mô tả:} Kỹ sư AI đánh giá danh sách các hợp tác xã đã bật \texttt{flOptIn} và các nút biên đủ điều kiện dữ liệu, sau đó thiết lập siêu tham số, chiến lược tổng hợp (FedAvg/FedProx/FedRep) và khởi tạo vòng huấn luyện \texttt{TrainingRound} cùng danh sách \texttt{RoundParticipant}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m5-5.6-Start-and-monitor-training-round.png}
+\caption{Sơ đồ tuần tự khởi chạy và giám sát vòng huấn luyện học liên kết (5.6)}
+\end{figure}
+\noindent\textit{Mô tả:} Kỹ sư AI kích hoạt vòng huấn luyện; hệ thống kiểm tra trạng thái hợp lệ và chứng chỉ nút biên, gửi lệnh điều phối tới \texttt{FLOrchestrator}, ghi nhận chuỗi sự kiện tiến độ \texttt{TrainingRoundEvent} và gửi thông báo tới các hợp tác xã tham gia.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m5-5.7-Snapshot-and-local-training.png}
+\caption{Sơ đồ tuần tự chốt tập dữ liệu và huấn luyện cục bộ tại Node HTX (5.7)}
+\end{figure}
+\noindent\textit{Mô tả:} Quản lý hợp tác xã theo dõi lời mời tham gia huấn luyện; khi bắt đầu, nút biên chốt bản chụp tập nhãn sạch \texttt{DatasetSnapshot} cố định tại chỗ và kích hoạt \texttt{LocalTrainer} huấn luyện cục bộ mà không gửi ảnh gốc ra ngoài.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m5-5.8-Execute-federated-round.png}
+\caption{Sơ đồ tuần tự thực thi vòng tổng hợp học liên kết (5.8)}
+\end{figure}
+\noindent\textit{Mô tả:} Mô tả cả chế độ mô phỏng trên dữ liệu tổng hợp lẫn vòng huấn luyện phân tán thực tế giữa \texttt{Flower Server}, các worker bất đồng bộ và các \texttt{NodeAgent}: thu thập trọng số cập nhật từ từng nút biên, tổng hợp mô hình toàn cục và lưu tạo tác \texttt{ModelArtifact} mới.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m5-5.9-Evaluate-and-release-model.png}
+\caption{Sơ đồ tuần tự đánh giá và phát hành phiên bản mô hình AI (5.9)}
+\end{figure}
+\noindent\textit{Mô tả:} Kỹ sư AI tổng hợp chỉ số đánh giá từng vòng theo từng nút biên và đánh giá định lượng trên tập kiểm thử chuẩn (\texttt{ModelEvaluation}), sau đó phê duyệt phát hành \texttt{ModelVersion} đạt yêu cầu và gửi thông báo sẵn sàng triển khai.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m5-5.10-Apply-model-and-roll-back.png}
+\caption{Sơ đồ tuần tự áp dụng phiên bản mô hình tại HTX và khôi phục phiên bản trước (5.10)}
+\end{figure}
+\noindent\textit{Mô tả:} Quản lý hợp tác xã xem danh sách phiên bản đã phát hành và phiên bản mặc định toàn nền tảng, chọn triển khai mô hình mới xuống nút biên của đơn vị mình hoặc thực hiện quay lại phiên bản ổn định trước đó (rollback) kèm ghi vết \texttt{AuditLog}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m5-5.11-Manage-disease-label-catalogue.png}
+\caption{Sơ đồ tuần tự quản lý danh mục nhãn bệnh chuẩn hóa (5.11)}
+\end{figure}
+\noindent\textit{Mô tả:} Kỹ sư AI tra cứu danh mục \texttt{DiseaseLabel} kèm thống kê số mô hình đang sử dụng từng nhãn, thêm mới, chỉnh sửa mô tả hoặc ngừng kích hoạt nhãn bệnh (đảm bảo không phá vỡ liên kết với mô hình và bài tri thức hiện có).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m5-5.12-Set-platform-default-deployment.png}
+\caption{Sơ đồ tuần tự thiết lập phiên bản mô hình triển khai mặc định toàn nền tảng (5.12)}
+\end{figure}
+\noindent\textit{Mô tả:} Kỹ sư AI xem và cập nhật phiên bản triển khai mặc định cấp nền tảng (\texttt{PLATFORM\_DEFAULT}) theo từng loại mô hình, giúp đồng bộ tự động xuống các nút biên chưa cấu hình phiên bản riêng và gửi thông báo tới hợp tác xã.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m5-5.13-Request-and-approve-label-QA-access.png}
+\caption{Sơ đồ tuần tự yêu cầu và phê duyệt truy cập dữ liệu kiểm định nhãn (5.13)}
+\end{figure}
+\noindent\textit{Mô tả:} Kỹ sư AI lọc các mẫu có sai khác giữa nhãn AI và nhãn chuyên gia để tạo yêu cầu kiểm định chất lượng nhãn (Label QA); quản lý hợp tác xã xem xét và phê duyệt cấp quyền phát hành tạm \texttt{DataRelease} có kiểm soát cho tập mẫu đó.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m5-5.14-Manage-the-system-test-set.png}
+\caption{Sơ đồ tuần tự quản lý tập dữ liệu kiểm thử chuẩn của hệ thống (5.14)}
+\end{figure}
+\noindent\textit{Mô tả:} Kỹ sư AI quản lý các bản chụp tập kiểm thử độc lập (\texttt{DatasetSnapshot} loại \texttt{TEST\_SET}), theo dõi số lượng ảnh, phân bố nhãn và lịch sử sử dụng trong các lần đánh giá \texttt{ModelEvaluation} kèm ghi nhật ký \texttt{AuditLog}.
+
+\chapter{Danh mục đường dẫn tài liệu và lược đồ thiết kế chi tiết}\label{app:links}
+
+Phụ lục này tổng hợp đường dẫn tới các tệp lược đồ độ phân giải gốc, đặc tả API và bản thiết kế giao diện được tham chiếu trong Chương 5. Các hạng mục chưa có liên kết lưu trữ được để trống để nhóm bổ sung sau.
+
+\urldef\urlActivity\url{https://drive.google.com/file/d/1CkEgrffZV3gJKKE0k7CXnl2mp4p8bevo/view?usp=drivesdk}
+\urldef\urlUseCase\url{https://drive.google.com/file/d/18tUbSdDBMGPKMr58lLjPA0BtcJhrizT6/view?usp=sharing}
+\urldef\urlSitemap\url{https://drive.google.com/file/d/1Zgm2yfKO5NQk2F1g6YAGesoxYlnZa5xj/view?usp=sharing}
+\urldef\urlSeqOne\url{https://drive.google.com/file/d/1rLGV4gcsUgVw7ftNWq67jcH_E53t5YNC/view?usp=drivesdk}
+\urldef\urlSeqTwo\url{https://drive.google.com/file/d/1S1P-FBRqiINDylt4eXHwKZ8X_HZeqOXo/view?usp=drivesdk}
+\urldef\urlSeqThree\url{https://drive.google.com/file/d/1bbiRrCCfuJF4W2ozMsPFD-VqgbX5GOP5/view?usp=drivesdk}
+\urldef\urlSeqFour\url{https://drive.google.com/file/d/1mHnP1iPngPZi3LGI3QH_aVQWzvSH942K/view?usp=drivesdk}
+\urldef\urlSeqFive\url{https://drive.google.com/file/d/1g7uC7DVUV5n5ZYLrYm5XG34OF8cZ08zK/view?usp=drivesdk}
+\urldef\urlMapping\url{https://drive.google.com/file/d/1j_CpZj3bkMTKxpA0v5AK16GbcsSdrnBf/view?usp=sharing}
+\urldef\urlApi\url{https://app.swaggerhub.com/apis-docs/hcmut-26b/CoffeeFedCareAPI/1.0.0?view=uiDocs}
+\urldef\urlFigmaMobile\url{https://www.figma.com/design/Yl7jap1diRtfr5tinLbaaW/Mobile-App-CoffeeFed-Care?node-id=417-1057&p=f&t=vn9o8n77d3uXdanO-0}
+
+\begingroup\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\centering\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|}
+\caption{Tổng hợp đường dẫn tài liệu và lược đồ thiết kế chi tiết}\label{tab:app_links}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Hạng mục tài liệu / lược đồ} & \hd \textbf{Mục tham chiếu} & \hd \textbf{Đường dẫn chi tiết} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Hạng mục tài liệu / lược đồ} & \hd \textbf{Mục tham chiếu} & \hd \textbf{Đường dẫn chi tiết} \\ \hline
+\endhead
+Sơ đồ hoạt động (Activity Diagrams) & Mục 5.1.1 & \urlActivity \\ \hline
+Sơ đồ Use Case (5 module) & Mục 5.1.2 & \urlUseCase \\ \hline
+Sơ đồ kiến trúc hệ thống (Component Diagram) & Mục 5.3.1 &  \\ \hline
+Sơ đồ thiết kế Sitemap & Mục 5.3.2 & \urlSitemap \\ \hline
+Lược đồ tuần tự -- Module 1 (.drawio) & Mục 5.3.3, Phụ lục B.1 & \urlSeqOne \\ \hline
+Lược đồ tuần tự -- Module 2 (.drawio) & Mục 5.3.3, Phụ lục B.2 & \urlSeqTwo \\ \hline
+Lược đồ tuần tự -- Module 3 (.drawio) & Mục 5.3.3, Phụ lục B.3 & \urlSeqThree \\ \hline
+Lược đồ tuần tự -- Module 4 (.drawio) & Mục 5.3.3, Phụ lục B.4 & \urlSeqFour \\ \hline
+Lược đồ tuần tự -- Module 5 (.drawio) & Mục 5.3.3, Phụ lục B.5 & \urlSeqFive \\ \hline
+Lược đồ thực thể liên kết mở rộng (EERD) & Mục 5.3.4.1, Phụ lục A &  \\ \hline
+Lược đồ ánh xạ từ EERD (Mapping) & Mục 5.3.4.2 & \urlMapping \\ \hline
+Kiến trúc mô hình AI (M1, M2, M3) & Mục 5.3.5 &  \\ \hline
+Đặc tả RESTful API (OpenAPI 3.0.3 -- SwaggerHub) & Mục 5.3.6 & \urlApi \\ \hline
+Thiết kế giao diện Mobile App (Figma) & Mục 5.3.7.1 & \urlFigmaMobile \\ \hline
+Thiết kế giao diện Web Portal (Figma) & Mục 5.3.7.2 &  \\ \hline
+\end{xltabular}
+\endgroup

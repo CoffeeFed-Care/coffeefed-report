@@ -90,9 +90,7 @@ Chuyên gia lọc và mở hồ sơ ca bệnh gồm ảnh chụp, kết quả AI
 \caption{Sơ đồ hoạt động huấn luyện liên kết (Federated Learning) và triển khai mô hình}
 \end{figure}
 
-Kỹ sư AI mở rộng lớp đầu ra nếu có nhóm bệnh mới, chọn mô hình cơ sở, tuyển chọn các Node tham gia và thiết lập siêu tham số. FL Server phân phối mô hình xuống các Node HTX để huấn luyện cục bộ rồi gộp trọng số thành mô hình toàn cục mới cho Kỹ sư AI kiểm thử. Nếu chưa đạt ngưỡng thì điều chỉnh cấu hình huấn luyện lại; nếu đạt, hệ thống lưu phiên bản mới để Quản lý HTX duyệt và Node Agent tải về áp dụng.
-
-\noindent\textit{\textbf{\href{https://drive.google.com/file/d/1CkEgrffZV3gJKKE0k7CXnl2mp4p8bevo/view?usp=drivesdk}{Xem chi tiết tại đây}}}\par
+Kỹ sư AI mở rộng lớp đầu ra nếu có nhóm bệnh mới, chọn mô hình cơ sở, tuyển chọn các Node tham gia và thiết lập siêu tham số. FL Server phân phối mô hình xuống các Node HTX để huấn luyện cục bộ rồi gộp trọng số thành mô hình toàn cục mới cho Kỹ sư AI kiểm thử. Nếu chưa đạt ngưỡng thì điều chỉnh cấu hình huấn luyện lại; nếu đạt, hệ thống lưu phiên bản mới để Quản lý HTX duyệt và Node Agent tải về áp dụng (bộ sơ đồ hoạt động gốc xem tại Phụ lục~\ref{app:links}).
 
 \subsection{Mô hình hóa tương tác}
 
@@ -221,7 +219,7 @@ Module tri thức hệ thống và model AI quản lý kho tài liệu kỹ thu�
 
 \end{itemize}
 
-\noindent\textit{\href{https://drive.google.com/file/d/18tUbSdDBMGPKMr58lLjPA0BtcJhrizT6/view?usp=sharing}{Xem chi tiết tại đây}}\par
+Toàn bộ bộ sơ đồ Use Case gốc của 5 module được tổng hợp đường dẫn tại Phụ lục~\ref{app:links}.
 
 \section{Giải pháp công nghệ}
 
@@ -512,7 +510,7 @@ CoffeeFed Care kết hợp kiến trúc phân tầng tập trung (Spring Boot Mo
 
 \subsection{Thiết kế sitemap}
 
-Sitemap của CoffeeFed Care mô tả cấu trúc các trang và điều hướng giữa chúng, tổ chức theo tính năng. Từ trang gốc, hệ thống chia thành năm nhóm: Hệ thống, Hợp tác xã, Canh tác, Sàng lọc, và Tri thức và AI, mỗi nhóm có tối đa ba cấp trang. Bảy loại người dùng được biểu thị bằng bảy màu; màu của ô cho biết vai trò nào dùng trang đó, và trang dùng chung nhiều vai trò có nhiều sọc màu ở mép trái. Nhờ vậy sơ đồ thể hiện được sự tương tác giữa các vai trò trong từng tính năng, ví dụ Nông dân gửi yêu cầu tham gia HTX và Quản lý HTX duyệt yêu cầu đó. Đường nét đứt biểu thị liên kết giữa các tính năng. Tài liệu thiết kế Sitemap chi tiết nằm tại đường dẫn sau: \href{https://drive.google.com/file/d/1Zgm2yfKO5NQk2F1g6YAGesoxYlnZa5xj/view?usp=sharing}{Xem chi tiết tại đây}
+Sitemap của CoffeeFed Care mô tả cấu trúc các trang và điều hướng giữa chúng, tổ chức theo tính năng. Từ trang gốc, hệ thống chia thành năm nhóm: Hệ thống, Hợp tác xã, Canh tác, Sàng lọc, và Tri thức và AI, mỗi nhóm có tối đa ba cấp trang. Bảy loại người dùng được biểu thị bằng bảy màu; màu của ô cho biết vai trò nào dùng trang đó, và trang dùng chung nhiều vai trò có nhiều sọc màu ở mép trái. Nhờ vậy sơ đồ thể hiện được sự tương tác giữa các vai trò trong từng tính năng, ví dụ Nông dân gửi yêu cầu tham gia HTX và Quản lý HTX duyệt yêu cầu đó. Đường nét đứt biểu thị liên kết giữa các tính năng. Tài liệu thiết kế Sitemap độ phân giải gốc được tổng hợp tại Phụ lục~\ref{app:links}.
 
 \begin{figure}[!htbp]
 \centering
@@ -553,7 +551,7 @@ Sitemap của CoffeeFed Care mô tả cấu trúc các trang và điều hướn
 \FloatBarrier
 \subsection{Thiết kế lược đồ tuần tự}
 
-Mục này trình bày các lược đồ tuần tự tiêu biểu cho một số luồng chức năng cốt lõi (core flows) của hệ thống CoffeeFed Care, gồm xác thực tài khoản, quản lý khu trồng -- mùa vụ -- nhật ký canh tác, sàng lọc sức khoẻ cây bằng AI tại nút biên HTX và chuyển ca tư vấn chuyên gia.
+Mục này trình bày các lược đồ tuần tự tiêu biểu cho một số luồng chức năng cốt lõi (core flows) của hệ thống CoffeeFed Care, gồm xác thực tài khoản, quản lý khu trồng -- mùa vụ -- nhật ký canh tác, sàng lọc sức khoẻ cây bằng AI tại nút biên HTX và chuyển ca tư vấn chuyên gia (65 lược đồ tuần tự còn lại của 5 module được bổ sung đầy đủ tại Phụ lục~\ref{app:seq}).
 
 \begin{figure}[H]
 \centering
@@ -616,17 +614,17 @@ Khi độ tin cậy của AI thấp hoặc nông dân chủ động yêu cầu, 
 
 \subsubsection{Thiết kế ý niệm}
 
-Cơ sở dữ liệu của CoffeeFed Care quản lý sáu mảng nghiệp vụ: tài khoản và vận hành hệ thống; hợp tác xã, nút biên và đồng thuận dữ liệu; canh tác; sàng lọc sức khoẻ cây bằng AI và xử lý ca chuyên gia; học liên kết; tri thức và chatbot hỏi đáp. Lược đồ thực thể liên kết mở rộng (EERD) gồm 71 thực thể (55 thực thể mạnh, 16 thực thể yếu), 519 thuộc tính, 99 mối quan hệ (20 quan hệ xác định, 3 quan hệ đệ quy) và 3 cây chuyên biệt hoá rời nhau, tham gia toàn phần (Hình~\ref{fig:eerd}). Mô tả chi tiết các nhóm thực thể, thuộc tính và mối quan hệ tiêu biểu được trình bày tại Phụ lục.
+Cơ sở dữ liệu của CoffeeFed Care quản lý sáu mảng nghiệp vụ: tài khoản và vận hành hệ thống; hợp tác xã, nút biên và đồng thuận dữ liệu; canh tác; sàng lọc sức khoẻ cây bằng AI và xử lý ca chuyên gia; học liên kết; tri thức và chatbot hỏi đáp. Lược đồ thực thể liên kết mở rộng (EERD) gồm 71 kiểu thực thể (55 kiểu thực thể mạnh, 16 kiểu thực thể yếu), 519 thuộc tính, 99 mối liên kết (20 mối liên kết xác định, 3 mối liên kết đệ quy) và 3 cây chuyên biệt hoá rời nhau, tham gia toàn phần (Hình~\ref{fig:eerd}). Mô tả chi tiết các nhóm kiểu thực thể, thuộc tính và mối liên kết tiêu biểu được trình bày tại Phụ lục~\ref{app:eerd}.
 
-Mỗi người dùng có một thực thể Account lưu thông tin định danh, liên hệ, địa chỉ phức hợp, vai trò và trạng thái khoá. Account chuyên biệt hoá rời nhau thành sáu vai trò: Farmer, CooperativeManager, Expert, SystemAdmin, BusinessOperator và AIEngineer. Phiên đăng nhập, thiết bị nhận thông báo đẩy và danh sách thông báo đi qua RefreshToken, DeviceToken và Notification. Phần quản trị vận hành dùng AuditLog để truy vết thao tác, SystemConfig để lưu tham số cấu hình, BackupJob và RestoreJob cho tác vụ sao lưu khôi phục, cùng IdempotencyKey để tránh ghi trùng yêu cầu.
+Mỗi người dùng có một kiểu thực thể Account lưu thông tin định danh, liên hệ, địa chỉ phức hợp, vai trò và trạng thái khoá. Account chuyên biệt hoá rời nhau thành sáu vai trò: Farmer, CooperativeManager, Expert, SystemAdmin, BusinessOperator và AIEngineer. Phiên đăng nhập, thiết bị nhận thông báo đẩy và danh sách thông báo đi qua RefreshToken, DeviceToken và Notification. Phần quản trị vận hành dùng AuditLog để truy vết thao tác, SystemConfig để lưu tham số cấu hình, BackupJob và RestoreJob cho tác vụ sao lưu khôi phục, cùng IdempotencyKey để tránh ghi trùng yêu cầu.
 
-Hồ sơ đăng ký hợp tác xã (Cooperative) kèm tài liệu đính kèm (CooperativeDocument) do BusinessOperator thẩm định qua CooperativeRegistrationReview, còn quá trình điều hành hằng ngày thuộc về CooperativeManager. Nông dân gửi JoinRequest (có thể kèm JoinRequestAttachment) và trở thành thành viên thông qua thực thể Membership. Mỗi hợp tác xã vận hành một nút biên riêng (Node), quản lý chứng chỉ xác thực (NodeCertificate), nhật ký sự kiện (NodeEvent) và gói cập nhật phần mềm (NodeAgentRelease). Ảnh gốc luôn nằm cục bộ tại nút biên. Khi cần đưa ảnh tạm thời lên máy chủ trung tâm để chuyên gia tuyến trên xem xét, hệ thống yêu cầu phiếu đồng thuận ký số (ConsentKey, ConsentGrant) và theo dõi thời hạn xoá tự động qua DataRelease; yêu cầu xoá ảnh từ nông dân được xử lý qua ImageDeletionRequest.
+Hồ sơ đăng ký hợp tác xã (Cooperative) kèm tài liệu đính kèm (CooperativeDocument) do BusinessOperator thẩm định qua CooperativeRegistrationReview, còn quá trình điều hành hằng ngày thuộc về CooperativeManager. Nông dân gửi JoinRequest (có thể kèm JoinRequestAttachment) và trở thành thành viên thông qua kiểu thực thể Membership. Mỗi hợp tác xã vận hành một nút biên riêng (Node), quản lý chứng chỉ xác thực (NodeCertificate), nhật ký sự kiện (NodeEvent) và gói cập nhật phần mềm (NodeAgentRelease). Ảnh gốc luôn nằm cục bộ tại nút biên. Khi cần đưa ảnh tạm thời lên máy chủ trung tâm để chuyên gia tuyến trên xem xét, hệ thống yêu cầu phiếu đồng thuận ký số (ConsentKey, ConsentGrant) và theo dõi thời hạn xoá tự động qua DataRelease; yêu cầu xoá ảnh từ nông dân được xử lý qua ImageDeletionRequest.
 
 Về canh tác, nông dân sở hữu nhiều khu trồng (Field) có toạ độ và ranh giới không gian. Thông tin giống cà phê và mật độ trồng tách sang Planting để một khu trồng ghi nhận được nhiều đợt trồng mới hoặc tái canh. Mỗi khu trồng có nhiều mùa vụ (Season) kèm danh mục công việc gợi ý theo giai đoạn (StageTaskTemplate) và nhiều nhật ký canh tác (CultivationLog). CultivationLog chuyên biệt hoá rời nhau thành sáu loại hoạt động: tưới nước (Irrigation), bón phân (Fertilization), phun thuốc (Spraying), làm cỏ (WeedControl), tỉa cành (Pruning) và thu hoạch (Harvesting). Ngoài ra, hệ thống lưu bản ghi thời tiết (WeatherRecord) và cảnh báo dịch bệnh theo địa bàn (DiseaseAlert).
 
 Nghiệp vụ sàng lọc bắt đầu từ việc lưu ảnh cục bộ tại nút biên qua NodeImage, chuyên biệt hoá thành ba loại: ảnh lá (LeafImage), ảnh khu trồng (FieldImage) và ảnh nhật ký (LogImage). Nông dân tạo phiếu kiểm tra (Inspection) cho khu trồng; nút biên tiếp nhận ảnh lá và sinh kết quả suy luận (AIResult) gắn với phiên bản mô hình đã dùng cùng nhãn bệnh chuẩn (DiseaseLabel). Những trường hợp cần đánh giá sâu được chuyển thành ca chuyên gia (ExpertCase), ghi lại lịch sử phân công (ExpertCaseAssignment) và cho phép mở lại ca mới thay thế ca cũ (supersedes). Chuyên gia xử lý ca bằng cách ra kết luận (ExpertAssessment), yêu cầu bổ sung ảnh hoặc thông tin (InfoRequest), nhắn tin trực tiếp trong ca (CaseMessage) hoặc hội chẩn với đồng nghiệp (Consultation, ConsultationReply). Nhãn ảnh do AI và chuyên gia gán được lưu riêng ở ImageLabel làm dữ liệu huấn luyện.
 
-Ở mảng học liên kết, ModelVersion lưu thông tin từng phiên bản mô hình theo quan hệ cha-con, tách tệp trọng số theo định dạng chạy sang ModelArtifact và ánh xạ nhãn đầu ra qua ModelVersionLabel. Quá trình kiểm định đi qua ModelEvaluation, còn lịch sử áp dụng và rollback tại hợp tác xã lưu ở ModelDeployment. Kỹ sư AI khởi tạo vòng huấn luyện (TrainingRound), ghi diễn biến vòng (TrainingRoundEvent), quản lý từng nút biên tham gia (RoundParticipant) và chốt tập dữ liệu huấn luyện cố định qua DatasetSnapshot. Ở mảng tri thức, chuyên gia biên soạn KnowledgeItem theo danh mục KnowledgeCategory, cắt nhỏ thành các đoạn có vector nhúng (KnowledgeItemChunk) để khuyến nghị sau sàng lọc AI và trích dẫn trong phiên hỏi đáp với chatbot (AiChatSession, AiChatMessage).
+Ở mảng học liên kết, ModelVersion lưu thông tin từng phiên bản mô hình theo mối liên kết cha--con, tách tệp trọng số theo định dạng chạy sang ModelArtifact và ánh xạ nhãn đầu ra qua ModelVersionLabel. Quá trình kiểm định đi qua ModelEvaluation, còn lịch sử áp dụng và rollback tại hợp tác xã lưu ở ModelDeployment. Kỹ sư AI khởi tạo vòng huấn luyện (TrainingRound), ghi diễn biến vòng (TrainingRoundEvent), quản lý từng nút biên tham gia (RoundParticipant) và chốt tập dữ liệu huấn luyện cố định qua DatasetSnapshot. Ở mảng tri thức, chuyên gia biên soạn KnowledgeItem theo danh mục KnowledgeCategory, cắt nhỏ thành các đoạn có vector nhúng (KnowledgeItemChunk) để khuyến nghị sau sàng lọc AI và trích dẫn trong phiên hỏi đáp với chatbot (AiChatSession, AiChatMessage).
 
 \begin{figure}[H]
 \centering
@@ -634,26 +632,22 @@ Nghiệp vụ sàng lọc bắt đầu từ việc lưu ảnh cục bộ tại n
 \caption{Lược đồ thực thể liên kết mở rộng (EERD)}\label{fig:eerd}
 \end{figure}
 
-\noindent\textit{Xem chi tiết tại đây}\par
-
 \subsubsection{Thiết kế luận lý}
 
-Thiết kế luận lý thực hiện ánh xạ (mapping) lược đồ EERD sang mô hình quan hệ gồm các lược đồ bảng, khoá chính, khoá ngoại và liên kết giữa chúng. Từ 71 thực thể ban đầu, quá trình ánh xạ thu được 72 bảng quan hệ dựa trên các quy tắc sau:
+Thiết kế luận lý thực hiện ánh xạ (mapping) lược đồ EERD sang mô hình quan hệ gồm các lược đồ bảng, khoá chính, khoá ngoại và liên kết giữa chúng. Từ 71 kiểu thực thể ban đầu, quá trình ánh xạ thu được 72 bảng quan hệ dựa trên các quy tắc sau:
 \begin{itemize}
 \item \textbf{Ánh xạ cây chuyên biệt hoá:} Hai cây chuyên biệt hoá \texttt{Account} và \texttt{CultivationLog} tách thành bảng cha và các bảng con dùng chung khoá chính (kèm cột phân loại \texttt{role}, \texttt{activity\_type} để ràng buộc tính rời nhau ở mức dữ liệu). Riêng cây \texttt{NodeImage} gộp ba lớp con (\texttt{LeafImage}, \texttt{FieldImage}, \texttt{LogImage}) vào chung một bảng \texttt{NODE\_IMAGE} theo cột \texttt{image\_kind} nhằm tránh phép nối bảng thừa khi truy vấn ảnh cục bộ (giảm 3 bảng).
-\item \textbf{Ánh xạ quan hệ nhiều--nhiều (M:N):} Bốn quan hệ nhiều--nhiều được tách thành 4 bảng trung gian gồm \texttt{AI\_RESULT\_RECOMMENDATION}, \texttt{AI\_CHAT\_MESSAGE\_CITATION}, \texttt{DATASET\_SNAPSHOT\_IMAGE\_LABEL} và \texttt{DATA\_RELEASE\_IMAGE}.
+\item \textbf{Ánh xạ mối liên kết nhiều--nhiều (M:N):} Bốn mối liên kết nhiều--nhiều được tách thành 4 bảng trung gian gồm \texttt{AI\_RESULT\_RECOMMENDATION}, \texttt{AI\_CHAT\_MESSAGE\_CITATION}, \texttt{DATASET\_SNAPSHOT\_IMAGE\_LABEL} và \texttt{DATA\_RELEASE\_IMAGE}.
 \item \textbf{Ánh xạ thuộc tính đa trị và dẫn xuất:} Hai thuộc tính đa trị \texttt{EXPERT.specialization} và \texttt{NODE\_IMAGE.quality\_issues} được giữ trực tiếp dạng cột mảng phù hợp với PostgreSQL; thuộc tính dẫn xuất \texttt{SEASON.actual\_yield\_kg} được tính từ dữ liệu thu hoạch nên không lưu thành cột riêng.
 \end{itemize}
 
-Hình~\ref{fig:relational_schema} thể hiện lược đồ quan hệ ánh xạ đầy đủ gồm 72 bảng cùng khoá chính, khoá ngoại và liên kết giữa các bảng.
+Hình~\ref{fig:relational_schema} thể hiện lược đồ quan hệ ánh xạ đầy đủ gồm 72 bảng cùng khoá chính, khoá ngoại và liên kết giữa các bảng (tệp lược đồ gốc được tổng hợp tại Phụ lục~\ref{app:links}).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{images/chuong5/database/relational_schema.png}
 \caption{Lược đồ quan hệ ánh xạ từ EERD}\label{fig:relational_schema}
 \end{figure}
-
-\noindent\textit{\href{https://drive.google.com/file/d/1j_CpZj3bkMTKxpA0v5AK16GbcsSdrnBf/view?usp=sharing}{Xem chi tiết tại đây}}\par
 
 \subsubsection{Thiết kế vật lý}
 
@@ -965,7 +959,7 @@ Mỗi câu hỏi gửi tới chatbot RAG \cite{ref87} đi qua 10 bước xử l�
 
 \subsection{Thiết kế API}
 
-Các module của Business Backend giao tiếp với ứng dụng di động và web portal qua bộ RESTful API thiết kế theo hướng contract-first bằng OpenAPI 3.0.3 (xem đặc tả chi tiết tại \href{https://app.swaggerhub.com/apis-docs/hcmut-26b/CoffeeFedCareAPI/1.0.0?view=uiDocs}{SwaggerHub}). Các hình từ Hình~\ref{fig:api_identity} đến Hình~\ref{fig:api_admin} minh họa các nhóm endpoint chính của mười module nghiệp vụ.
+Các module của Business Backend giao tiếp với ứng dụng di động và web portal qua bộ RESTful API thiết kế theo hướng contract-first bằng OpenAPI 3.0.3 (đường dẫn đặc tả chi tiết trên SwaggerHub được tổng hợp tại Phụ lục~\ref{app:links}). Các hình từ Hình~\ref{fig:api_identity} đến Hình~\ref{fig:api_admin} minh họa các nhóm endpoint chính của mười module nghiệp vụ.
 
 \begin{figure}[!htbp]
 \centering
@@ -1051,7 +1045,7 @@ Module Administration cung cấp các API xem nhật ký hoạt động hệ th�
 
 \subsubsection{Giao diện Mobile App}
 
-Giao diện ứng dụng di động cho nông dân ưu tiên chữ rõ, ít bước thao tác và phân nhóm tính năng trực quan để người dùng lớn tuổi vẫn sử dụng được ngoài vườn (chi tiết thiết kế tại \href{https://www.figma.com/design/Yl7jap1diRtfr5tinLbaaW/Mobile-App-CoffeeFed-Care?node-id=417-1057&p=f&t=vn9o8n77d3uXdanO-0}{Figma}). Các màn hình chính gồm trang chủ và hồ sơ cá nhân (Hình~\ref{fig:ui_mobile_home}), luồng chụp ảnh sàng lọc AI và hỗ trợ (Hình~\ref{fig:ui_mobile_ai}), cùng màn hình quản lý khu trồng và nhật ký canh tác (Hình~\ref{fig:ui_mobile_farm}).
+Giao diện ứng dụng di động cho nông dân ưu tiên chữ rõ, ít bước thao tác và phân nhóm tính năng trực quan để người dùng lớn tuổi vẫn sử dụng được ngoài vườn (đường dẫn thiết kế giao diện Figma chi tiết được tổng hợp tại Phụ lục~\ref{app:links}). Các màn hình chính gồm trang chủ và hồ sơ cá nhân (Hình~\ref{fig:ui_mobile_home}), luồng chụp ảnh sàng lọc AI và hỗ trợ (Hình~\ref{fig:ui_mobile_ai}), cùng màn hình quản lý khu trồng và nhật ký canh tác (Hình~\ref{fig:ui_mobile_farm}).
 
 \begin{figure}[!htbp]
 \centering
