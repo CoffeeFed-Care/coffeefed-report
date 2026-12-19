@@ -58,33 +58,36 @@ Nhìn chung, các kết quả trên mới tập trung ở khâu nghiên cứu, p
 
 \section{Hướng phát triển}
 
-Các nội dung dưới đây là những hạng mục chưa hoàn thành trong giai đoạn Đồ án chuyên ngành và dự kiến tiếp tục triển khai trong Đồ án tốt nghiệp (16 tuần):
+Trong giai đoạn Đồ án tốt nghiệp (16 tuần), trên cơ sở những hạng mục thiết kế và phiên bản bước đầu đã xây dựng, nhóm tập trung hoàn thiện, tinh chỉnh các thành phần cốt lõi và mở rộng tính năng theo sáu hướng trọng tâm sau:
 
 \begin{itemize}
-\item \textbf{Hoàn thiện hạ tầng và hệ thống cốt lõi (Tuần 1–6):} Thiết lập môi trường triển khai; xây dựng cơ sở dữ liệu PostgreSQL tích hợp PostGIS, pgvector, Flyway và RLS, Redis cùng Object Storage S3 (RustFS) cho Node HTX. Hiện thực các module Backend theo đặc tả OpenAPI 3.0.3, đồng thời phát triển ứng dụng Mobile có hỗ trợ ngoại tuyến bằng SQLite và hoàn thiện Web Portal.
 
-\item \textbf{Hiện thực AI, học liên kết và tích hợp (Tuần 7–12):} Bổ sung dữ liệu ảnh lá cà phê thực địa và hoàn thiện kho tri thức; huấn luyện, hiệu chỉnh các module AI M1, M2, M3. Triển khai mô phỏng Cross-Silo Federated Learning trên nhiều Node HTX, đánh giá các phương pháp Local-only, Centralized, FedAvg, FedProx và FedRep; tích hợp luồng tư vấn chuyên gia thời gian thực qua WebSocket/STOMP.
+\item \textbf{Ổn định hạ tầng và chuẩn hóa Backend:} Hoàn thiện môi trường triển khai Docker, cơ sở dữ liệu PostgreSQL (PostGIS, pgvector, RLS), Redis và RustFS tại Node HTX; chuẩn hóa toàn bộ RESTful API theo OpenAPI 3.0.3 cùng phân quyền RBAC và cơ chế đồng thuận chia sẻ dữ liệu.
 
-\item \textbf{Kiểm thử và đánh giá hệ thống (Tuần 13–16):} Thực thi 27 kịch bản kiểm thử Mobile, kiểm thử tích hợp API, tải và bảo mật (RBAC, RLS, chữ ký đồng thuận chia sẻ dữ liệu). Đánh giá mô hình AI/FL bằng Accuracy, Macro-F1, Worst-client Macro-F1 và độ trễ suy luận; khảo sát khả năng sử dụng, sửa lỗi còn tồn đọng và hoàn thiện sản phẩm cùng báo cáo tốt nghiệp.
+\item \textbf{Hoàn thiện và tinh chỉnh ứng dụng đa nền tảng (Mobile \& Web Portal):} Bổ sung các màn hình còn thiếu, tinh chỉnh giao diện (UI/UX) và tối ưu đồng bộ ngoại tuyến SQLite trên Mobile App; hoàn thiện Web Portal cùng luồng tư vấn chuyên gia thời gian thực qua WebSocket/STOMP.
+
+\item \textbf{Hoàn thiện và tinh chỉnh các module AI \& Học liên kết (Cross-Silo FL):} Làm giàu dữ liệu ảnh lá thực địa và kho tri thức \texttt{KBItem}; tinh chỉnh ba module AI (\textbf{M1} sàng lọc bệnh kèm ngưỡng từ chối MSP, \textbf{M2} đánh giá dinh dưỡng theo ngữ cảnh, \textbf{M3} hỏi đáp RAG) và hoàn thiện huấn luyện Cross-Silo FL trên Flower.
+
+\item \textbf{Tích hợp mạng cảm biến IoT giám sát thực địa:} Mở rộng khả năng thu nhận dữ liệu vi khí hậu từ cảm biến vườn (độ ẩm đất, nhiệt độ, độ ẩm không khí, pH) về Node HTX để bổ sung ngữ cảnh định lượng cho module M2 và cảnh báo sớm điều kiện bất lợi.
+
+\item \textbf{Cá nhân hóa theo dõi năng suất và hiệu quả canh tác theo nông hộ:} Bổ sung phân hệ thống kê sản lượng, sâu bệnh và chi phí chăm sóc theo từng hộ qua các mùa vụ, kết hợp dashboard trực quan hóa xu hướng cá nhân, đối chiếu ẩn danh cấp HTX và gợi ý tối ưu canh tác.
+
+\item \textbf{Kiểm thử toàn diện, bảo mật và thiết lập quy trình CI/CD:} Thực thi bộ 27 kịch bản kiểm thử Mobile, kiểm thử tích hợp, tải và bảo mật; chạy thực nghiệm đánh giá định lượng AI/FL (FedAvg, FedProx, FedRep) và tự động hóa quy trình build, test, triển khai bằng Docker và GitHub Actions.
+
 \end{itemize}
-Chi tiết kế hoạch triển khai, phân công nhân sự cho ba thành viên và sản phẩm dự kiến theo từng giai đoạn được tổng hợp trong Bảng 8.1.
 
-\begingroup\small
-\setlength{\tabcolsep}{3.5pt}
-\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{1.8cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{3.1cm}|}
-\caption{Kế hoạch triển khai, phân công nhân sự và thời gian hoàn thành Đồ án tốt nghiệp}\\
-\hline
-\rowcolor{headbg} \hd \textbf{Giai đoạn} & \hd \textbf{Thời gian} & \hd \textbf{Hạng mục công việc chính} & \hd \textbf{Nhân sự phụ trách} & \hd \textbf{Sản phẩm dự kiến} \\ \hline
-\endfirsthead
-\hline
-\rowcolor{headbg} \hd \textbf{Giai đoạn} & \hd \textbf{Thời gian} & \hd \textbf{Hạng mục công việc chính} & \hd \textbf{Nhân sự phụ trách} & \hd \textbf{Sản phẩm dự kiến} \\ \hline
-\endhead
-Giai đoạn 1: Hạ tầng \& hệ thống cốt lõi & Tuần 1 – Tuần 3 & Khởi tạo hạ tầng Docker, PostgreSQL (PostGIS, pgvector, RLS), Flyway, Redis, RustFS và khung Modular Monolith (Spring Boot). & Đỗ Quang Long & Hạ tầng chạy ổn định; lược đồ CSDL khởi tạo qua Flyway và khung Backend sẵn sàng. \\ \hline
-Giai đoạn 1: Hạ tầng \& hệ thống cốt lõi & Tuần 3 – Tuần 6 & Hiện thực các RESTful API cốt lõi (Identity, Cooperative, Farming, Screening, ExpertCase, Knowledge, Notification) và đồng bộ hợp đồng OpenAPI. & Đỗ Quang Long, \newline Cao Thành Lộc & Bộ Backend API hoạt động đầy đủ theo đặc tả OpenAPI, có unit test cơ bản. \\ \hline
-Giai đoạn 1: Hạ tầng \& hệ thống cốt lõi & Tuần 2 – Tuần 6 & Hiện thực ứng dụng di động (React Native/Expo, SQLite ngoại tuyến) và khung Web Portal (React/Vite/TypeScript) cho các vai trò quản lý, chuyên gia. & Huỳnh Nhật Linh, \newline Cao Thành Lộc & Bản dựng Mobile App và Web Portal kết nối được với Backend API. \\ \hline
-Giai đoạn 2: AI, Học liên kết \& tích hợp & Tuần 7 – Tuần 10 & Chuẩn hóa dữ liệu ảnh lá cà phê, kho tri thức KBItem; huấn luyện và tinh chỉnh 3 module AI (M1 với MSP, M2 dinh dưỡng, M3 RAG). & Cao Thành Lộc, \newline Huỳnh Nhật Linh & Các dịch vụ AI (FastAPI/PyTorch) trả kết quả sàng lọc, dinh dưỡng và hỏi đáp RAG có trích dẫn. \\ \hline
-Giai đoạn 2: AI, Học liên kết \& tích hợp & Tuần 9 – Tuần 12 & Triển khai mô phỏng Cross-Silo FL trên nhiều Node HTX (Flower), chạy đối sánh FedAvg/FedProx/FedRep; tích hợp đầy đủ luồng human-in-the-loop và WebSocket. & Đỗ Quang Long, \newline Huỳnh Nhật Linh & Hệ thống tích hợp đầu – cuối (Mobile, Web, Backend, Node HTX, AI/FL) vận hành thông suốt. \\ \hline
-Giai đoạn 3: Kiểm thử \& hoàn thiện & Tuần 13 – Tuần 14 & Thực thi 27 test case Mobile App, kiểm thử tích hợp API, kiểm thử bảo mật (RBAC/RLS), tải và đánh giá định lượng mô hình AI/FL. & Cả nhóm & Báo cáo kết quả kiểm thử, bảng đánh giá chỉ số AI/FL và danh sách lỗi đã khắc phục. \\ \hline
-Giai đoạn 3: Kiểm thử \& hoàn thiện & Tuần 15 – Tuần 16 & Đánh giá trải nghiệm người dùng, tinh chỉnh giao diện/hiệu năng, đóng gói triển khai demo và hoàn thiện báo cáo Đồ án tốt nghiệp. & Cả nhóm & Hệ thống hoàn chỉnh sẵn sàng demo và bản báo cáo Đồ án tốt nghiệp chính thức. \\ \hline
-\end{xltabular}
-\endgroup
+Để bảo đảm tính khả thi và tối ưu hóa phân bổ nguồn lực giữa ba thành viên trong 16 tuần, kế hoạch phát triển được phân rã thành 36 hạng mục công việc cụ thể chia theo 4 giai đoạn và trực quan hóa qua sơ đồ Gantt ở Hình~\ref{fig:gantt-1-2} và Hình~\ref{fig:gantt-3-4}. Trong đó, Giai đoạn 1 (Tuần 1 -- Tuần 4) tập trung ổn định hạ tầng và nền tảng Backend; Giai đoạn 2 (Tuần 5 -- Tuần 8) hoàn thiện, tinh chỉnh Mobile App, Web Portal cùng lõi AI/FL; Giai đoạn 3 (Tuần 9 -- Tuần 12) mở rộng tích hợp IoT và theo dõi năng suất cá nhân nông hộ; và Giai đoạn 4 (Tuần 13 -- Tuần 16) dành cho thực nghiệm FL, kiểm thử toàn diện và hoàn thiện sản phẩm cùng báo cáo tốt nghiệp.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{images/chuong8/gantt_giai_doan_1_2.png}
+\caption{Kế hoạch phát triển Giai đoạn 1 và Giai đoạn 2 (Tuần 1 -- Tuần 8)}
+\label{fig:gantt-1-2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{images/chuong8/gantt_giai_doan_3_4.png}
+\caption{Kế hoạch phát triển Giai đoạn 3 và Giai đoạn 4 (Tuần 9 -- Tuần 16)}
+\label{fig:gantt-3-4}
+\end{figure}
