@@ -225,12 +225,69 @@ Toàn bộ bộ sơ đồ Use Case gốc của 5 module được tổng hợp đ
 
 \subsection{Front-end}
 
-Giao diện người dùng của CoffeeFed Care tách thành hai client độc lập do bối cảnh sử dụng khác nhau. Nông dân thao tác ngoài vườn qua điện thoại, cần chụp ảnh lá, ghi âm nhật ký và giữ dữ liệu khi mất sóng; trong khi chuyên gia nông nghiệp, quản lý HTX, quản trị viên và kỹ sư AI làm việc trên màn hình lớn với bảng ca bệnh, biểu đồ thống kê và bản đồ ranh giới vùng trồng. Cả hai client dùng chung ngôn ngữ TypeScript và bộ kiểu sinh tự động từ hợp đồng OpenAPI \cite{ref40} để đồng bộ định dạng dữ liệu với Business Backend.
+Giao diện người dùng của CoffeeFed Care tách thành hai client độc lập do bối cảnh sử dụng khác nhau. Nông dân thao tác ngoài vườn qua điện thoại, cần chụp ảnh lá, ghi âm nhật ký và giữ dữ liệu khi mất sóng; trong khi chuyên gia nông nghiệp, quản lý HTX, quản trị viên và kỹ sư AI làm việc trên màn hình lớn với bảng ca bệnh, biểu đồ thống kê và bản đồ ranh giới vùng trồng. Cả hai client hướng tới việc dùng chung ngôn ngữ TypeScript và bộ kiểu sinh tự động từ hợp đồng OpenAPI \cite{ref40} để đồng bộ định dạng dữ liệu với Business Backend.
+
+\subsubsection{Ứng dụng di động: So sánh và lựa chọn React Native (Expo)}
+
+Để lựa chọn công nghệ phát triển ứng dụng di động cho nông dân, nhóm đối sánh ba hướng tiếp cận phổ biến gồm React Native kết hợp Expo, Flutter và phát triển Native thuần (Bảng~\ref{tab:cmp_mobile}).
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\caption{So sánh React Native (Expo) với các giải pháp phát triển Mobile khác}\label{tab:cmp_mobile}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{React Native + Expo} & \hd \textbf{Flutter (Dart)} & \hd \textbf{Native thuần (Kotlin / Swift)} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{React Native + Expo} & \hd \textbf{Flutter (Dart)} & \hd \textbf{Native thuần (Kotlin / Swift)} \\ \hline
+\endhead
+Chia sẻ mã với Web & Dùng chung TypeScript và kiểu API sinh từ OpenAPI với Web React. & Dùng Dart, không chia sẻ trực tiếp kiểu dữ liệu với Web. & Hai ngôn ngữ tách biệt, nhân đôi chi phí bảo trì. \\ \hline
+Phần cứng \& ngoại tuyến & Expo SDK tích hợp sẵn camera, audio, SQLite và SecureStore. & Hỗ trợ tốt nhưng cần làm quen hệ sinh thái plugin riêng. & Truy cập sâu nhất nhưng phải viết riêng hai nền tảng. \\ \hline
+Phù hợp quy mô nhóm & Cao; tận dụng ngay kỹ năng React/TypeScript từ Web. & Trung bình; cần học thêm Dart và tách luồng sinh API. & Thấp; khó đảm bảo tiến độ đồ án. \\ \hline
+\end{xltabular}
+\endgroup
+
+Từ kết quả đối sánh trên, nhóm lựa chọn \textbf{React Native} \cite{ref31} kết hợp \textbf{Expo} \cite{ref32} và TypeScript để phát hành đồng thời trên Android và iOS từ một mã nguồn chung. Expo SDK cung cấp sẵn các mô-đun phần cứng ổn định cho chụp ảnh lá, ghi âm nhật ký, định vị GPS, lưu hàng đợi ngoại tuyến bằng SQLite (\texttt{expo-sqlite}) khi mất kết nối mạng và bảo vệ khóa ký đồng thuận trong Keystore/SecureStore thiết bị.
+
+\begin{figure}[H]
+\centering
+\includegraphics[height=2.2cm,keepaspectratio]{images/chuong5/congnghe/logo_react_native.png}\hspace{1.2cm}\includegraphics[height=2.2cm,keepaspectratio]{images/chuong5/congnghe/logo_expo.png}
+\caption{Logo nền tảng phát triển ứng dụng di động React Native và Expo}
+\nguonhinh{Meta Platforms (reactnative.dev) và Expo (expo.dev)}
+\end{figure}
+
+\subsubsection{Cổng thông tin Web: So sánh và lựa chọn React, Vite và TypeScript}
+
+Với cổng thông tin Web phục vụ Chuyên gia, Quản lý HTX, Quản lý vận hành, Quản trị hệ thống và Kỹ sư AI, nhóm so sánh ba framework phổ biến gồm React + Vite (SPA), Next.js (SSR) và Angular (Bảng~\ref{tab:cmp_web}).
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\caption{So sánh React + Vite (SPA) với các framework Web khác}\label{tab:cmp_web}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{React + Vite (SPA)} & \hd \textbf{Next.js (SSR)} & \hd \textbf{Angular} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{React + Vite (SPA)} & \hd \textbf{Next.js (SSR)} & \hd \textbf{Angular} \\ \hline
+\endhead
+Kết xuất \& hạ tầng & SPA tĩnh chạy thẳng sau Nginx, nhẹ tài nguyên. & Cần tiến trình Node.js SSR, dư thừa do không cần SEO. & Cấu trúc nặng, nhiều mã khung với quy mô vừa. \\ \hline
+Tái sử dụng kỹ năng & Dùng chung React/TypeScript và gói API với Mobile. & Tách biệt cách tổ chức route/server với Mobile. & Dùng kiến trúc RxJS khác hẳn React Native. \\ \hline
+Thư viện dữ liệu \& bản đồ & Tích hợp mượt TanStack Table, ECharts, MapLibre. & Cần tách client boundary cho thư viện trình duyệt. & Ít linh hoạt hơn hệ sinh thái React. \\ \hline
+\end{xltabular}
+\endgroup
+
+Dựa trên bảng đánh giá, nhóm lựa chọn xây dựng Web Portal dạng ứng dụng đơn trang (SPA) trên \textbf{React} \cite{ref34}, \textbf{Vite} và \textbf{TypeScript}. Vì toàn bộ nghiệp vụ nằm sau bước đăng nhập (không cần SEO), kiến trúc SPA giúp đóng gói gọn thành tệp tĩnh phục vụ trực tiếp qua Nginx, đồng thời tận dụng hệ sinh thái thư viện chuyên sâu gồm TanStack Table (bảng lọc ca bệnh), Apache ECharts (biểu đồ thống kê) và MapLibre GL JS (bản đồ ranh giới GeoJSON).
+
+\subsubsection{Lưu trữ ngoại tuyến, hợp đồng API và định tuyến}
+
+Để đáp ứng điều kiện mạng chập chờn ngoài vườn và giữ ảnh gốc tại HTX, tầng Front-end kết hợp ba cơ chế chính: (1) dùng SQLite (expo-sqlite) duy trì hàng đợi ngoại tuyến cho nhật ký và ảnh chờ tải lên kèm Keystore lưu khóa ký đồng thuận; (2) sinh tự động kiểu TypeScript và hàm gọi REST từ đặc tả OpenAPI 3.0.3 \cite{ref40} bằng openapi-typescript/openapi-fetch dùng chung cho Web và Mobile; và (3) dùng STOMP WebSocket cho chat thời gian thực, đồng thời phân tách luồng mạng qua Nginx (API nghiệp vụ) và Tunnel Broker (tải/xem ảnh trực tiếp tại Node HTX).
+
+Bảng~\ref{tab:stack_fe} tổng hợp toàn bộ ngăn xếp công nghệ được lựa chọn cho tầng Front-end sau quá trình đối sánh trên.
 
 \begingroup\small
 \setlength{\tabcolsep}{5pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
-\caption{Tổng hợp công nghệ sử dụng cho Front-end}\\
+\caption{Tổng hợp công nghệ sử dụng cho Front-end}\label{tab:stack_fe}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Hạng mục} & \hd \textbf{Công nghệ đã chọn} & \hd \textbf{Vai trò chính} \\ \hline
 \endfirsthead
@@ -248,60 +305,155 @@ Thời gian thực & STOMP over WebSocket & Hỗ trợ nhắn tin trực tiếp 
 \end{xltabular}
 \endgroup
 
-\subsubsection{Ứng dụng di động: React Native và Expo}
-
-\begin{center}\includegraphics[height=2.2cm,keepaspectratio]{images/chuong5/congnghe/logo_react_native.png}\hspace{1.2cm}\includegraphics[height=2.2cm,keepaspectratio]{images/chuong5/congnghe/logo_expo.png}\end{center}
-
-Ứng dụng di động dành cho nông dân được xây dựng bằng React Native \cite{ref31} kết hợp Expo \cite{ref32} và TypeScript, cho phép phát hành đồng thời trên Android và iOS từ một mã nguồn chung. Expo SDK cung cấp sẵn các mô-đun phần cứng ổn định cho chụp ảnh lá, ghi âm nhật ký, định vị GPS, lưu hàng đợi ngoại tuyến bằng SQLite (expo-sqlite) khi mất kết nối mạng và bảo vệ khóa ký đồng thuận trong Keystore/SecureStore thiết bị.
-
-\begingroup\small
-\setlength{\tabcolsep}{4pt}
-\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
-\caption{So sánh React Native (Expo) với các giải pháp phát triển Mobile khác}\\
-\hline
-\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{React Native + Expo} & \hd \textbf{Flutter (Dart)} & \hd \textbf{Native thuần (Kotlin / Swift)} \\ \hline
-\endfirsthead
-\hline
-\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{React Native + Expo} & \hd \textbf{Flutter (Dart)} & \hd \textbf{Native thuần (Kotlin / Swift)} \\ \hline
-\endhead
-Chia sẻ mã với Web & Dùng chung TypeScript và kiểu API sinh từ OpenAPI với Web React. & Dùng Dart, không chia sẻ trực tiếp kiểu dữ liệu với Web. & Hai ngôn ngữ tách biệt, nhân đôi chi phí bảo trì. \\ \hline
-Phần cứng \& ngoại tuyến & Expo SDK tích hợp sẵn camera, audio, SQLite và SecureStore. & Hỗ trợ tốt nhưng cần làm quen hệ sinh thái plugin riêng. & Truy cập sâu nhất nhưng phải viết riêng hai nền tảng. \\ \hline
-Phù hợp quy mô nhóm & Cao; tận dụng ngay kỹ năng React/TypeScript từ Web. & Trung bình; cần học thêm Dart và tách luồng sinh API. & Thấp; khó đảm bảo tiến độ đồ án. \\ \hline
-\end{xltabular}
-\endgroup
-
-\subsubsection{Cổng thông tin Web: React, Vite và TypeScript}
-
-Web Portal là ứng dụng đơn trang (SPA) phục vụ Chuyên gia, Quản lý HTX, Quản lý vận hành, Quản trị hệ thống và Kỹ sư AI, phát triển trên React \cite{ref34}, Vite và TypeScript. Vì toàn bộ nghiệp vụ nằm sau bước đăng nhập (không cần SEO), kiến trúc SPA giúp đóng gói gọn thành tệp tĩnh phục vụ trực tiếp qua Nginx, đồng thời tận dụng hệ sinh thái thư viện chuyên sâu gồm TanStack Table (bảng lọc ca bệnh), Apache ECharts (biểu đồ thống kê) và MapLibre GL JS (bản đồ ranh giới GeoJSON).
-
-\begingroup\small
-\setlength{\tabcolsep}{4pt}
-\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
-\caption{So sánh React + Vite (SPA) với các framework Web khác}\\
-\hline
-\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{React + Vite (SPA)} & \hd \textbf{Next.js (SSR)} & \hd \textbf{Angular} \\ \hline
-\endfirsthead
-\hline
-\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{React + Vite (SPA)} & \hd \textbf{Next.js (SSR)} & \hd \textbf{Angular} \\ \hline
-\endhead
-Kết xuất \& hạ tầng & SPA tĩnh chạy thẳng sau Nginx, nhẹ tài nguyên. & Cần tiến trình Node.js SSR, dư thừa do không cần SEO. & Cấu trúc nặng, nhiều mã khung với quy mô vừa. \\ \hline
-Tái sử dụng kỹ năng & Dùng chung React/TypeScript và gói API với Mobile. & Tách biệt cách tổ chức route/server với Mobile. & Dùng kiến trúc RxJS khác hẳn React Native. \\ \hline
-Thư viện dữ liệu \& bản đồ & Tích hợp mượt TanStack Table, ECharts, MapLibre. & Cần tách client boundary cho thư viện trình duyệt. & Ít linh hoạt hơn hệ sinh thái React. \\ \hline
-\end{xltabular}
-\endgroup
-
-\subsubsection{Lưu trữ ngoại tuyến, hợp đồng API và định tuyến}
-
-Để đáp ứng điều kiện mạng chập chờn ngoài vườn và giữ ảnh gốc tại HTX, tầng Front-end kết hợp ba cơ chế chính: (1) dùng SQLite (expo-sqlite) duy trì hàng đợi ngoại tuyến cho nhật ký và ảnh chờ tải lên kèm Keystore lưu khóa ký đồng thuận; (2) sinh tự động kiểu TypeScript và hàm gọi REST từ đặc tả OpenAPI 3.0.3 \cite{ref40} bằng openapi-typescript/openapi-fetch dùng chung cho Web và Mobile; và (3) dùng STOMP WebSocket cho chat thời gian thực, đồng thời phân tách luồng mạng qua Nginx (API nghiệp vụ) và Tunnel Broker (tải/xem ảnh trực tiếp tại Node HTX).
-
 \subsection{Back-end}
 
-Business Backend (coffeefed-platform) được xây dựng theo kiến trúc Modular Monolith trên Java/Spring Boot, đứng sau Nginx và Tunnel Broker, kèm lớp Cross-Cutting cho bảo mật, kiểm toán và OpenTelemetry. Cụm dịch vụ AI (coffeefed-ai) viết bằng Python/FastAPI \cite{ref62} chạy tách tiến trình.
+Tầng máy chủ nghiệp vụ Business Backend (\texttt{coffeefed-platform}) đứng sau Nginx và Tunnel Broker, đảm nhiệm toàn bộ nghiệp vụ, bảo mật, kiểm toán và giám sát; trong khi cụm dịch vụ AI (\texttt{coffeefed-ai}) viết bằng Python/FastAPI \cite{ref62} chạy tách tiến trình để tối ưu cho hệ sinh thái học máy. Dưới đây trình bày quá trình đối sánh, lựa chọn framework chính và các thành phần hạ tầng cốt lõi của Back-end.
+
+\subsubsection{So sánh và lựa chọn Spring Boot (Java 25)}
+
+Để chọn nền tảng phát triển cho Business Backend có yêu cầu chặt chẽ về phân quyền, cô lập dữ liệu và kiểm soát ranh giới module, nhóm so sánh ba framework phổ biến gồm Spring Boot (Java), FastAPI (Python) và NestJS (Node.js) (Bảng~\ref{tab:cmp_be}).
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
+\caption{So sánh Spring Boot với các framework Back-end khác}\label{tab:cmp_be}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{Spring Boot (Java)} & \hd \textbf{FastAPI (Python) \cite{ref62}} & \hd \textbf{NestJS (Node.js)} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{Spring Boot (Java)} & \hd \textbf{FastAPI (Python) \cite{ref62}} & \hd \textbf{NestJS (Node.js)} \\ \hline
+\endhead
+Bảo mật, phân quyền & Spring Security hoàn chỉnh (JWT, RBAC, mTLS). & Phải tự ghép từ nhiều thư viện nhỏ. & Dựa trên Passport/Guard, cần cấu hình thêm. \\ \hline
+Kiến trúc module & Spring Modulith kiểm tra ranh giới tự động. & Không có cơ chế kiểm soát tương đương. & Có module nhưng không chặn phụ thuộc chéo. \\ \hline
+CSDL \& đồng thời & JPA + Flyway ổn định; Virtual Threads tuần tự. & SQLAlchemy + Alembic; async/await. & TypeORM/Prisma; event loop. \\ \hline
+\end{xltabular}
+\endgroup
+
+Từ kết quả đối sánh, \textbf{Spring Boot 4} \cite{ref42} trên \textbf{Java 25 LTS} được lựa chọn cho tầng nghiệp vụ nhờ hệ sinh thái tích hợp đồng bộ (Spring Security, Spring Data JPA, Spring WebSocket, Spring Modulith \cite{ref43}), kiểu tĩnh chặt chẽ, quản lý giao dịch khai báo (\texttt{@Transactional}) và Virtual Threads xử lý đồng thời I/O hiệu quả. Các dịch vụ AI vẫn dùng Python (PyTorch \cite{ref64}, Flower \cite{ref65}) và giao tiếp độc lập qua hợp đồng OpenAPI.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.38\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_spring_boot.png}
+\caption{Logo hệ sinh thái Spring (Spring Boot)}
+\nguonhinh{Broadcom Inc. (spring.io)}
+\end{figure}
+
+\subsubsection{Modular Monolith với Spring Modulith}
+
+Backend triển khai dạng Modular Monolith với Spring Modulith \cite{ref43}, chia thành 12 module nghiệp vụ tách biệt (identity, cooperative, nodegateway, datarelease, farming, screening, expertcase, knowledge, chatbot, federated, messaging, notification, administration) kèm lớp Cross-Cutting cho bảo mật, chuẩn lỗi \texttt{problem+json} \cite{ref80}, kiểm toán và OpenTelemetry. Các module chỉ giao tiếp qua interface công khai hoặc sự kiện lưu bền vững (event publication registry) và được kiểm tra ranh giới tự động khi build, tránh chi phí vận hành Microservices nhưng vẫn sẵn sàng tách dịch vụ khi mở rộng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_spring_modulith.png}
+\caption{Logo Spring Modulith và Spring Security}
+\nguonhinh{Broadcom Inc. (spring.io)}
+\end{figure}
+
+\subsubsection{Hợp đồng API theo hướng contract-first (OpenAPI)}
+
+Toàn bộ API tuân thủ quy trình contract-first với OpenAPI 3.0.3 \cite{ref40} làm nguồn chuẩn duy nhất: phía Back-end dùng openapi-generator sinh interface Spring và DTO; phía Web/Mobile dùng openapi-typescript và openapi-fetch sinh bộ client dùng chung. Đặc tả được kiểm tra tự động bằng Redocly CLI và oasdiff, giúp loại bỏ sai lệch định dạng giữa Java, TypeScript và Python.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_openapi.png}
+\caption{Logo tổ chức đặc tả OpenAPI Initiative}
+\nguonhinh{OpenAPI Initiative (openapis.org)}
+\end{figure}
+
+\subsubsection{Spring Data JPA và Flyway}
+
+Spring Data JPA đảm nhiệm ánh xạ thực thể và truy vấn CRUD trên mô hình quan hệ nhiều liên kết của hệ thống, trong khi Flyway quản lý toàn bộ phiên bản lược đồ bằng tệp SQL thuần (bao gồm policy RLS, kiểu PostGIS và chỉ mục pgvector). Hibernate chỉ đối chiếu cấu trúc với entity, đảm bảo kiểm soát thay đổi CSDL nhất quán qua các môi trường.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_jpa_flyway.png}
+\caption{Logo Hibernate ORM và công cụ quản lý phiên bản lược đồ Flyway}
+\nguonhinh{Hibernate (hibernate.org) và Redgate Flyway (flywaydb.org)}
+\end{figure}
+
+\subsubsection{PostgreSQL, PostGIS và pgvector}
+
+PostgreSQL 16 \cite{ref47} đáp ứng đồng thời bốn yêu cầu trên một hệ quản trị duy nhất: (1) giao dịch ACID và JSONB cho dữ liệu nghiệp vụ; (2) Row-Level Security (RLS) cô lập dữ liệu theo từng HTX ở tầng CSDL; (3) PostGIS \cite{ref48} lưu ranh giới khu trồng (GeoJSON/WGS 84) phục vụ cảnh báo dịch bệnh theo vùng; và (4) pgvector \cite{ref49} lưu vector nhúng cho thư viện tri thức RAG mà không cần vận hành CSDL vector riêng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_postgres_postgis_pgvector.png}
+\caption{Logo hệ quản trị cơ sở dữ liệu PostgreSQL}
+\nguonhinh{The PostgreSQL Global Development Group (postgresql.org)}
+\end{figure}
+
+\subsubsection{Redis}
+
+Redis \cite{ref50} lưu trữ các trạng thái ngắn hạn có tự hết hạn (TTL) cần đọc nhanh ở mọi yêu cầu: mốc thu hồi phiên đăng nhập, bộ đếm chống dò mật khẩu theo tài khoản/IP (khóa tạm 15 phút sau 5 lần sai) và bản băm mã OTP dùng một lần. Ngoài ra, Redis đóng vai trò message broker cho hàng đợi xử lý nền của dịch vụ AI.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.50\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_redis.png}
+\caption{Logo hệ thống bộ nhớ đệm Redis}
+\nguonhinh{Redis Ltd. (redis.io)}
+\end{figure}
+
+\subsubsection{Object storage chuẩn S3}
+
+Hệ thống dùng RustFS \cite{ref52} (tương thích chuẩn S3) theo mô hình hai cấp: Local Object Store tại mỗi Node HTX giữ bản duy nhất của ảnh gốc, còn RustFS Trung tâm lưu các bucket dùng chung (uploads, knowledge, models, fl-rounds, case-release, eval). Việc truy cập hoàn toàn qua S3 SDK chuẩn giúp dễ chuyển đổi sang MinIO/Ceph khi triển khai thực tế, đồng thời bảo đảm ảnh gốc chỉ đẩy lên trung tâm khi có chữ ký đồng thuận hợp lệ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_s3_rustfs.png}
+\caption{Logo hệ thống lưu trữ đối tượng chuẩn S3 RustFS}
+\nguonhinh{RustFS Contributors (github.com/rustfs/rustfs)}
+\end{figure}
+
+\subsubsection{Xác thực và phân quyền}
+
+Hệ thống tách hai chuỗi bảo mật: User Chain xác thực người dùng cuối qua OTP SMS, Google OAuth 2.0 \cite{ref77}, mật khẩu băm Argon2id \cite{ref55,ref69} và phiên JWT \cite{ref54} (access token 15 phút kết hợp refresh token xoay vòng); Machine Chain xác thực Node và dịch vụ AI bằng chứng chỉ X.509 mTLS \cite{ref78} do Node CA cấp (kết hợp ACME CA \cite{ref79} cho TLS biên). Phân quyền áp dụng RBAC theo 7 vai trò gắn chặt với biến phiên RLS trong PostgreSQL.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_auth_security.png}
+\caption{Logo Google OAuth 2.0 và chứng chỉ TLS tự động Let's Encrypt (ACME)}
+\nguonhinh{Google Developers và Internet Security Research Group (letsencrypt.org)}
+\end{figure}
+
+\subsubsection{WebSocket và STOMP cho chat thời gian thực}
+
+Tính năng trao đổi giữa nông dân và chuyên gia sử dụng Spring WebSocket với giao thức STOMP, xác thực JWT ngay tại frame kết nối. Tin nhắn được lưu CSDL trước khi phát và tự động đẩy thông báo nếu người nhận ngoại tuyến.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_websocket_stomp.png}
+\caption{Logo dịch vụ thông báo đẩy Firebase FCM và nền tảng bản đồ Map Platform}
+\nguonhinh{Google Firebase (firebase.google.com) và Google Maps Platform (mapsplatform.google.com)}
+\end{figure}
+
+\subsubsection{Giao tiếp với các dịch vụ AI}
+
+Business Backend giao tiếp cụm AI (Inference Gateway, RAG Service, FL Orchestrator) qua REST/OpenAPI và nhận kết quả bất đồng bộ qua AI Callback API. Khi sàng lọc, Inference Gateway gửi lệnh có ký qua Tunnel Broker xuống Node Agent để Inference Worker (ONNX Runtime \cite{ref81}) chạy trực tiếp trên ảnh tại Node HTX. Vòng huấn luyện FL vận hành qua Flower Server \cite{ref65} và Celery Worker (broker Redis \cite{ref50}); nông dân tự do sử dụng Node Hệ thống riêng có cấu trúc tương đương Node HTX.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_ai_gateway.png}
+\caption{Logo các công nghệ định tuyến và điều phối dịch vụ AI (Nginx, FastAPI, Flower và Celery)}
+\nguonhinh{F5 Nginx (nginx.org), FastAPI (fastapi.tiangolo.com), Flower Labs (flower.ai) và Celery (docs.celeryq.dev)}
+\end{figure}
+
+\subsubsection{Quan sát, sao lưu và thông báo}
+
+Hệ thống thu thập metric, log và trace qua Micrometer/OpenTelemetry về OTel Collector, hiển thị trên Prometheus, Loki và Grafana. Sao lưu trung tâm dùng pgBackRest kết hợp đồng bộ S3 (đạt RPO $\le$ 24 giờ, RTO $\le$ 4 giờ), còn từng Node HTX có sao lưu NAS cục bộ và cập nhật tự động qua Agent Release Registry. Thông báo đẩy tới Mobile/Web sử dụng Firebase Cloud Messaging, còn SMS chỉ dành cho OTP.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_observability.png}
+\caption{Logo bộ công cụ giám sát và quan sát hệ thống (OpenTelemetry, Prometheus và Grafana)}
+\nguonhinh{CNCF OpenTelemetry (opentelemetry.io), Prometheus (prometheus.io) và Grafana Labs (grafana.com)}
+\end{figure}
+
+Bảng~\ref{tab:stack_be} tổng hợp toàn bộ ngăn xếp công nghệ được lựa chọn cho Business Backend sau khi đánh giá các thành phần trên.
 
 \begingroup\small
 \setlength{\tabcolsep}{4.5pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}X|}
-\caption{Công nghệ sử dụng cho Business Backend}\\
+\caption{Tổng hợp công nghệ sử dụng cho Business Backend}\label{tab:stack_be}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Hạng mục} & \hd \textbf{Công nghệ đã chọn} & \hd \textbf{Vai trò chính} \\ \hline
 \endfirsthead
@@ -322,91 +474,9 @@ Quan sát \& Sao lưu & Micrometer, OpenTelemetry, Prometheus, Grafana, Loki, pg
 \end{xltabular}
 \endgroup
 
-\subsubsection{Spring Boot (Java 25)}
-
-\begin{center}\includegraphics[width=0.38\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_spring_boot.png}\end{center}
-
-Spring Boot 4 \cite{ref42} trên Java 25 LTS được chọn cho tầng nghiệp vụ nhờ hệ sinh thái tích hợp đồng bộ (Spring Security, Spring Data JPA, Spring WebSocket, Spring Modulith \cite{ref43}), kiểu tĩnh chặt chẽ, quản lý giao dịch khai báo (\texttt{@Transactional}) và Virtual Threads xử lý đồng thời I/O hiệu quả. Các dịch vụ AI vẫn dùng Python (PyTorch \cite{ref64}, Flower \cite{ref65}) và giao tiếp độc lập qua hợp đồng OpenAPI.
-
-\begingroup\small
-\setlength{\tabcolsep}{4pt}
-\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
-\caption{So sánh Spring Boot với các framework Back-end khác}\\
-\hline
-\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{Spring Boot (Java)} & \hd \textbf{FastAPI (Python) \cite{ref62}} & \hd \textbf{NestJS (Node.js)} \\ \hline
-\endfirsthead
-\hline
-\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{Spring Boot (Java)} & \hd \textbf{FastAPI (Python) \cite{ref62}} & \hd \textbf{NestJS (Node.js)} \\ \hline
-\endhead
-Bảo mật, phân quyền & Spring Security hoàn chỉnh (JWT, RBAC, mTLS). & Phải tự ghép từ nhiều thư viện nhỏ. & Dựa trên Passport/Guard, cần cấu hình thêm. \\ \hline
-Kiến trúc module & Spring Modulith kiểm tra ranh giới tự động. & Không có cơ chế kiểm soát tương đương. & Có module nhưng không chặn phụ thuộc chéo. \\ \hline
-CSDL \& đồng thời & JPA + Flyway ổn định; Virtual Threads tuần tự. & SQLAlchemy + Alembic; async/await. & TypeORM/Prisma; event loop. \\ \hline
-\end{xltabular}
-\endgroup
-
-\subsubsection{Modular Monolith với Spring Modulith}
-
-\begin{center}\includegraphics[width=0.72\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_spring_modulith.png}\end{center}
-
-Backend triển khai dạng Modular Monolith với Spring Modulith \cite{ref43}, chia thành 12 module nghiệp vụ tách biệt (identity, cooperative, nodegateway, datarelease, farming, screening, expertcase, knowledge, chatbot, federated, messaging, notification, administration) kèm lớp Cross-Cutting cho bảo mật, chuẩn lỗi \texttt{problem+json} \cite{ref80}, kiểm toán và OpenTelemetry. Các module chỉ giao tiếp qua interface công khai hoặc sự kiện lưu bền vững (event publication registry) và được kiểm tra ranh giới tự động khi build, tránh chi phí vận hành Microservices nhưng vẫn sẵn sàng tách dịch vụ khi mở rộng.
-
-\subsubsection{Hợp đồng API theo hướng contract-first (OpenAPI)}
-
-\begin{center}\includegraphics[width=0.58\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_openapi.png}\end{center}
-
-Toàn bộ API tuân thủ quy trình contract-first với OpenAPI 3.0.3 \cite{ref40} làm nguồn chuẩn duy nhất: phía Back-end dùng openapi-generator sinh interface Spring và DTO; phía Web/Mobile dùng openapi-typescript và openapi-fetch sinh bộ client dùng chung. Đặc tả được kiểm tra tự động bằng Redocly CLI và oasdiff, giúp loại bỏ sai lệch định dạng giữa Java, TypeScript và Python.
-
-\subsubsection{Spring Data JPA và Flyway}
-
-\begin{center}\includegraphics[width=0.72\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_jpa_flyway.png}\end{center}
-
-Spring Data JPA đảm nhiệm ánh xạ thực thể và truy vấn CRUD trên mô hình quan hệ nhiều liên kết của hệ thống, trong khi Flyway quản lý toàn bộ phiên bản lược đồ bằng tệp SQL thuần (bao gồm policy RLS, kiểu PostGIS và chỉ mục pgvector). Hibernate chỉ đối chiếu cấu trúc với entity, đảm bảo kiểm soát thay đổi CSDL nhất quán qua các môi trường.
-
-\subsubsection{PostgreSQL, PostGIS và pgvector}
-
-\begin{center}\includegraphics[width=0.58\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_postgres_postgis_pgvector.png}\end{center}
-
-PostgreSQL 16 \cite{ref47} đáp ứng đồng thời bốn yêu cầu trên một hệ quản trị duy nhất: (1) giao dịch ACID và JSONB cho dữ liệu nghiệp vụ; (2) Row-Level Security (RLS) cô lập dữ liệu theo từng HTX ở tầng CSDL; (3) PostGIS \cite{ref48} lưu ranh giới khu trồng (GeoJSON/WGS 84) phục vụ cảnh báo dịch bệnh theo vùng; và (4) pgvector \cite{ref49} lưu vector nhúng cho thư viện tri thức RAG mà không cần vận hành CSDL vector riêng.
-
-\subsubsection{Redis}
-
-\begin{center}\includegraphics[width=0.50\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_redis.png}\end{center}
-
-Redis \cite{ref50} lưu trữ các trạng thái ngắn hạn có tự hết hạn (TTL) cần đọc nhanh ở mọi yêu cầu: mốc thu hồi phiên đăng nhập, bộ đếm chống dò mật khẩu theo tài khoản/IP (khóa tạm 15 phút sau 5 lần sai) và bản băm mã OTP dùng một lần. Ngoài ra, Redis đóng vai trò message broker cho hàng đợi xử lý nền của dịch vụ AI.
-
-\subsubsection{Object storage chuẩn S3}
-
-\begin{center}\includegraphics[width=0.55\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_s3_rustfs.png}\end{center}
-
-Hệ thống dùng RustFS \cite{ref52} (tương thích chuẩn S3) theo mô hình hai cấp: Local Object Store tại mỗi Node HTX giữ bản duy nhất của ảnh gốc, còn RustFS Trung tâm lưu các bucket dùng chung (uploads, knowledge, models, fl-rounds, case-release, eval). Việc truy cập hoàn toàn qua S3 SDK chuẩn giúp dễ chuyển đổi sang MinIO/Ceph khi triển khai thực tế, đồng thời bảo đảm ảnh gốc chỉ đẩy lên trung tâm khi có chữ ký đồng thuận hợp lệ.
-
-\subsubsection{Xác thực và phân quyền}
-
-\begin{center}\includegraphics[width=0.72\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_auth_security.png}\end{center}
-
-Hệ thống tách hai chuỗi bảo mật: User Chain xác thực người dùng cuối qua OTP SMS, Google OAuth 2.0 \cite{ref77}, mật khẩu băm Argon2id \cite{ref55,ref69} và phiên JWT \cite{ref54} (access token 15 phút kết hợp refresh token xoay vòng); Machine Chain xác thực Node và dịch vụ AI bằng chứng chỉ X.509 mTLS \cite{ref78} do Node CA cấp (kết hợp ACME CA \cite{ref79} cho TLS biên). Phân quyền áp dụng RBAC theo 7 vai trò gắn chặt với biến phiên RLS trong PostgreSQL.
-
-\subsubsection{WebSocket và STOMP cho chat thời gian thực}
-
-\begin{center}\includegraphics[width=0.72\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_websocket_stomp.png}\end{center}
-
-Tính năng trao đổi giữa nông dân và chuyên gia sử dụng Spring WebSocket với giao thức STOMP, xác thực JWT ngay tại frame kết nối. Tin nhắn được lưu CSDL trước khi phát và tự động đẩy thông báo nếu người nhận ngoại tuyến.
-
-\subsubsection{Giao tiếp với các dịch vụ AI}
-
-\begin{center}\includegraphics[width=0.82\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_ai_gateway.png}\end{center}
-
-Business Backend giao tiếp cụm AI (Inference Gateway, RAG Service, FL Orchestrator) qua REST/OpenAPI và nhận kết quả bất đồng bộ qua AI Callback API. Khi sàng lọc, Inference Gateway gửi lệnh có ký qua Tunnel Broker xuống Node Agent để Inference Worker (ONNX Runtime \cite{ref81}) chạy trực tiếp trên ảnh tại Node HTX. Vòng huấn luyện FL vận hành qua Flower Server \cite{ref65} và Celery Worker (broker Redis \cite{ref50}); nông dân tự do sử dụng Node Hệ thống riêng có cấu trúc tương đương Node HTX.
-
-\subsubsection{Quan sát, sao lưu và thông báo}
-
-\begin{center}\includegraphics[width=0.82\linewidth,keepaspectratio]{images/chuong5/congnghe/logo_observability.png}\end{center}
-
-Hệ thống thu thập metric, log và trace qua Micrometer/OpenTelemetry về OTel Collector, hiển thị trên Prometheus, Loki và Grafana. Sao lưu trung tâm dùng pgBackRest kết hợp đồng bộ S3 (đạt RPO $\le$ 24 giờ, RTO $\le$ 4 giờ), còn từng Node HTX có sao lưu NAS cục bộ và cập nhật tự động qua Agent Release Registry. Thông báo đẩy tới Mobile/Web sử dụng Firebase Cloud Messaging, còn SMS chỉ dành cho OTP.
-
 \subsection{Giải pháp công nghệ và thuật toán AI}
 
-Cụm dịch vụ AI (\texttt{coffeefed-ai}) được xây dựng độc lập bằng Python/FastAPI \cite{ref62}, kết hợp PyTorch \cite{ref64}, ONNX Runtime \cite{ref81} (suy luận cục bộ tại Node HTX) và Flower \cite{ref65} (huấn luyện liên kết Cross-Silo). Phần này tổng hợp phạm vi ba module AI cùng các lựa chọn thuật toán và công nghệ nền tảng; chi tiết kiến trúc từng mô hình được trình bày tại Mục 5.3.5.
+Cụm dịch vụ AI (\texttt{coffeefed-ai}) được xây dựng độc lập bằng Python/FastAPI \cite{ref62}, kết hợp PyTorch \cite{ref64}, ONNX Runtime \cite{ref81} (suy luận cục bộ tại Node HTX) và Flower \cite{ref65} (huấn luyện liên kết Cross-Silo). Phần này tổng hợp phạm vi ba module AI cùng quá trình đối sánh và lựa chọn thuật toán, công nghệ nền tảng; chi tiết kiến trúc từng mô hình được trình bày tại Mục 5.3.5.
 
 \subsubsection{Ba module AI và vai trò}
 
@@ -426,41 +496,41 @@ M3 - Chatbot AI & Câu hỏi tiếng Việt + ca đang xem & Câu trả lời c�
 \end{xltabular}
 \endgroup
 
-\subsubsection{Lựa chọn thuật toán AI}
+\subsubsection{So sánh và lựa chọn thuật toán AI}
 
 \begingroup\small
 \setlength{\tabcolsep}{4.5pt}
-\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}X|}
-\caption{Lựa chọn thuật toán AI cho từng nhiệm vụ}\\
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.6cm}|}
+\caption{So sánh phương án và lựa chọn thuật toán AI cho từng nhiệm vụ}\\
 \hline
-\rowcolor{headbg} \hd \textbf{Nhiệm vụ} & \hd \textbf{Lựa chọn} & \hd \textbf{Lý do và phương án đã loại} \\ \hline
+\rowcolor{headbg} \hd \textbf{Nhiệm vụ} & \hd \textbf{Các phương án đã xem xét và lý do đánh giá} & \hd \textbf{Lựa chọn áp dụng} \\ \hline
 \endfirsthead
 \hline
-\rowcolor{headbg} \hd \textbf{Nhiệm vụ} & \hd \textbf{Lựa chọn} & \hd \textbf{Lý do và phương án đã loại} \\ \hline
+\rowcolor{headbg} \hd \textbf{Nhiệm vụ} & \hd \textbf{Các phương án đã xem xét và lý do đánh giá} & \hd \textbf{Lựa chọn áp dụng} \\ \hline
 \endhead
-Bệnh/Triệu chứng (M1) & CNN nhẹ (EfficientNet-B0 \cite{ref82}) fine-tune & - Đã được kiểm chứng trên ảnh lá cà phê dữ liệu nhỏ, chạy tốt bằng ONNX CPU \cite{ref81} tại silo và phù hợp tham gia FL. \newline - Phương án loại: (a) ViT \cite{ref95} có kích thước mô hình và lượng cập nhật trọng số lớn; (b) YOLO đòi hỏi chi phí gán nhãn khung định vị cao, mAP thấp khi dữ liệu ít; (c) VLM/LLM đa phương thức tiềm ẩn rủi ro rò rỉ dữ liệu và khó tinh chỉnh cục bộ. \\ \hline
-Dinh dưỡng (M2) & Head đa nhiệm trên backbone chung + hợp nhất ngữ cảnh muộn + Conformal Prediction \cite{ref86} & - Tái sử dụng đặc trưng từ backbone EfficientNet-B0 kết hợp dữ liệu ngữ cảnh phi thị giác (thổ nhưỡng, tuổi cây, lịch bón phân). \newline - Conformal Prediction tạo khoảng dự đoán có bảo đảm thống kê giúp giới hạn rủi ro trước khi khuyến nghị bón phân. \newline - Phương án loại: (a) ảnh siêu phổ chi phí phần cứng cao; (b) huấn luyện backbone riêng biệt do chưa đủ mẫu phân tích phòng thí nghiệm. \\ \hline
-Hỏi đáp (M3) & RAG \cite{ref87} (truy hồi lai + LLM chỉ để diễn đạt) & - Phù hợp kho tri thức chuyên ngành quy mô vừa, bắt buộc trích nguồn và kiểm soát chặt khuyến cáo liều lượng. \newline - Phương án loại: fine-tune LLM do tốn chi phí huấn luyện và khó kiểm soát ảo giác thông tin. \\ \hline
+Bệnh/Triệu chứng (M1) & - Phương án loại: (a) ViT \cite{ref95} có kích thước mô hình và lượng cập nhật trọng số lớn; (b) YOLO đòi hỏi chi phí gán nhãn khung định vị cao, mAP thấp khi dữ liệu ít; (c) VLM/LLM đa phương thức tiềm ẩn rủi ro rò rỉ dữ liệu và khó tinh chỉnh cục bộ. \newline - Ưu thế phương án chọn: đã được kiểm chứng trên ảnh lá cà phê dữ liệu nhỏ, chạy tốt bằng ONNX CPU \cite{ref81} tại silo và phù hợp tham gia FL. & CNN nhẹ (EfficientNet-B0 \cite{ref82}) fine-tune \\ \hline
+Dinh dưỡng (M2) & - Phương án loại: (a) ảnh siêu phổ có chi phí phần cứng cao; (b) huấn luyện backbone riêng biệt do chưa đủ mẫu phân tích phòng thí nghiệm. \newline - Ưu thế phương án chọn: tái sử dụng đặc trưng từ backbone EfficientNet-B0 kết hợp dữ liệu ngữ cảnh phi thị giác (thổ nhưỡng, tuổi cây, lịch bón phân); Conformal Prediction tạo khoảng dự đoán có bảo đảm thống kê giúp giới hạn rủi ro trước khi khuyến nghị bón phân. & Head đa nhiệm trên backbone chung + hợp nhất ngữ cảnh muộn + Conformal Prediction \cite{ref86} \\ \hline
+Hỏi đáp (M3) & - Phương án loại: fine-tune LLM do tốn chi phí huấn luyện và khó kiểm soát ảo giác thông tin. \newline - Ưu thế phương án chọn: phù hợp kho tri thức chuyên ngành quy mô vừa, bắt buộc trích nguồn và kiểm soát chặt khuyến cáo liều lượng. & RAG \cite{ref87} (truy hồi lai + LLM chỉ để diễn đạt) \\ \hline
 \end{xltabular}
 \endgroup
 
-\subsubsection{Lựa chọn thành phần công nghệ cho hệ thống RAG}
+\subsubsection{So sánh và lựa chọn thành phần công nghệ cho hệ thống RAG}
 
 \begingroup\small
 \setlength{\tabcolsep}{4pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
-\caption{Lựa chọn thành phần công nghệ cho hệ thống RAG}\\
+\caption{So sánh và lựa chọn thành phần công nghệ cho hệ thống RAG}\\
 \hline
-\rowcolor{headbg} \hd \textbf{Thành phần} & \hd \textbf{Lựa chọn tối ưu} & \hd \textbf{Phương án thay thế} & \hd \textbf{Lý do lựa chọn hệ thống} \\ \hline
+\rowcolor{headbg} \hd \textbf{Thành phần} & \hd \textbf{Phương án thay thế} & \hd \textbf{Lựa chọn tối ưu} & \hd \textbf{Lý do lựa chọn hệ thống} \\ \hline
 \endfirsthead
 \hline
-\rowcolor{headbg} \hd \textbf{Thành phần} & \hd \textbf{Lựa chọn tối ưu} & \hd \textbf{Phương án thay thế} & \hd \textbf{Lý do lựa chọn hệ thống} \\ \hline
+\rowcolor{headbg} \hd \textbf{Thành phần} & \hd \textbf{Phương án thay thế} & \hd \textbf{Lựa chọn tối ưu} & \hd \textbf{Lý do lựa chọn hệ thống} \\ \hline
 \endhead
-Mô hình ngôn ngữ (LLM) & API cỡ nhỏ -- tốc độ cao qua LLM Gateway & Mô hình mã nguồn mở tự host (Llama-3 \cite{ref93}, Qwen-2.5 \cite{ref94}) & Đảm bảo phản hồi thời gian thực; sẵn sàng chuyển sang tự host tại silo để giữ dữ liệu nội bộ không ra ngoài hạ tầng tự quản. \\ \hline
-Mô hình nhúng (Embedding) & Mô hình đa ngữ tối ưu CPU (BGE-M3 \cite{ref90} hoặc Multilingual-E5 \cite{ref91}) & Mô hình chuyên biệt riêng cho tiếng Việt & Đáp ứng tốc độ sinh vector trên CPU cục bộ không cần GPU, dễ đánh giá chuẩn trên tập dữ liệu mẫu. \\ \hline
-Kho cơ sở dữ liệu Vector & Extension pgvector \cite{ref49} trong PostgreSQL & Cơ sở dữ liệu vector chuyên dụng Qdrant & Tận dụng hạ tầng PostgreSQL sẵn có, gọn nhẹ khi kho tri thức quy mô vừa; có thể chuyển sang Qdrant khi mở rộng. \\ \hline
-Phương thức truy hồi & Truy hồi lai (Hybrid) kết hợp hợp nhất RRF \cite{ref89} & Bổ sung tầng Cross-Encoder Reranker & Kết hợp từ khóa (BM25) và ngữ nghĩa giúp vừa hiểu ngôn ngữ đời thường của nông dân, vừa khớp chính xác tên thuốc/hoạt chất. \\ \hline
-Bộ điều phối (Orchestration) & Mã nguồn thuần viết bằng FastAPI \cite{ref62} & Các framework RAG mã nguồn mở nhẹ & Giữ luồng xử lý tường minh, dễ viết Unit Test và kiểm soát chặt dữ liệu đầu vào/ra. \\ \hline
+Mô hình ngôn ngữ (LLM) & Mô hình mã nguồn mở tự host (Llama-3 \cite{ref93}, Qwen-2.5 \cite{ref94}) & API cỡ nhỏ -- tốc độ cao qua LLM Gateway & Đảm bảo phản hồi thời gian thực; sẵn sàng chuyển sang tự host tại silo để giữ dữ liệu nội bộ không ra ngoài hạ tầng tự quản. \\ \hline
+Mô hình nhúng (Embedding) & Mô hình chuyên biệt riêng cho tiếng Việt & Mô hình đa ngữ tối ưu CPU (BGE-M3 \cite{ref90} hoặc Multilingual-E5 \cite{ref91}) & Đáp ứng tốc độ sinh vector trên CPU cục bộ không cần GPU, dễ đánh giá chuẩn trên tập dữ liệu mẫu. \\ \hline
+Kho cơ sở dữ liệu Vector & Cơ sở dữ liệu vector chuyên dụng Qdrant & Extension pgvector \cite{ref49} trong PostgreSQL & Tận dụng hạ tầng PostgreSQL sẵn có, gọn nhẹ khi kho tri thức quy mô vừa; có thể chuyển sang Qdrant khi mở rộng. \\ \hline
+Phương thức truy hồi & Bổ sung tầng Cross-Encoder Reranker & Truy hồi lai (Hybrid) kết hợp hợp nhất RRF \cite{ref89} & Kết hợp từ khóa (BM25) và ngữ nghĩa giúp vừa hiểu ngôn ngữ đời thường của nông dân, vừa khớp chính xác tên thuốc/hoạt chất. \\ \hline
+Bộ điều phối (Orchestration) & Các framework RAG mã nguồn mở nhẹ & Mã nguồn thuần viết bằng FastAPI \cite{ref62} & Giữ luồng xử lý tường minh, dễ viết Unit Test và kiểm soát chặt dữ liệu đầu vào/ra. \\ \hline
 \end{xltabular}
 \endgroup
 
