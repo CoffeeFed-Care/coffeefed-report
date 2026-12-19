@@ -121,13 +121,13 @@ Từ mô tả triệu chứng thực tế \cite{ref1,ref13}, các đặc trưng 
 
 \end{itemize}
 
-\section{Thị giác máy tính gọn nhẹ, sàng lọc tin cậy và học đa nhiệm}
+\section{Thị giác máy tính, sàng lọc tin cậy và học đa nhiệm}
 
-\noindent\textit{a) Mạng nơ-ron tích chập gọn nhẹ và cơ chế mở rộng tổ hợp (EfficientNet)}
+\noindent\textit{a) Mạng nơ-ron tích chập, tối ưu suy luận và mở rộng tổ hợp (EfficientNet)}
 
-Trong thị giác máy tính, mạng nơ-ron tích chập (Convolutional Neural Network -- CNN) là kiến trúc cốt lõi giúp tự động trích xuất các đặc trưng thị giác từ ảnh thô (từ cạnh, màu sắc ở các lớp nông đến hình thái vết bệnh ở các lớp sâu). Phần mạng thực hiện nhiệm vụ trích xuất biểu diễn đặc trưng từ ảnh đầu vào thường được gọi là mạng xương sống (\textit{backbone}), trước khi đưa qua tầng phân loại ở đầu ra. Tuy nhiên, các mạng CNN cỡ lớn thường đòi hỏi nhiều tài nguyên GPU, khó triển khai trên các thiết bị biên có phần cứng giới hạn.
+Trong thị giác máy tính, mạng nơ-ron tích chập (Convolutional Neural Network -- CNN) là kiến trúc cốt lõi giúp tự động trích xuất các đặc trưng thị giác từ ảnh thô (từ cạnh, màu sắc ở các lớp nông đến hình thái vết bệnh ở các lớp sâu). Phần mạng thực hiện nhiệm vụ trích xuất biểu diễn đặc trưng từ ảnh đầu vào thường được gọi là mạng xương sống (\textit{backbone}), trước khi đưa qua tầng phân loại ở đầu ra. Để triển khai các mô hình CNN lên môi trường hạn chế tài nguyên (như CPU tại nút biên), thực tế thường kết hợp hai hướng tiếp cận: lựa chọn hoặc thiết kế kiến trúc cân bằng tốt giữa độ chính xác và chi phí tính toán, đồng thời áp dụng kỹ thuật tối ưu sau huấn luyện như lượng tử hóa trọng số (\textit{quantization}, ví dụ đưa từ FP32 về INT8) và xuất sang định dạng thực thi độc lập framework (như ONNX Runtime \cite{ref81}).
 
-Để cân bằng giữa độ chính xác và chi phí tính toán, Tan và Le đề xuất họ mạng gọn nhẹ EfficientNet \cite{ref82}. Kiến trúc nền tảng EfficientNet-B0 được tìm kiếm bằng kỹ thuật tìm kiếm kiến trúc tự động (\textit{Neural Architecture Search} -- NAS) nhằm tối ưu đồng thời độ chính xác và số phép toán dấu phẩy động (FLOPs), sử dụng các khối \textit{Mobile Inverted Bottleneck Convolution} (MBConv) tích hợp cơ chế chú ý kênh \textit{Squeeze-and-Excitation} (SE). Thay vì mở rộng mạng theo một chiều đơn lẻ (chỉ tăng chiều sâu, chiều rộng hoặc độ phân giải ảnh đầu vào) vốn nhanh chóng bão hòa độ chính xác, EfficientNet áp dụng phương pháp mở rộng tổ hợp (\textit{Compound Scaling}), đồng bộ cả ba chiều thông qua một hệ số $\phi$ duy nhất:
+Một trong những cột mốc tiêu biểu về thiết kế kiến trúc hiệu quả là họ mạng EfficientNet do Tan và Le đề xuất \cite{ref82}. Kiến trúc nền tảng EfficientNet-B0 được tìm kiếm bằng kỹ thuật tìm kiếm kiến trúc tự động (\textit{Neural Architecture Search} -- NAS) nhằm tối ưu đồng thời độ chính xác và số phép toán dấu phẩy động (FLOPs), sử dụng các khối \textit{Mobile Inverted Bottleneck Convolution} (MBConv) tích hợp cơ chế chú ý kênh \textit{Squeeze-and-Excitation} (SE). Thay vì mở rộng mạng theo một chiều đơn lẻ (chỉ tăng chiều sâu, chiều rộng hoặc độ phân giải ảnh đầu vào) vốn nhanh chóng bão hòa độ chính xác, EfficientNet áp dụng phương pháp mở rộng tổ hợp (\textit{Compound Scaling}), đồng bộ cả ba chiều thông qua một hệ số $\phi$ duy nhất:
 \begin{equation}
 d = \alpha^\phi, \qquad w = \beta^\phi, \qquad r = \gamma^\phi \qquad \text{với} \qquad \alpha \cdot \beta^2 \cdot \gamma^2 \approx 2, \quad \alpha, \beta, \gamma \ge 1
 \end{equation}
@@ -159,11 +159,11 @@ Trong nhiều bài toán thực tế, một hình ảnh đầu vào có thể ma
 \mathbb{P}\!\left(Y_{\text{test}} \in \mathcal{C}(X_{\text{test}})\right) \ge 1 - \alpha
 \end{equation}
 
-Trong kiến trúc CoffeeFed Care, cụm lý thuyết trên được ứng dụng vào hai mô-đun AI thị giác được thiết kế độc lập theo mục tiêu riêng (không bắt buộc dùng chung backbone giữa hai mô-đun):
+Trong kiến trúc CoffeeFed Care, cụm lý thuyết trên định hướng thiết kế cho hai mô-đun AI thị giác độc lập theo mục tiêu riêng:
 
 \begin{itemize}
 
-\item Mô-đun M1 (sàng lọc bệnh lá tại nút biên HTX): ưu tiên họ mạng gọn nhẹ như EfficientNet-B0 chuyển đổi sang định dạng ONNX Runtime để suy luận nhanh trên CPU của máy chủ biên HTX, kết hợp kiểm tra chất lượng ảnh đầu vào và cơ chế từ chối theo ngưỡng MSP nhằm đẩy các ca không chắc chắn sang chuyên gia.
+\item Mô-đun M1 (sàng lọc bệnh lá tại nút biên HTX): lựa chọn kiến trúc CNN phù hợp cân bằng giữa độ chính xác phân loại và chi phí tính toán, xuất sang định dạng ONNX Runtime kết hợp lượng tử hóa để vận hành ổn định trên CPU của nút biên HTX, đồng thời áp dụng cơ chế kiểm tra đầu vào và từ chối dự đoán nhằm đẩy các ca không chắc chắn sang chuyên gia.
 
 \item Mô-đun M2 (đánh giá kết hợp bệnh và dinh dưỡng): lựa chọn kiến trúc backbone phù hợp riêng cho bài toán đa mục tiêu, áp dụng học đa nhiệm giữa nhánh nhận diện bệnh và nhánh đánh giá dinh dưỡng ngay trong cùng mô-đun M2, kết hợp masked loss để giảm nhiễu trên mẫu bệnh nặng, hợp nhất muộn ngữ cảnh canh tác và Conformal Prediction để kiểm soát rủi ro trước khi đề xuất bón phân.
 

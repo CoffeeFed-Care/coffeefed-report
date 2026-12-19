@@ -9,7 +9,7 @@
 Các công trình được đánh giá thống nhất trên tám tiêu chí phản ánh đầy đủ khía cạnh dữ liệu, phương pháp mô hình hóa, khả năng tổng quát hóa và yêu cầu bảo mật trong bối cảnh đa hợp tác xã:
 
 \begin{enumerate}[label=\alph*)]
-\item \textbf{Đối tượng cây trồng và loại dữ liệu:} Đánh giá mức độ liên quan trực tiếp đến cây cà phê và đặc trưng tín hiệu đầu vào (ảnh lá thực địa, ảnh phòng thí nghiệm hay dữ liệu bảng khí hậu – canh tác).
+\item \textbf{Đối tượng cây trồng và loại dữ liệu:} Đánh giá mức độ liên quan trực tiếp đến cây cà phê và đặc trưng tín hiệu đầu vào (ảnh lá thực địa, ảnh phòng thí nghiệm hay dữ liệu bảng khí hậu - canh tác).
 \item \textbf{Thiết kế thực nghiệm và phương pháp chia dữ liệu:} Xem xét tính chặt chẽ trong phân tách tập huấn luyện, kiểm định và kiểm thử nhằm kiểm soát rủi ro rò rỉ dữ liệu (data leakage) và đánh giá năng lực khái quát hóa.
 \item \textbf{Quy mô nguồn dữ liệu (silos):} Phân biệt nghiên cứu sử dụng tập dữ liệu tập trung tại một nguồn đơn lẻ với bối cảnh đa tổ chức, đa vùng trồng phân tán.
 \item \textbf{Kiến trúc mô hình và thuật toán:} Đối sánh họ mô hình học sâu (CNN gọn nhẹ, Vision Transformer, họ YOLO) và các chiến lược tối ưu hóa, tổng hợp trong học liên kết (FedAvg, FedProx, SCAFFOLD, tỉa thưa mô hình).
@@ -34,10 +34,10 @@ Bảng 3.1 tổng hợp bốn tiêu chí đầu tiên nhằm đối chiếu đ�
 \rowcolor{headbg} \hd \textbf{Công trình} & \hd \textbf{Cây trồng \& dữ liệu} & \hd \textbf{Chia dữ liệu} & \hd \textbf{Số nguồn (silos)} & \hd \textbf{Kiến trúc \& thuật toán} \\ \hline
 \endhead
 RoCoLe (2019) \cite{ref1} & Robusta (Ecuador); 1.560 ảnh lá thực địa, 6 lớp (khỏe, gỉ sắt 4 mức, rệp đỏ). & Bộ dữ liệu chuẩn COCO/CSV do chuyên gia gán nhãn; không cố định tỉ lệ chia. & 1 nguồn tập trung (1 nông trại). & Bài báo dữ liệu; khuyến nghị CNN/SVM và U-Net/Mask R-CNN. \\ \hline
-YOLO Coffee-Leaf (2025) \cite{ref96} & Arabica (Brazil, BRACOL); 1.747 ảnh lá, 8.226 hộp giới hạn, 4 tác nhân hại. & Chia 70\% huấn luyện, 20\% kiểm định, 10\% kiểm thử. & 1 nguồn tập trung. & Đối sánh 16 biến thể phát hiện đối tượng thuộc họ YOLOv8–YOLOv11. \\ \hline
+YOLO Coffee-Leaf (2025) \cite{ref96} & Arabica (Brazil, BRACOL); 1.747 ảnh lá, 8.226 hộp giới hạn, 4 tác nhân hại. & Chia 70\% huấn luyện, 20\% kiểm định, 10\% kiểm thử. & 1 nguồn tập trung. & Đối sánh 16 biến thể phát hiện đối tượng thuộc họ YOLOv8-YOLOv11. \\ \hline
 EfficientNet-B0 vs ViT (2025) \cite{ref97} & Cà phê thực địa (Indonesia); 843 ảnh RGB, 3 lớp (đốm lá, gỉ sắt, muội đen). & Chia 80\% huấn luyện, 20\% kiểm thử; không dùng tăng cường dữ liệu. & 1 nguồn tập trung (1 vùng trồng). & So sánh EfficientNet-B0 và Vision Transformer (tiền huấn luyện). \\ \hline
 FL Crop Disease (2023) \cite{ref18} & Đa cây trồng (PlantVillage, ảnh nền đồng nhất), 38 lớp bệnh. & Chia cho 5 client (IID và Non-IID Dirichlet $\alpha \in \{1; 0,5; 0,1\}$), 30 vòng. & 5 client mô phỏng. & FedAvg kết hợp CNN (ResNet50, MobileNetV2) và ViT (ViT-B/16, B/32). \\ \hline
-FedPruning (2024) \cite{ref98} & Đậu nành (Mỹ); dữ liệu bảng năng suất và thời tiết (không phải ảnh). & Huấn luyện 1980–2015; kiểm thử độc lập giai đoạn 2016–2018. & 9 client (9 bang tại Mỹ). & FedPruning (tỉa thưa mô hình cục bộ, cá nhân hóa) và One-shot-LT. \\ \hline
+FedPruning (2024) \cite{ref98} & Đậu nành (Mỹ); dữ liệu bảng năng suất và thời tiết (không phải ảnh). & Huấn luyện 1980-2015; kiểm thử độc lập giai đoạn 2016-2018. & 9 client (9 bang tại Mỹ). & FedPruning (tỉa thưa mô hình cục bộ, cá nhân hóa) và One-shot-LT. \\ \hline
 AGRIFOLD (2025) \cite{ref99} & Đa cây trồng (16 loài, 12 tập ảnh bệnh lá công khai từ nhiều quốc gia). & Ánh xạ 12 tập dữ liệu công khai thành 12 client độc lập. & 12 client phân tán. & VGG16 kết hợp chú ý kênh (ECA) và tỉa mô hình; so sánh 5 thuật toán FL kèm XAI. \\ \hline
 \end{xltabular}
 \endgroup
@@ -60,7 +60,7 @@ RoCoLe (2019) \cite{ref1} & Không huấn luyện; đề xuất F1, Macro-P/R v�
 YOLO Coffee-Leaf (2025) \cite{ref96} & YOLOv8s đạt mAP@0.5 = 54,5\%, độ trễ 11,4 ms/ảnh. & Chưa kiểm chứng ngoài miền dữ liệu BRACOL. & Dữ liệu tập trung, không xét quyền riêng tư. & Còn mất cân bằng lớp; thiếu ngưỡng từ chối và vòng lặp chuyên gia. \\ \hline
 EfficientNet-B0 vs ViT (2025) \cite{ref97} & EfficientNet-B0 đạt 88,37\% (F1: 87,96\%), vượt ViT 85,12\% và nhẹ hơn nhiều. & Không có cơ chế thích ứng đa miền. & Không đề cập bảo mật hay quản trị dữ liệu. & Thiếu lớp lá khỏe; còn nhầm giữa gỉ sắt và nấm muội đen. \\ \hline
 FL Crop Disease (2023) \cite{ref18} & MobileNetV2 tập trung 99,38\%; FedAvg đạt 98,81\% (IID) và 97,78\% (Non-IID). & Đánh giá độ nhạy FedAvg theo Dirichlet, chưa dùng thuật toán thích ứng nâng cao. & Giữ ảnh cục bộ tại client, chỉ trao đổi trọng số. & Dựa trên ảnh phòng thí nghiệm PlantVillage; thiếu cà phê thực địa và chuyên gia. \\ \hline
-FedPruning (2024) \cite{ref98} & Tăng hiệu năng 15,5\%–20\% so với FedAvg; giảm 84\% kích thước và >50\% truyền thông. & Tỉa thưa cục bộ theo từng client giúp thích ứng Non-IID giữa các bang. & Chỉ truyền tham số thưa, không gom dữ liệu về máy chủ. & Áp dụng trên dữ liệu bảng năng suất đậu nành, không giải bài toán ảnh bệnh cây. \\ \hline
+FedPruning (2024) \cite{ref98} & Tăng hiệu năng 15,5\%-20\% so với FedAvg; giảm 84\% kích thước và >50\% truyền thông. & Tỉa thưa cục bộ theo từng client giúp thích ứng Non-IID giữa các bang. & Chỉ truyền tham số thưa, không gom dữ liệu về máy chủ. & Áp dụng trên dữ liệu bảng năng suất đậu nành, không giải bài toán ảnh bệnh cây. \\ \hline
 AGRIFOLD (2025) \cite{ref99} & SCAFFOLD đạt >97\% sau 100 vòng; FedAvg và FedProx giảm mạnh khi Non-IID nặng. & Đối sánh nhiều chiến lược tổng hợp dưới phân bố Non-IID giữa 12 tập dữ liệu. & Giữ nguyên dữ liệu ảnh tại từng client. & Tỉa quá mức làm giảm độ chính xác ở client nhỏ; chưa chuyên sâu cà phê và bối cảnh. \\ \hline
 \end{xltabular}
 \endgroup
@@ -105,7 +105,7 @@ Plantix là ứng dụng hỗ trợ nhận diện các vấn đề sức khỏe 
 
 \item \textbf{Chức năng:} Nhận diện bệnh qua ảnh, thư viện sâu bệnh, cộng đồng chuyên gia, tính phân bón, hướng dẫn canh tác và cảnh báo phòng ngừa.
 
-\item \textbf{Quy trình phân tích và kết quả:} Phân tích ảnh bằng nhiều ConvNet, xếp hạng dự đoán theo Softmax và cung cấp thông tin triệu chứng, nguyên nhân, phòng ngừa, xử lý. Độ chính xác tự công bố đạt 73–74\% trên ảnh thực địa và khoảng 95\% trên tập kiểm thử chọn lọc.
+\item \textbf{Quy trình phân tích và kết quả:} Phân tích ảnh bằng nhiều ConvNet, xếp hạng dự đoán theo Softmax và cung cấp thông tin triệu chứng, nguyên nhân, phòng ngừa, xử lý. Độ chính xác tự công bố đạt 73-74\% trên ảnh thực địa và khoảng 95\% trên tập kiểm thử chọn lọc.
 
 \item \textbf{Vận hành:} Hỗ trợ tải ảnh trực tiếp lên máy chủ hoặc lưu tạm trên điện thoại để tải lên khi có Internet; AI thực hiện phân loại sau khi ảnh được tải lên máy chủ.
 
@@ -131,7 +131,7 @@ Agrio là nền tảng bảo vệ cây trồng và nông nghiệp do Saillog Ltd
 
 \item \textbf{Quy trình phân tích và kết quả:} Người dùng chụp hoặc tải ảnh lên; AI phân tích, nhận diện vấn đề và đề xuất hướng xử lý.
 
-\item \textbf{Vận hành:} Mô hình client–server, kết hợp ảnh hiện trường, vị trí, thời tiết và dữ liệu vệ tinh (NDVI, Sentinel/PlanetScope) để giám sát khu trồng, phát hiện bất thường và cảnh báo nguy cơ.
+\item \textbf{Vận hành:} Mô hình client-server, kết hợp ảnh hiện trường, vị trí, thời tiết và dữ liệu vệ tinh (NDVI, Sentinel/PlanetScope) để giám sát khu trồng, phát hiện bất thường và cảnh báo nguy cơ.
 
 \end{itemize}
 
@@ -191,11 +191,11 @@ mobiAgri là nền tảng nông nghiệp số trong hệ sinh thái của MobiFo
 
 \begin{itemize}
 
-\item \textbf{D1 – Phát hiện bất thường:} Hệ thống xác định mẫu quan sát thuộc trạng thái Normal/Healthy, Abnormal/Unhealthy hoặc tương đương.
+\item \textbf{D1 - Phát hiện bất thường:} Hệ thống xác định mẫu quan sát thuộc trạng thái Normal/Healthy, Abnormal/Unhealthy hoặc tương đương.
 
-\item \textbf{D2 – Sàng lọc vấn đề nghi ngờ:} Xác định bất thường và nhận diện bệnh, sâu hại hoặc vấn đề bệnh lý nghi ngờ, có thể kèm confident/candidate.
+\item \textbf{D2 - Sàng lọc vấn đề nghi ngờ:} Xác định bất thường và nhận diện bệnh, sâu hại hoặc vấn đề bệnh lý nghi ngờ, có thể kèm confident/candidate.
 
-\item \textbf{D3 – Định lượng mức độ:} Xác định bệnh và đánh giá mức độ tổn thương hoặc mức độ nghiêm trọng của bệnh.
+\item \textbf{D3 - Định lượng mức độ:} Xác định bệnh và đánh giá mức độ tổn thương hoặc mức độ nghiêm trọng của bệnh.
 
 \end{itemize}
 
@@ -203,11 +203,11 @@ mobiAgri là nền tảng nông nghiệp số trong hệ sinh thái của MobiFo
 
 \begin{itemize}
 
-\item \textbf{P1 – Phản ứng theo yêu cầu:} Người dùng phát hiện triệu chứng, chủ động chụp ảnh để phân tích.
+\item \textbf{P1 - Phản ứng theo yêu cầu:} Người dùng phát hiện triệu chứng, chủ động chụp ảnh để phân tích.
 
-\item \textbf{P2 – Cảnh báo theo nguy cơ:} Hệ thống sử dụng dữ liệu thời tiết, tình hình dịch hại khu vực để phát cảnh báo hoặc đề nghị kiểm tra cây.
+\item \textbf{P2 - Cảnh báo theo nguy cơ:} Hệ thống sử dụng dữ liệu thời tiết, tình hình dịch hại khu vực để phát cảnh báo hoặc đề nghị kiểm tra cây.
 
-\item \textbf{P3 – Phát hiện chủ động ngoài thực địa:} Sử dụng thêm satellite, remote sensing, sensor, IoT hoặc dữ liệu giám sát tự động để phát hiện vùng bất thường hoặc vùng cần ưu tiên kiểm tra.
+\item \textbf{P3 - Phát hiện chủ động ngoài thực địa:} Sử dụng thêm satellite, remote sensing, sensor, IoT hoặc dữ liệu giám sát tự động để phát hiện vùng bất thường hoặc vùng cần ưu tiên kiểm tra.
 
 \end{itemize}
 
@@ -215,13 +215,13 @@ mobiAgri là nền tảng nông nghiệp số trong hệ sinh thái của MobiFo
 
 \begin{itemize}
 
-\item \textbf{C1 – Chỉ dựa trên hình ảnh:} Kết quả sàng lọc được xác định hoàn toàn từ dữ liệu hình ảnh, không gắn thông tin bối cảnh canh tác.
+\item \textbf{C1 - Chỉ dựa trên hình ảnh:} Kết quả sàng lọc được xác định hoàn toàn từ dữ liệu hình ảnh, không gắn thông tin bối cảnh canh tác.
 
-\item \textbf{C2 – Ghi nhận bối cảnh:} Hệ thống lưu trữ hoặc hiển thị các thông tin bối cảnh (vị trí, thời tiết, nhật ký) để tham khảo nhưng chưa trực tiếp tác động vào quy trình đánh giá hay điều phối ca.
+\item \textbf{C2 - Ghi nhận bối cảnh:} Hệ thống lưu trữ hoặc hiển thị các thông tin bối cảnh (vị trí, thời tiết, nhật ký) để tham khảo nhưng chưa trực tiếp tác động vào quy trình đánh giá hay điều phối ca.
 
-\item \textbf{C3 – Hỗ trợ điều phối theo bối cảnh:} Thông tin bối cảnh (vùng trồng, mùa vụ, thời tiết, lịch sử canh tác) được sử dụng để phân loại mức độ ưu tiên, khoanh vùng cảnh báo, lọc ngữ cảnh tri thức hoặc định tuyến ca sang chuyên gia.
+\item \textbf{C3 - Hỗ trợ điều phối theo bối cảnh:} Thông tin bối cảnh (vùng trồng, mùa vụ, thời tiết, lịch sử canh tác) được sử dụng để phân loại mức độ ưu tiên, khoanh vùng cảnh báo, lọc ngữ cảnh tri thức hoặc định tuyến ca sang chuyên gia.
 
-\item \textbf{C4 – Suy luận tích hợp bối cảnh:} Dữ liệu hình ảnh và dữ liệu bối cảnh được kết hợp trực tiếp làm đầu vào của mô hình suy luận hoặc mô hình đa phương thức.
+\item \textbf{C4 - Suy luận tích hợp bối cảnh:} Dữ liệu hình ảnh và dữ liệu bối cảnh được kết hợp trực tiếp làm đầu vào của mô hình suy luận hoặc mô hình đa phương thức.
 
 \end{itemize}
 
@@ -229,11 +229,11 @@ mobiAgri là nền tảng nông nghiệp số trong hệ sinh thái của MobiFo
 
 \begin{itemize}
 
-\item \textbf{R1 – Không cá thể hóa hoặc chỉ cung cấp thông tin chung:} Hệ thống chỉ cung cấp kết quả nhận diện hoặc hướng dẫn chung cố định theo tên bệnh, chưa điều chỉnh theo tình trạng cụ thể.
+\item \textbf{R1 - Không cá thể hóa hoặc chỉ cung cấp thông tin chung:} Hệ thống chỉ cung cấp kết quả nhận diện hoặc hướng dẫn chung cố định theo tên bệnh, chưa điều chỉnh theo tình trạng cụ thể.
 
-\item \textbf{R2 – Khuyến nghị theo vấn đề và tình trạng chung:} Đưa ra phương án xử lý dựa trên bệnh/vấn đề được nhận diện và mức độ nghiêm trọng chung của trường hợp.
+\item \textbf{R2 - Khuyến nghị theo vấn đề và tình trạng chung:} Đưa ra phương án xử lý dựa trên bệnh/vấn đề được nhận diện và mức độ nghiêm trọng chung của trường hợp.
 
-\item \textbf{R3 – Khuyến nghị cá thể hóa theo bối cảnh:} Điều chỉnh phương án xử lý cho từng khu trồng dựa trên bệnh/vấn đề, giai đoạn sinh trưởng, lịch sử chăm sóc và điều kiện thời tiết hiện tại.
+\item \textbf{R3 - Khuyến nghị cá thể hóa theo bối cảnh:} Điều chỉnh phương án xử lý cho từng khu trồng dựa trên bệnh/vấn đề, giai đoạn sinh trưởng, lịch sử chăm sóc và điều kiện thời tiết hiện tại.
 
 \end{itemize}
 
@@ -241,11 +241,11 @@ mobiAgri là nền tảng nông nghiệp số trong hệ sinh thái của MobiFo
 
 \begin{itemize}
 
-\item \textbf{H1 – Không tích hợp chuyên gia:} Hệ thống không có cơ chế kết nối hoặc chuyển trường hợp đến chuyên gia.
+\item \textbf{H1 - Không tích hợp chuyên gia:} Hệ thống không có cơ chế kết nối hoặc chuyển trường hợp đến chuyên gia.
 
-\item \textbf{H2 – Tư vấn chuyên gia:} Người dùng chủ động liên hệ hoặc gửi câu hỏi cho chuyên gia để nhận tư vấn.
+\item \textbf{H2 - Tư vấn chuyên gia:} Người dùng chủ động liên hệ hoặc gửi câu hỏi cho chuyên gia để nhận tư vấn.
 
-\item \textbf{H3 – Chuyên gia tham gia quy trình xử lý ca:} Trường hợp cụ thể được chuyển đến chuyên gia cùng dữ liệu liên quan; chuyên gia có thể xem xét, xác nhận hoặc điều chỉnh kết quả AI/khuyến nghị và phản hồi được lưu lại để truy vết hoặc cải thiện hệ thống.
+\item \textbf{H3 - Chuyên gia tham gia quy trình xử lý ca:} Trường hợp cụ thể được chuyển đến chuyên gia cùng dữ liệu liên quan; chuyên gia có thể xem xét, xác nhận hoặc điều chỉnh kết quả AI/khuyến nghị và phản hồi được lưu lại để truy vết hoặc cải thiện hệ thống.
 
 \end{itemize}
 
@@ -253,11 +253,11 @@ mobiAgri là nền tảng nông nghiệp số trong hệ sinh thái của MobiFo
 
 \begin{itemize}
 
-\item \textbf{M1 – Không đánh giá dinh dưỡng:} Hệ thống không có chức năng nhận diện hoặc đánh giá vấn đề dinh dưỡng của cây trồng.
+\item \textbf{M1 - Không đánh giá dinh dưỡng:} Hệ thống không có chức năng nhận diện hoặc đánh giá vấn đề dinh dưỡng của cây trồng.
 
-\item \textbf{M2 – Xác định vấn đề dinh dưỡng:} Hệ thống xác định loại hoặc nhóm vấn đề dinh dưỡng nghi ngờ, chẳng hạn thiếu N, P, K, Mg, Fe, Zn, B hoặc các biểu hiện thiếu dinh dưỡng tương đương.
+\item \textbf{M2 - Xác định vấn đề dinh dưỡng:} Hệ thống xác định loại hoặc nhóm vấn đề dinh dưỡng nghi ngờ, chẳng hạn thiếu N, P, K, Mg, Fe, Zn, B hoặc các biểu hiện thiếu dinh dưỡng tương đương.
 
-\item \textbf{M3 – Đánh giá mức độ dinh dưỡng:} Hệ thống xác định vấn đề dinh dưỡng và đánh giá mức độ thiếu hụt hoặc dư thừa, severity score hoặc giá trị định lượng tương đương.
+\item \textbf{M3 - Đánh giá mức độ dinh dưỡng:} Hệ thống xác định vấn đề dinh dưỡng và đánh giá mức độ thiếu hụt hoặc dư thừa, severity score hoặc giá trị định lượng tương đương.
 
 \end{itemize}
 

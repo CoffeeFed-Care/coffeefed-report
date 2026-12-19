@@ -26,6 +26,10 @@ Trong giai đoạn Đồ án chuyên ngành, nhóm đã thực hiện các hạn
 
 \item \textbf{Thiết kế kịch bản kiểm thử:} Xây dựng bộ kịch bản kiểm thử hộp đen cho các luồng chức năng chính trên ứng dụng di động.
 
+\item \textbf{Hiện thực và đánh giá bước đầu Module M1:} Huấn luyện, lượng tử hóa ONNX INT8 và triển khai dịch vụ suy luận sàng lọc bệnh lá kèm cơ chế ba cổng qua endpoint \texttt{/v1/diagnose}, đồng thời đánh giá định lượng trên bộ dữ liệu RoCoLe.
+
+\item \textbf{Hiện thực phiên bản đầu Giao diện Web Desktop:} Xây dựng nguyên mẫu giao diện Web (Trang chủ, Cổng Quản lý HTX và Cổng Chuyên gia) trên dữ liệu giả lập và đo lường hiệu năng, tính tương thích đa độ phân giải Desktop.
+
 \end{itemize}
 
 \section{Kết quả đạt được}
@@ -48,13 +52,15 @@ Trên cơ sở các hạng mục công việc đã triển khai ở Mục 8.1, g
 
 \item \textbf{Đặc tả giao diện lập trình (API):} Xây dựng bộ đặc tả RESTful API theo chuẩn OpenAPI 3.0.3 cho 10 module nghiệp vụ và công bố trên SwaggerHub.
 
-\item \textbf{Nguyên mẫu giao diện (UI/UX):} Hoàn thiện hệ thống Sitemap và nguyên mẫu giao diện ứng dụng di động dành cho nông dân trên Figma.
+\item \textbf{Nguyên mẫu giao diện (UI/UX) và phiên bản đầu Web Desktop:} Hoàn thiện hệ thống Sitemap và nguyên mẫu giao diện ứng dụng di động trên Figma; đồng thời xây dựng phiên bản bước đầu của Giao diện Web Desktop (Trang chủ, Cổng HTX, Cổng Chuyên gia) trên dữ liệu giả lập, đạt điểm Lighthouse Performance 98--100 tại hai cổng tác nghiệp và 0~px tràn ngang trên các độ phân giải màn hình máy tính phổ biến (giao diện này vẫn là phiên bản đầu và sẽ tiếp tục được hoàn thiện, cải thiện thêm).
+
+\item \textbf{Hiện thực và đánh giá định lượng bước đầu Module M1:} Hoàn thiện pipeline huấn luyện ConvNeXt-T, xuất ONNX INT8 (giảm từ 318,6~MB xuống 96,7~MB) và tích hợp vào API \texttt{/v1/diagnose} với cơ chế ba cổng. Trên bộ dữ liệu RoCoLe (3 lớp), mô hình đạt Macro-F1 0,846 (DEV) và 0,805 (TEST), tỷ lệ tự trả lời 69--75\% với độ chính xác trên 95\% cùng độ trễ p95 trên CPU từ 0,52 đến 1,20 giây.
 
 \item \textbf{Bộ kịch bản kiểm thử bước đầu:} Thiết kế bộ 27 kịch bản kiểm thử hộp đen chia theo 8 nhóm chức năng để phục vụ bước kiểm chứng giao diện và luồng nghiệp vụ.
 
 \end{itemize}
 
-Nhìn chung, các kết quả trên mới tập trung ở khâu nghiên cứu, phân tích và thiết kế làm tiền đề triển khai. Các nội dung về hiện thực đầy đủ hệ thống đa tầng, huấn luyện và đánh giá định lượng mô hình AI trên tập dữ liệu thực địa, cũng như thử nghiệm vòng huấn luyện liên kết giữa nhiều nút HTX sẽ tiếp tục được hoàn thiện và kiểm chứng trong giai đoạn Đồ án tốt nghiệp.
+Nhìn chung, các kết quả trong giai đoạn này tập trung chủ yếu vào phân tích, thiết kế kiến trúc toàn hệ thống cùng với việc hiện thực và đánh giá bước đầu cho Module M1 và phiên bản đầu của Giao diện Web Desktop. Các nội dung về hoàn thiện toàn bộ tầng Backend và Mobile App, ghép nối Web Desktop với dữ liệu thực, cải thiện giao diện, phát triển và đánh giá các module M2, M3, cũng như thử nghiệm huấn luyện liên kết (Cross-Silo FL) giữa nhiều nút HTX trên dữ liệu thực địa tại Việt Nam sẽ tiếp tục được triển khai và kiểm chứng đầy đủ trong giai đoạn Đồ án tốt nghiệp.
 
 \section{Hướng phát triển}
 
