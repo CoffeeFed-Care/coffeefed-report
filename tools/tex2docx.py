@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Dựng bản Word (.docx) của báo cáo từ các file LaTeX đã chuẩn hoá
-(main.tex, viettat.tex, noidung.tex) để hai bản PDF/DOCX có cùng nội dung,
-cùng cách đánh số mục / hình / bảng.
+"""Dựng bản Word (.docx) của báo cáo từ các file LaTeX trong section/
+để hai bản PDF/DOCX có cùng nội dung, cùng cách đánh số mục / hình / bảng / tài liệu tham khảo.
 
-Cách dùng:  python tools/tex2docx.py <file_word_goc.docx> <file_ra.docx>
+Cách dùng:
+  python tools/tex2docx.py <file_ra.docx> [--src <file_word_goc.docx>]
 (chạy trong thư mục latex/, sau khi đã biên dịch main.tex để có main.aux)
-File Word gốc chỉ dùng để lấy lại công thức (OMML) và chú thích chân trang.
 """
 import copy, os, re, sys
 from docx import Document
@@ -18,7 +17,13 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 from PIL import Image
 
-SRC, OUT = sys.argv[1], sys.argv[2]
+args = sys.argv[1:]
+SRC = None
+if '--src' in args:
+    idx_src = args.index('--src')
+    SRC = args[idx_src + 1]
+    del args[idx_src:idx_src + 2]
+OUT = args[0] if args else 'CoffeeFed_Care_Report.docx'
 HERE = os.getcwd()
 FONT = 'Times New Roman'
 MONO = 'Consolas'
@@ -26,10 +31,16 @@ BODY_PT = 13
 TEXT_W = 16.0          # cm (A4 21cm - lề trái 3 - lề phải 2)
 TEXT_H = 24.0          # cm (vùng chữ ước lượng)
 
-# ------------------------------------------------------------------ nhãn \ref
+# ------------------------------------------------------------------ nhãn \ref & \cite
 REFS = {}
-for m in re.finditer(r'\\newlabel\{([^}]+)\}\{\{([^}]*)\}', open('main.aux', encoding='utf-8').read()):
-    REFS[m.group(1)] = m.group(2)
+if os.path.exists('main.aux'):
+    for m in re.finditer(r'\\newlabel\{([^}]+)\}\{\{([^}]*)\}', open('main.aux', encoding='utf-8').read()):
+        REFS[m.group(1)] = m.group(2)
+
+BIB_NUM = {}
+if os.path.exists('section/tailieuthamkhao.tex'):
+    for idx_b, m in enumerate(re.finditer(r'\\bibitem\{([^}]+)\}', open('section/tailieuthamkhao.tex', encoding='utf-8').read()), 1):
+        BIB_NUM[m.group(1)] = str(idx_b)
 
 # ------------------------------------------------------------------ công thức gốc
 MATH = {
@@ -50,16 +61,41 @@ MATH = {
 LATEX2IDX = {}
 for k, v in MATH.items():
     LATEX2IDX.setdefault(v.strip(), k)
-FALLBACK_MATH = {r'\mu': 'μ', r'\{h_k\}': '{hₖ}', r'\tau': 'τ'}
+FALLBACK_MATH = {
+    r'\mu': 'μ', r'\{h_k\}': '{hₖ}', r'\tau': 'τ', r'\alpha': 'α', r'\le': '≤', r'\ge': '≥',
+    r'\rightarrow': '→', r'\leftrightarrow': '↔', r'\times': '×', r'\circ': '∘',
+}
 
-doc = Document(SRC)
-OMATH = [copy.deepcopy(m) for m in doc.element.body.iter(qn('m:oMath'))]
+def tex_math_to_text(tex):
+    if tex in FALLBACK_MATH:
+        return FALLBACK_MATH[tex]
+    s = tex
+    s = s.replace(r'\qquad', '   ').replace(r'\quad', '  ').replace(r'\,', ' ')
+    s = re.sub(r'\\(?:text|mathrm)\{([^}]*)\}', r'\1', s)
+    s = re.sub(r'\\frac\{([^}]*)\}\{([^}]*)\}', r'(\1)/(\2)', s)
+    s = re.sub(r'\\hat\{([A-Za-z])\}', lambda m: m.group(1) + '\u0302', s)
+    for k, v in [(r'\sum', '∑'), (r'\min', 'min'), (r'\in', '∈'), (r'\circ', '∘'),
+                 (r'\lVert', '‖'), (r'\rVert', '‖'), (r'\bigl(', '('), (r'\bigr)', ')'),
+                 (r'\left(', '('), (r'\right)', ')'), (r'\mu', 'μ'), (r'\tau', 'τ'),
+                 (r'\gamma', 'γ'), (r'\alpha', 'α'), (r'\varphi', 'φ'), (r'\le', '≤'),
+                 (r'\leq', '≤'), (r'\ge', '≥'), (r'\geq', '≥'), (r'\times', '×'),
+                 (r'\rightarrow', '→'), (r'\leftrightarrow', '↔'), (r'\{', '{'), (r'\}', '}')]:
+        s = s.replace(k, v)
+    s = re.sub(r'\s+', ' ', s).strip()
+    return s
 
-# xoá nội dung cũ, giữ sectPr cuối
-body = doc.element.body
-for ch in list(body):
-    if ch.tag != qn('w:sectPr'):
-        body.remove(ch)
+if SRC and os.path.exists(SRC):
+    doc = Document(SRC)
+    OMATH = [copy.deepcopy(m) for m in doc.element.body.iter(qn('m:oMath'))]
+    body = doc.element.body
+    for ch in list(body):
+        if ch.tag != qn('w:sectPr'):
+            body.remove(ch)
+else:
+    doc = Document()
+    OMATH = []
+    body = doc.element.body
+
 sect = body.find(qn('w:sectPr'))
 for tag in ('w:pgBorders', 'w:titlePg', 'w:pgNumType', 'w:cols', 'w:docGrid'):
     for e in sect.findall(qn(tag)):
@@ -256,15 +292,25 @@ def parse_inline(s, b=False, it=False, link=None):
                 runs.append({'k': 'fn', 'id': fn_counter[0]}); fn_counter[0] += 1
             elif name == 'newline':
                 flush(); runs.append({'k': 'br'})
+            elif name == 'cite':
+                g, j = find_group(s, j)
+                nums = [BIB_NUM.get(k.strip(), k.strip()) for k in g.split(',')]
+                buf.append(''.join('[%s]' % n for n in nums))
+            elif name == 'texttt':
+                g, j = find_group(s, j); flush()
+                runs += parse_inline(g, b, it, link)
             elif name in ('ref',):
                 g, j = find_group(s, j); buf.append(REFS.get(g, '??'))
-            elif name in ('label', 'cellcolor', 'Needspace*', 'Needspace', 'needspace'):
+            elif name in ('label', 'cellcolor', 'Needspace*', 'Needspace', 'needspace', 'phantomsection'):
                 if j < len(s) and s[j] == '{': _, j = find_group(s, j)
+            elif name == 'addcontentsline':
+                for _ in range(3):
+                    if j < len(s) and s[j] == '{': _, j = find_group(s, j)
             elif name in ('textbackslash',):
                 buf.append('\\'); j = j + 2 if s[j:j + 2] == '{}' else j
             elif name == 'textasciitilde':
                 buf.append('~'); j = j + 2 if s[j:j + 2] == '{}' else j
-            elif name in ('allowbreak', 'hd', 'centering', 'raggedright', 'arraybackslash', 'bfseries', 'noindent', 'par', 'hfill'):
+            elif name in ('allowbreak', 'hd', 'centering', 'raggedright', 'arraybackslash', 'bfseries', 'noindent', 'par', 'hfill', 'FloatBarrier', 'cleardoublepage', 'clearpage'):
                 if s[j:j + 2] == '{}': j += 2
             elif name == 'placeholder':
                 g, j = find_group(s, j); flush()
@@ -315,7 +361,7 @@ def emit_runs(p, runs, size=None, base_bold=False, base_italic=False):
             if idx is not None and idx < len(OMATH):
                 p._p.append(copy.deepcopy(OMATH[idx]))
             else:
-                run = p.add_run(FALLBACK_MATH.get(r['tex'], r['tex']))
+                run = p.add_run(tex_math_to_text(r['tex']))
                 run.italic = True
                 if size: run.font.size = Pt(size)
 
@@ -362,30 +408,37 @@ def img_size_cm(path, wfrac, maxh):
 def figure(block):
     imgs = re.findall(r'\\includegraphics\[([^\]]*)\]\{([^}]*)\}', block)
     cap = re.search(r'\\caption\{', block)
-    cap_txt, _ = find_group(block, cap.end() - 1)
+    cap_txt, _ = find_group(block, cap.end() - 1) if cap else ('', 0)
     src = re.search(r'\\nguonhinh\{', block)
-    src_txt, _ = find_group(block, src.end() - 1) if src else ('Nhóm thực hiện', 0)
+    src_txt, _ = find_group(block, src.end() - 1) if src else (None, 0)
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.first_line_indent = Cm(0)
     p.paragraph_format.space_before = Pt(6)
     p.paragraph_format.line_spacing = 1.0
     keep_next(p)
-    for k, (opt, path) in enumerate(imgs):
-        mw = re.search(r'width=([\d.]*)\\linewidth', opt)
-        wf = float(mw.group(1)) if mw and mw.group(1) else 1.0
-        mh = re.search(r'height=([\d.]+)\\textheight', opt)
-        hf = float(mh.group(1)) if mh else 0.72
-        full = os.path.join(HERE, path if path.startswith('images') else os.path.join('images', path))
-        wcm = img_size_cm(full, wf, TEXT_H * hf)
-        if k: p.add_run('  ')
-        p.add_run().add_picture(full, width=Cm(wcm))
-    cnt['fig'] += 1
-    c = doc.add_paragraph(style='CaptionFigure')
-    keep_next(c)
-    emit_runs(c, parse_inline('Hình %d.%d: %s' % (cnt['ch'], cnt['fig'], cap_txt)))
-    s = doc.add_paragraph(style='NguonTrichDan')
-    emit_runs(s, parse_inline('Nguồn: ' + src_txt))
+    if imgs:
+        for k, (opt, path) in enumerate(imgs):
+            mw = re.search(r'width=([\d.]*)\\linewidth', opt)
+            wf = float(mw.group(1)) if mw and mw.group(1) else 1.0
+            mh = re.search(r'height=([\d.]+)\\textheight', opt)
+            hf = float(mh.group(1)) if mh else 0.72
+            full = os.path.join(HERE, path if path.startswith('images') else os.path.join('images', path))
+            wcm = img_size_cm(full, wf, TEXT_H * hf)
+            if k: p.add_run('  ')
+            p.add_run().add_picture(full, width=Cm(wcm))
+    else:
+        ph = re.search(r'\\textit\{([^}]*)\}', block)
+        r = p.add_run(ph.group(1) if ph else '(Chưa có hình ảnh minh họa)')
+        r.italic = True
+    if cap_txt:
+        cnt['fig'] += 1
+        c = doc.add_paragraph(style='CaptionFigure')
+        if src_txt: keep_next(c)
+        emit_runs(c, parse_inline('Hình %d.%d: %s' % (cnt['ch'], cnt['fig'], cap_txt)))
+    if src_txt:
+        s = doc.add_paragraph(style='NguonTrichDan')
+        emit_runs(s, parse_inline('Nguồn: ' + src_txt))
 
 # ------------------------------------------------------------------ bảng
 def split_cells(row):
@@ -457,15 +510,17 @@ def fill_cell(cell, text, size, bold=False, center=False):
         emit_runs(p, parse_inline(part), size, bold)
 
 def table(block, size_name):
-    size = {'small': 11, 'footnotesize': 10}.get(size_name, 11)
+    size = {'normalsize': 12, 'small': 11, 'footnotesize': 10, 'scriptsize': 9}.get(size_name, 11)
     spec_m = re.search(r'\\begin\{xltabular\}\{\\linewidth\}\{(.*)\}\s*$', block, re.M)
     widths = col_widths(spec_m.group(1))
     centered = ['centering' in t for t in re.split(r'(?=>\{)', spec_m.group(1).strip('|')) if t.strip('|')]
     cap = re.search(r'\\caption\{', block); cap_txt, _ = find_group(block, cap.end() - 1)
-    src = re.search(r'\\nguonbang\{', block); src_txt, _ = find_group(block, src.end() - 1)
+    src = re.search(r'\\nguonbang\{', block); src_txt, _ = find_group(block, src.end() - 1) if src else (None, 0)
     lines = block.split('\n')
     head_line = next(l for l in lines if l.startswith(r'\rowcolor{headbg}'))
-    body_lines = lines[lines.index(r'\endlastfoot') + 1: lines.index(r'\end{xltabular}')]
+    end_head_idx = next(idx for idx, l in enumerate(lines) if l.strip() in (r'\endhead', r'\endlastfoot'))
+    end_tab_idx = next(idx for idx, l in enumerate(lines) if l.strip().startswith(r'\end{xltabular}'))
+    body_lines = lines[end_head_idx + 1: end_tab_idx]
     rows = [head_line.replace(r'\rowcolor{headbg}', '')] + [l for l in body_lines if l.strip()]
     ncol = len(widths)
     cnt['tab'] += 1
@@ -495,8 +550,13 @@ def table(block, size_name):
         for k in range(ncol):
             fill_cell(cells[k], vals[k] if k < len(vals) else '', size,
                       bold=(ri == 0), center=(ri == 0 or centered[k]))
-    s = doc.add_paragraph(style='NguonTrichDan')
-    emit_runs(s, parse_inline('Nguồn: ' + src_txt))
+    if src_txt:
+        s = doc.add_paragraph(style='NguonTrichDan')
+        emit_runs(s, parse_inline('Nguồn: ' + src_txt))
+    else:
+        sp = doc.add_paragraph()
+        sp.paragraph_format.space_before = Pt(0)
+        sp.paragraph_format.space_after = Pt(4)
 
 # ------------------------------------------------------------------ danh sách
 def list_item(text, depth, label):
@@ -526,49 +586,51 @@ def convert_body(text):
     while i < len(lines):
         ln = lines[i].rstrip()
         st = ln.strip()
-        if not st or st.startswith('%') or st.startswith(r'\Needspace') or st.startswith(r'\needspace'):
+        if not st or st.startswith('%') or st.startswith(r'\Needspace') or st.startswith(r'\needspace') or st in (r'\FloatBarrier', r'\cleardoublepage', r'\clearpage'):
             flush_para(); i += 1; continue
-        m = re.match(r'\\(chapter|section|subsection|subsubsection|paragraph)\{', st)
+        m = re.match(r'\\(chapter|section|subsection|subsubsection|paragraph)(\*?)\{', st)
         if m:
             flush_para()
             title, _ = find_group(st, m.end() - 1)
+            starred = (m.group(2) == '*')
             lvl = {'chapter': 1, 'section': 2, 'subsection': 3, 'subsubsection': 4, 'paragraph': 5}[m.group(1)]
             if lvl == 5:
                 p = doc.add_paragraph(style='Heading 5'); emit_runs(p, parse_inline(title))
             else:
-                heading(lvl, title, new_page=(lvl == 1))
+                heading(lvl, title, numbered=(not starred), new_page=(lvl == 1))
             i += 1; continue
-        if st.startswith(r'\chapter*'):
-            flush_para()
-            title, _ = find_group(st, st.index('{'))
-            heading(1, title, numbered=False, new_page=True)
-            rest = st[st.index('}', st.index('addcontentsline')) :]
-            i += 1; continue
-        if st.startswith(r'\cleardoublepage') and 'Tài liệu tham khảo' in st:
+        if st.startswith(r'\phantomsection') and 'Tài liệu tham khảo' in st:
             flush_para(); heading(1, 'Tài liệu tham khảo', numbered=False, new_page=True); i += 1; continue
         if st.startswith(r'\begin{thebibliography}') or st.startswith(r'\end{thebibliography}'):
             i += 1; continue
         if st.startswith(r'\bibitem'):
             flush_para()
-            mm = re.match(r'\\bibitem\{ref(\d+)\}\s*(.*)', st)
+            mm = re.match(r'\\bibitem\{([^}]+)\}\s*(.*)', st)
+            ref_num = BIB_NUM.get(mm.group(1), mm.group(1))
             p = doc.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT
             p.paragraph_format.left_indent = Cm(1.0)
             p.paragraph_format.first_line_indent = Cm(-1.0)
             p.paragraph_format.tab_stops.add_tab_stop(Cm(1.0))
-            p.add_run('[%s]\t' % mm.group(1))
+            p.add_run('[%s]\t' % ref_num)
             emit_runs(p, parse_inline(mm.group(2)))
+            i += 1; continue
+        if st.startswith(r'\begin{center}') and r'\includegraphics' in st:
+            flush_para()
+            figure(st)
             i += 1; continue
         if st.startswith(r'\begin{figure}'):
             flush_para()
             j = i
             while not lines[j].strip().startswith(r'\end{figure}'): j += 1
             figure('\n'.join(lines[i:j + 1])); i = j + 1; continue
-        mt = re.match(r'\\begingroup\\(small|footnotesize)', st)
+        mt = re.match(r'\\begingroup\\(normalsize|small|footnotesize|scriptsize)', st)
         if mt:
             flush_para()
             j = i
-            while not lines[j].strip().startswith(r'\nguonbang'): j += 1
+            while not lines[j].strip().startswith(r'\endgroup'): j += 1
+            if j + 1 < len(lines) and lines[j + 1].strip().startswith(r'\nguonbang'):
+                j += 1
             table('\n'.join(lines[i:j + 1]), mt.group(1)); i = j + 1; continue
         if st == r'\begin{equation}':
             flush_para()
@@ -600,12 +662,13 @@ def convert_body(text):
         para.append(ln); i += 1
     flush_para()
 
-# ------------------------------------------------------------------ phần mở đầu (main.tex)
-MAIN = open('main.tex', encoding='utf-8').read()
+# ------------------------------------------------------------------ phần mở đầu (section/modau.tex)
+MODAU = open('section/modau.tex', encoding='utf-8').read()
 
-def front_section(title, start_marker, end_marker):
+def front_section(title, start_marker, end_marker=None):
     heading(1, title, numbered=False, new_page=True)
-    seg = MAIN[MAIN.index(start_marker) + len(start_marker): MAIN.index(end_marker)]
+    start_idx = MODAU.index(start_marker) + len(start_marker)
+    seg = MODAU[start_idx: MODAU.index(end_marker)] if end_marker else MODAU[start_idx:]
     for blk in re.split(r'\n\s*\n', seg):
         b = blk.strip()
         if not b or b.startswith('\\vspace') and '\n' not in b: continue
@@ -751,11 +814,11 @@ setup_header_footer(front, 'lowerRoman')
 
 front_section('Lời cam đoan', r'\frontchapter{Lời cam đoan}', r'\frontchapter{Lời cảm ơn}')
 front_section('Lời cảm ơn', r'\frontchapter{Lời cảm ơn}', r'\frontchapter{Tóm tắt}')
-front_section('Tóm tắt', r'\frontchapter{Tóm tắt}', '%----------------------------- MỤC LỤC')
+front_section('Tóm tắt', r'\frontchapter{Tóm tắt}', None)
 toc_block('Mục lục', r'TOC \o "1-3" \h \z \u')
 
 # danh mục viết tắt
-VT = open('viettat.tex', encoding='utf-8').read()
+VT = open('section/viettat.tex', encoding='utf-8').read()
 heading(1, 'Danh mục từ viết tắt', numbered=False, new_page=True)
 t = doc.add_table(rows=0, cols=3); t.alignment = WD_TABLE_ALIGNMENT.CENTER; table_borders(t)
 fix_layout(t, [3.0, 6.3, 6.3])
@@ -781,7 +844,13 @@ doc.add_section(WD_SECTION.NEW_PAGE)
 main_sect = doc.sections[2]
 page_setup(main_sect)
 setup_header_footer(main_sect, 'decimal')
-convert_body(open('noidung.tex', encoding='utf-8').read())
+BODY_FILES = [
+    'section/chuong1.tex', 'section/chuong2.tex', 'section/chuong3.tex',
+    'section/chuong4.tex', 'section/chuong5.tex', 'section/chuong6.tex',
+    'section/chuong7.tex', 'section/chuong8.tex',
+    'section/tailieuthamkhao.tex', 'section/phuluc.tex',
+]
+convert_body('\n\n'.join(open(f, encoding='utf-8').read() for f in BODY_FILES))
 
 # chương đầu của phần chính không cần ngắt trang (đã ngắt section)
 for p in doc.paragraphs:

@@ -1,35 +1,58 @@
 \chapter{Cơ sở lý thuyết}\label{chap:2}
 
-\section{Tổng quan về cây cà phê và đặc điểm sinh trưởng}
+\section{Ngành cà phê tại Việt Nam và bối cảnh chuyển đổi số nông nghiệp}
 
-\subsection{Phân loại và ý nghĩa đối với dữ liệu hệ thống}
+Việt Nam hiện là quốc gia sản xuất và xuất khẩu cà phê vối (\textit{Coffea canephora} -- Robusta) lớn nhất thế giới, trong đó Robusta chiếm khoảng 90--95\% tổng sản lượng cả nước và tập trung chủ yếu tại khu vực Tây Nguyên \cite{ref10}. Theo thống kê ngành nông nghiệp, diện tích cà phê cả nước đạt khoảng 716,6 nghìn ha với sản lượng khoảng 1,95 triệu tấn cà phê nhân \cite{ref7}; riêng niên vụ 2024--2025, kim ngạch xuất khẩu cà phê lập kỷ lục vượt mốc 8,4 tỷ USD với khối lượng hơn 1,5 triệu tấn và mức giá xuất khẩu bình quân tăng mạnh \cite{ref8}. Liên minh châu Âu (EU) là thị trường tiêu thụ lớn nhất (chiếm gần một nửa lượng xuất khẩu), kéo theo yêu cầu ngày càng khắt khe về chất lượng nhân, dư lượng thuốc bảo vệ thực vật và tính minh bạch chuỗi cung ứng.
+
+Một động lực chuyển đổi số quan trọng của ngành là Quy định chống phá rừng của Liên minh châu Âu (EU Deforestation Regulation -- EUDR, Quy định (EU) 2023/1115) \cite{ref100}, yêu cầu mọi lô hàng cà phê xuất khẩu vào EU phải chứng minh nguồn gốc không gây mất rừng thông qua tọa độ địa lý (geolocation) đến từng lô trồng và hồ sơ truy xuất xuyên suốt. Tuy nhiên, đặc thù sản xuất cà phê tại Việt Nam vẫn mang tính phân mảnh cao với phần lớn diện tích thuộc các nông hộ quy mô nhỏ dưới 1 ha \cite{ref10}, trong khi dữ liệu canh tác và giám sát dịch hại giữa các địa phương còn thiếu chuẩn hóa và khó liên thông \cite{ref12}. Khảo sát thực địa trên các vùng trồng trọng điểm từ Tây Bắc, Tây Nguyên đến Đông Nam Bộ cũng cho thấy tỷ lệ nhiễm bệnh hại như gỉ sắt biến động lớn giữa các tỉnh thành (Hình~\ref{fig:vietnam_coffee_rust_map}), đặt ra nhu cầu cấp thiết về giám sát dịch hại gắn với không gian địa lý.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\linewidth]{images/chuong2/vietnam_coffee_rust_map.jpg}
+\caption{Phân bố tỷ lệ nhiễm bệnh gỉ sắt cà phê tại các vùng trồng chính ở Việt Nam (Tây Bắc, Tây Nguyên và Đông Nam Bộ)}\label{fig:vietnam_coffee_rust_map}
+\nguonhinh{\cite{ref15}}
+\end{figure}
+
+Từ thực tế tổ chức sản xuất và yêu cầu quản trị dữ liệu nông nghiệp \cite{ref16}, việc chuyển đổi số theo dõi sức khỏe cây cà phê tại Việt Nam cần giải quyết ba bài toán nghiệp vụ cốt lõi:
+
+\begin{itemize}
+
+\item Quản trị theo mô hình Hợp tác xã (HTX): các nông hộ nhỏ lẻ thường liên kết thành HTX để tổ chức sản xuất theo các tiêu chuẩn bền vững và đáp ứng truy xuất nguồn gốc \cite{ref10}. Mỗi HTX cần quản lý thành viên, vùng trồng tập trung và giữ quyền kiểm soát đối với dữ liệu hình ảnh nội bộ, tạo nên bài toán phân quyền đa tổ chức và chia sẻ dữ liệu có điều kiện thay vì gom toàn bộ ảnh thô về một máy chủ tập trung \cite{ref16}.
+
+\item Nhật ký canh tác và cảnh báo dịch bệnh theo vùng: việc ghi nhận lịch sử tưới nước, bón phân, phun thuốc bảo vệ thực vật, cắt tỉa và thu hoạch gắn với tọa độ lô trồng giúp chuẩn hóa quy trình chăm sóc, kiểm soát thời gian cách ly thuốc và cung cấp dữ liệu đầu vào để khoanh vùng cảnh báo dịch hại theo địa bàn \cite{ref12}.
+
+\item Phối hợp AI và chuyên gia (Human-in-the-loop): do triệu chứng bệnh hại và thiếu dinh dưỡng trên thực địa thường chồng lấn, mô hình AI chỉ nên đóng vai trò sàng lọc ban đầu. Các trường hợp có độ tin cậy thấp hoặc ca phức tạp cần chuyển sang chuyên gia nông nghiệp thẩm định, qua đó vừa đảm bảo khuyến nghị an toàn cho nông dân, vừa tạo nguồn nhãn sạch để cải thiện mô hình ở các vòng huấn luyện sau.
+
+\end{itemize}
+
+\section{Đặc điểm sinh học, sinh trưởng và vòng đời cây cà phê}
 
 Hai nhóm cà phê được trồng phổ biến tại Việt Nam là cà phê vối (\textit{Coffea canephora}) và cà phê chè (\textit{Coffea arabica}), trong đó cà phê vối chiếm ưu thế tại Tây Nguyên \cite{ref10}. Hai nhóm này có sự khác biệt rõ rệt về khả năng phân cành thứ cấp, đặc tính thụ phấn và kỹ thuật hãm ngọn. Đặc biệt, tính kháng bệnh (nhất là bệnh gỉ sắt) phụ thuộc rất lớn vào từng dòng vô tính (như TR4, TR6, TR9, TR11) \cite{ref14}. Do đó, loài và giống/dòng vô tính là thuộc tính bắt buộc trong hồ sơ cây, vì cùng một triệu chứng trên lá có thể mang ý nghĩa và mức độ rủi ro khác nhau tùy thuộc vào giống.
-
-\subsection{Đặc điểm hình thái cành và chu kỳ sinh trưởng}
 
 Cà phê là cây lâu năm với chu kỳ kinh doanh kéo dài trên 20 năm. Cấu trúc tán gồm hai nhóm cành chính: cành cơ bản (cấp 1) mọc xiên từ thân chính và không thể mọc lại nếu bị mất; cành thứ cấp (cấp 2, 3, 4...) là nơi mang quả chủ yếu ở các năm tiếp theo; ngoài ra còn có chồi vượt tiêu hao dinh dưỡng cần được cắt tỉa. Chu kỳ sinh trưởng hằng năm của cây có ba đặc điểm tác động trực tiếp đến thiết kế hệ thống:
 
 \begin{itemize}
 
-\item \textbf{Hoa chỉ ra trên cành hình thành từ năm trước:} Mầm hoa phân hóa trên các đoạn cành tơ dự trữ của năm trước và rất hiếm khi ra lại trên đốt đã mang quả.
+\item Hoa chỉ ra trên cành hình thành từ năm trước: mầm hoa phân hóa trên các đoạn cành tơ dự trữ của năm trước và rất hiếm khi ra lại trên đốt đã mang quả.
 
-\item \textbf{Vị trí mang quả dịch chuyển theo thời gian:} Nếu không tỉa cành định kỳ, vị trí đóng quả ngày càng xa thân chính, làm giảm hiệu quả vận chuyển dinh dưỡng.
+\item Vị trí mang quả dịch chuyển theo thời gian: nếu không tỉa cành định kỳ, vị trí đóng quả ngày càng xa thân chính, làm giảm hiệu quả vận chuyển dinh dưỡng.
 
-\item \textbf{Tính liên tục giữa các mùa vụ:} Tình trạng cành, lá và mức độ kiệt sức trong thời kỳ nuôi quả ở năm trước ảnh hưởng trực tiếp đến khả năng phân hóa mầm hoa và sức đề kháng của cây ở năm sau.
+\item Tính liên tục giữa các mùa vụ: tình trạng cành, lá và mức độ kiệt sức trong thời kỳ nuôi quả ở năm trước ảnh hưởng trực tiếp đến khả năng phân hóa mầm hoa và sức đề kháng của cây ở năm sau.
 
 \end{itemize}
 
-Như vậy, trạng thái sức khỏe của cây tại thời điểm t phụ thuộc chặt chẽ vào lịch sử sinh trưởng và canh tác trước đó, tạo nên cơ sở đầu tiên cho yêu cầu lưu trữ dữ liệu theo thời gian.
+Như vậy, trạng thái sức khỏe của cây tại thời điểm $t$ phụ thuộc chặt chẽ vào lịch sử sinh trưởng và canh tác trước đó, tạo nên cơ sở cho yêu cầu lưu trữ dữ liệu theo chuỗi thời gian. Dựa trên tài liệu kỹ thuật canh tác \cite{ref13}, vòng đời sản xuất của cây cà phê được chia thành 6 giai đoạn chính, trong đó các giai đoạn từ ra hoa, kinh doanh đến sau thu hoạch lặp lại theo chu kỳ hằng năm (Hình~\ref{fig:coffee_lifecycle}). Mỗi giai đoạn có đặc điểm sinh lý và nhóm nguy cơ riêng biệt, đòi hỏi hệ thống phải ghi nhận giai đoạn phát triển như một biến đầu vào quan trọng thay vì chỉ là thông tin mô tả (Bảng~\ref{tab:coffee_stages}).
 
-\section{Các giai đoạn phát triển và sản xuất của cây cà phê}
-
-Dựa trên tài liệu kỹ thuật canh tác \cite{ref13}, vòng đời sản xuất của cây cà phê được chia thành 6 giai đoạn chính. Mỗi giai đoạn có đặc điểm sinh lý và nhóm nguy cơ riêng biệt, đòi hỏi hệ thống phải ghi nhận giai đoạn phát triển như một biến đầu vào quan trọng thay vì chỉ là thông tin mô tả (Bảng 2.1).
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{images/chuong2/coffee_lifecycle.png}
+\caption{Sơ đồ 6 giai đoạn phát triển và chu kỳ kinh doanh hằng năm của cây cà phê}\label{fig:coffee_lifecycle}
+\end{figure}
 
 \begingroup\normalsize
 \setlength{\tabcolsep}{5pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
-\caption{Các giai đoạn phát triển của cây cà phê và trọng tâm theo dõi}\\
+\caption{Các giai đoạn phát triển của cây cà phê và trọng tâm theo dõi}\label{tab:coffee_stages}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Giai đoạn} & \hd \textbf{Đặc điểm chính} & \hd \textbf{Nội dung cần theo dõi} \\ \hline
 \endfirsthead
@@ -37,108 +60,237 @@ Dựa trên tài liệu kỹ thuật canh tác \cite{ref13}, vòng đời sản 
 \rowcolor{headbg} \hd \textbf{Giai đoạn} & \hd \textbf{Đặc điểm chính} & \hd \textbf{Nội dung cần theo dõi} \\ \hline
 \endhead
 1. Cây con (Vườn ươm) & Hình thành rễ, thân, lá; quyết định chất lượng cây giống. & Sức sinh trưởng, đốm lá (gỉ sắt), vàng lá thối rễ. \\ \hline
-2. Kiến thiết cơ bản (Năm 1–3) & Xây dựng bộ rễ, thân, cành cấp 1 và tán cây. & Sinh trưởng tán, nước tưới, thiếu dinh dưỡng (S), bệnh rễ. \\ \hline
-3. Ra hoa – Đậu quả & Phân hóa mầm hoa sau khô hạn (2–3 tháng), nở hoa sau tưới. & Tình trạng hoa, cành mang quả, lịch tưới, thời tiết. \\ \hline
+2. Kiến thiết cơ bản (Năm 1--3) & Xây dựng bộ rễ, thân, cành cấp 1 và tán cây. & Sinh trưởng tán, nước tưới, thiếu dinh dưỡng (S), bệnh rễ. \\ \hline
+3. Ra hoa -- Đậu quả & Phân hóa mầm hoa sau khô hạn (2--3 tháng), nở hoa sau tưới. & Tình trạng hoa, cành mang quả, lịch tưới, thời tiết. \\ \hline
 4. Kinh doanh & Sinh trưởng cành lá, ra hoa và nuôi quả diễn ra đồng thời. & Tán, lá, quả, sâu bệnh (gỉ sắt, thán thư), dinh dưỡng (P, K). \\ \hline
-5. Sau thu hoạch – Tạo hình & Phục hồi cây, cắt tỉa cành già/bệnh, tạo cành dự trữ. & Vết bệnh tồn dư mùa khô, sinh trưởng chồi mới. \\ \hline
-6. Suy giảm – Tái canh & Vườn già cỗi (>20 năm), năng suất thấp hoặc nhiễm bệnh rễ nặng. & Tỷ lệ vàng lá, tình trạng rễ, đất, năng suất nhiều năm. \\ \hline
+5. Sau thu hoạch -- Tạo hình & Phục hồi cây, cắt tỉa cành già/bệnh, tạo cành dự trữ. & Vết bệnh tồn dư mùa khô, sinh trưởng chồi mới. \\ \hline
+6. Suy giảm -- Tái canh & Vườn già cỗi (>20 năm), năng suất thấp hoặc nhiễm bệnh rễ nặng. & Tỷ lệ vàng lá, tình trạng rễ, đất, năng suất nhiều năm. \\ \hline
 \end{xltabular}
 \endgroup
 
-\section{Các yếu tố bối cảnh ảnh hưởng đến sức khỏe cây}
-
-Việc chẩn đoán sức khỏe cây cà phê chỉ đạt độ chính xác cao khi kết hợp quan sát trực quan với bối cảnh canh tác và môi trường:
+Bên cạnh yếu tố giống và giai đoạn sinh trưởng, việc chẩn đoán sức khỏe cây cà phê chỉ đạt độ chính xác cao khi kết hợp quan sát trực quan với bối cảnh canh tác và môi trường:
 
 \begin{itemize}
 
-\item \textbf{Nước tưới:} Thiếu nước gây héo tạm thời vào ban ngày; tưới quá muộn sau phân hóa mầm hoa gây rụng lá, khô cành và hoa sao.
+\item Nước tưới: thiếu nước gây héo tạm thời vào ban ngày; tưới quá muộn sau phân hóa mầm hoa gây rụng lá, khô cành và hoa sao.
 
-\item \textbf{Dinh dưỡng:} Thiếu đa, trung, vi lượng (N, P, K, S, Ca, Mg, Zn, B) đều biểu hiện trực quan trên lá (vàng lá, cháy mép, xoăn lá) và rất dễ nhầm lẫn với bệnh hại \cite{ref13}. Đặc điểm phân biệt quan trọng là vị trí lá bị ảnh hưởng: thiếu N, P, K, Mg thường xuất hiện ở lá già/tầng dưới, trong khi thiếu S, Zn, B xuất hiện ở lá non/ngọn.
+\item Đất và bộ rễ: bệnh vàng lá thối rễ do tuyến trùng và nấm đất gây ra nhưng biểu hiện trên mặt đất lại là vàng lá và chùn đọt. Do đó, ảnh lá chỉ là chỉ báo gián tiếp, cần kết hợp thông tin mẫu đất/rễ.
 
-\item \textbf{Đất và bộ rễ:} Bệnh vàng lá thối rễ do tuyến trùng và nấm đất gây ra nhưng biểu hiện trên mặt đất lại là vàng lá và chùn đọt. Do đó, ảnh lá chỉ là chỉ báo gián tiếp, cần kết hợp thông tin mẫu đất/rễ.
+\item Ánh sáng và độ thông thoáng: mật độ tán, cây che bóng và việc cắt tỉa ảnh hưởng trực tiếp đến độ ẩm vườn, là điều kiện phát sinh nấm thán thư.
 
-\item \textbf{Ánh sáng và độ thông thoáng:} Mật độ tán, cây che bóng và việc cắt tỉa ảnh hưởng trực tiếp đến độ ẩm vườn, là điều kiện phát sinh nấm thán thư.
-
-\item \textbf{Thời tiết và mùa vụ:} Bệnh gỉ sắt phát triển mạnh trong điều kiện ẩm ướt (15–28$^\circ$C, có sương hoặc mưa) \cite{ref13}. Đáng chú ý, tài liệu ghi nhận gỉ sắt nặng nhất từ tháng 7–12, trong khi khảo sát tại Việt Nam ghi nhận đỉnh cao kéo dài sang tháng 1 năm sau \cite{ref15}. Sự khác biệt này chứng minh không nên mã hóa cứng lịch bệnh theo tháng vào hệ thống mà cần ghi nhận thời điểm và điều kiện thời tiết thực tế.
+\item Thời tiết và mùa vụ: bệnh gỉ sắt phát triển mạnh trong điều kiện ẩm ướt (15--28$^\circ$C, có sương hoặc mưa) \cite{ref13}. Đáng chú ý, tài liệu kỹ thuật ghi nhận gỉ sắt nặng nhất từ tháng 7--12, trong khi khảo sát tại Việt Nam ghi nhận đỉnh cao kéo dài sang tháng 1 năm sau \cite{ref15}. Sự khác biệt này chứng minh không nên mã hóa cứng lịch bệnh theo tháng vào hệ thống mà cần ghi nhận thời điểm và điều kiện thời tiết thực tế.
 
 \end{itemize}
 
-\section{Phân loại tác nhân gây hại và đặc trưng hình ảnh trên lá}
+\section{Tác nhân gây hại, sâu bệnh và vấn đề dinh dưỡng trên cây cà phê}
 
-\subsection{Phân biệt ba nhóm nguyên nhân gây triệu chứng trên lá}
-
-Trong bài toán thị giác máy tính, cần tách bạch ba nhóm nguyên nhân có thể tạo ra triệu chứng tương đồng trên lá để tránh gán nhãn sai lệch:
+Trong bài toán nhận diện sức khỏe cây trồng qua thị giác máy tính, nhiều nguyên nhân khác nhau có thể tạo ra triệu chứng trực quan tương đồng trên lá (như vàng lá, cháy rìa hoặc đốm hoại tử). Để tránh gán nhãn sai lệch và đưa ra khuyến nghị không phù hợp, cần phân tách rõ ba nhóm tác nhân chính trên cây cà phê \cite{ref13}:
 
 \begin{itemize}
 
-\item \textbf{Bệnh do nấm:} Điển hình là bệnh gỉ sắt (\textit{Hemileia vastatrix}) với các chấm vàng nhạt như giọt dầu chuyển sang bột bào tử vàng cam ở mặt dưới lá rồi hóa nâu cháy; và bệnh thán thư (\textit{Colletotrichum} sp.) với các đốm cháy đen có vầng đồng tâm, gây khô cành, khô quả \cite{ref13}.
+\item Bệnh do nấm: điển hình là bệnh gỉ sắt (\textit{Hemileia vastatrix}) với các chấm vàng nhạt như giọt dầu chuyển sang bột bào tử vàng cam ở mặt dưới lá rồi hóa nâu cháy, gây rụng lá hàng loạt và suy kiệt cây \cite{ref15}; bệnh thán thư (\textit{Colletotrichum} sp.) với các đốm cháy đen có vầng đồng tâm, gây khô cành và khô quả \cite{ref13}; bệnh đốm mắt cua (\textit{Cercospora}) tạo đốm tròn nâu có tâm xám nhạt; và bệnh thối gốc/cháy cành (\textit{Phoma}) gây vết hoại tử nâu sẫm lan rộng ở rìa và cuống lá.
 
-\item \textbf{Sâu hại:} Rệp vảy xanh, rệp vảy nâu, rệp sáp thường kéo theo nấm muội đen phủ kín bề mặt lá (gây nhiễu cho mô hình nhận dạng); ngoài ra có sâu vẽ bùa (Leucoptera coffeella) ăn nhu mô tạo đường hầm trên phiến lá.
+\item Sâu hại: rệp vảy xanh, rệp vảy nâu và rệp sáp chích hút nhựa cây, tiết dịch ngọt kéo theo nấm muội đen phủ kín bề mặt lá (vừa làm giảm quang hợp, vừa gây nhiễu mạnh cho mô hình nhận dạng ảnh); sâu vẽ bùa (\textit{Leucoptera coffeella}) ăn nhu mô tạo đường hầm ngoằn ngoèo trên phiến lá; và nhện đỏ (\textit{Oligonychus} sp.) chích hút tạo các chấm li ti màu bạc hoặc đồng xỉn trên mặt lá.
 
-\item \textbf{Rối loạn sinh lý và dinh dưỡng:} Biểu hiện vàng lá, cháy rìa hoặc biến dạng lá do thiếu khoáng chất, thiếu nước hoặc bệnh ở rễ.
+\item Rối loạn sinh lý và thiếu hụt dinh dưỡng: thiếu đa, trung, vi lượng (N, P, K, S, Ca, Mg, Zn, B) đều biểu hiện trực quan trên lá (vàng lá, cháy mép, xoăn lá) và rất dễ nhầm lẫn với bệnh hại \cite{ref13}. Đặc điểm phân biệt quan trọng là vị trí lá bị ảnh hưởng theo tính linh động của nguyên tố: thiếu các nguyên tố linh động như N, P, K, Mg thường xuất hiện trước ở lá già/tầng dưới, trong khi thiếu các nguyên tố kém linh động như S, Zn, B thường biểu hiện rõ ở lá non và đọt ngọn.
 
 \end{itemize}
 
-\subsection{Đặc trưng hình ảnh phục vụ bài toán thị giác máy tính}
+Hình~\ref{fig:coffee_leaf_symptoms} minh họa sự khác biệt trực quan trên thực địa giữa lá cà phê vối khỏe mạnh, lá bị nhện đỏ tấn công và diễn biến bệnh gỉ sắt theo các mức độ nghiêm trọng tăng dần.
 
-Từ mô tả triệu chứng thực tế \cite{ref1,ref13}, các đặc trưng hình ảnh cốt lõi cần trích xuất và gán nhãn bao gồm: (1) Màu sắc vết bệnh (vàng lợt, cam, nâu cháy, đỏ sẫm); (2) Hình dạng và vị trí vết trên phiến lá (đầu lá, mép lá, giữa lá); (3) Sự hiện diện của ổ bào tử ở mặt dưới lá (đặc trưng của gỉ sắt, đòi hỏi phải chụp cả hai mặt lá); (4) Mức độ hoại tử và biến dạng lá; và (5) Các yếu tố gây nhiễu như nấm muội đen, vết cơ học hoặc lá già tự nhiên.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\linewidth]{images/chuong2/coffee_leaf_symptoms.jpg}
+\caption{Minh họa thực tế trạng thái lá cà phê vối: (A) lá khỏe mạnh, (B) nhiễm nhện đỏ, và (C--F) bệnh gỉ sắt từ mức độ 1 đến mức độ 4}\label{fig:coffee_leaf_symptoms}
+\nguonhinh{\cite{ref1}}
+\end{figure}
 
-\section{Học máy phân tán (Federated Learning) và thích ứng dị thể}
+Từ mô tả triệu chứng thực tế \cite{ref1,ref13}, các đặc trưng hình ảnh cốt lõi cần trích xuất và chuẩn hóa khi thu thập, gán nhãn dữ liệu lá cà phê bao gồm:
 
-Bốn tiểu mục dưới đây triển khai lần lượt: định vị CoffeeFed Care trong không gian phân loại kiến trúc FL, thuật toán nền tảng Federated Averaging cùng giới hạn của nó trên dữ liệu phân phối không đồng nhất, cơ chế điều chuẩn FedProx để khắc phục giới hạn đó, và hướng mở rộng cá nhân hóa FedRep cho bối cảnh không gian nhãn dị biệt giữa các hợp tác xã.
+\begin{itemize}
 
-\subsection{Phân loại kiến trúc: khác biệt giữa Cross-Device và Horizontal Cross-Silo FL}
+\item Màu sắc vết bệnh (vàng lợt, cam, nâu cháy, đỏ sẫm).
 
-Trước khi lựa chọn thuật toán tổng hợp cụ thể, cần định vị chính xác vị trí kiến trúc trong không gian phân loại của học liên kết. Xét theo cấu trúc dữ liệu, bài toán của CoffeeFed Care thuộc nhóm Học liên kết ngang (Horizontal Federated Learning): các HTX đều dùng chung kiểu dữ liệu đầu vào là ảnh RGB lá cà phê, nhưng mỗi đơn vị nắm một tập mẫu cây riêng không trùng lặp. Hướng này khác với Học liên kết dọc (Vertical FL), vốn ghép nhiều tập đặc trưng khác nhau của cùng một đối tượng. Xét theo quy mô nút tham gia, hệ thống đi theo mô hình Cross-Silo FL (liên kết giữa các tổ chức/HTX) thay vì Cross-Device FL (học phân tán trên hàng triệu thiết bị di động cá nhân).
+\item Hình dạng và vị trí vết trên phiến lá (đầu lá, mép lá, giữa lá).
 
-Khác biệt giữa hai mô hình không đơn thuần là số lượng, mà ảnh hưởng trực tiếp đến kiến trúc hệ thống. Trong kịch bản Cross-Device, mạng lưới có thể gồm hàng triệu thiết bị di động cá nhân với kết nối mạng chập chờn, tài nguyên tính toán hạn chế, và tỷ lệ tham gia không ổn định giữa các vòng huấn luyện, buộc hệ thống lấy mẫu ngẫu nhiên một tập con nhỏ thiết bị mỗi vòng và chấp nhận tỷ lệ rớt mạng cao. Ngược lại, CoffeeFed Care chỉ có một số lượng hữu hạn máy chủ cục bộ đặt tại từng hợp tác xã, mỗi máy chủ sở hữu tài nguyên tính toán tương đối mạnh và ổn định hơn đáng kể so với một thiết bị di động đơn lẻ, đồng thời duy trì danh tính cố định và có thể xác thực xuyên suốt nhiều vòng huấn luyện liên tiếp. Đặc tính này cho phép kiến trúc áp dụng mô hình điều phối đồng bộ theo vòng (\textit{synchronous round-based coordination}), nơi máy chủ trung tâm có thể kỳ vọng hợp lý sự tham gia đầy đủ và ổn định của toàn bộ thành viên silo đã đăng ký, thay vì thiết kế cơ chế tổng hợp bất đồng bộ phức tạp dành riêng cho môi trường cross-device biến động cao.
+\item Sự hiện diện của ổ bào tử ở mặt dưới lá (đặc trưng quan trọng của bệnh gỉ sắt, đòi hỏi quy trình chụp cả hai mặt lá).
 
-Hệ thống điều phối trung tâm của CoffeeFed Care có thể được xây dựng dựa trên giả định về một danh sách thành viên silo tương đối cố định và có thể xác thực, đơn giản hóa đáng kể logic quản lý phiên tham gia so với các hệ thống cross-device quy mô lớn.
+\item Mức độ hoại tử và biến dạng phiến lá.
 
-\subsection{Thuật toán nền tảng Federated Averaging (FedAvg) và giới hạn trên dữ liệu Non-IID}
+\item Các yếu tố gây nhiễu thị giác như nấm muội đen, vết thương cơ học hoặc lá già tự nhiên.
 
-Nền tảng Học liên kết phân tán là thuật toán Federated Averaging (FedAvg), do McMahan và cộng sự đề xuất \cite{ref5} -- công trình khai sinh phương pháp tổng hợp trọng số phân tán hiện đại. Giả sử hệ thống liên minh gồm $K$ hợp tác xã (silo), mỗi silo $k$ nắm giữ một tập dữ liệu cục bộ $P_k$ gồm $n_k$ mẫu ảnh đã gắn nhãn, tổng số mẫu toàn liên minh $n = \sum_{k=1}^{K} n_k$. Hàm mục tiêu toàn cục cần tối thiểu hóa:
+\end{itemize}
 
+\section{Thị giác máy tính gọn nhẹ, sàng lọc tin cậy và học đa nhiệm}
+
+\noindent\textit{a) Mạng nơ-ron tích chập gọn nhẹ và cơ chế mở rộng tổ hợp (EfficientNet)}
+
+Trong thị giác máy tính, mạng nơ-ron tích chập (Convolutional Neural Network -- CNN) là kiến trúc cốt lõi giúp tự động trích xuất các đặc trưng thị giác từ ảnh thô (từ cạnh, màu sắc ở các lớp nông đến hình thái vết bệnh ở các lớp sâu). Phần mạng thực hiện nhiệm vụ trích xuất biểu diễn đặc trưng từ ảnh đầu vào thường được gọi là mạng xương sống (\textit{backbone}), trước khi đưa qua tầng phân loại ở đầu ra. Tuy nhiên, các mạng CNN cỡ lớn thường đòi hỏi nhiều tài nguyên GPU, khó triển khai trên các thiết bị biên có phần cứng giới hạn.
+
+Để cân bằng giữa độ chính xác và chi phí tính toán, Tan và Le đề xuất họ mạng gọn nhẹ EfficientNet \cite{ref82}. Kiến trúc nền tảng EfficientNet-B0 được tìm kiếm bằng kỹ thuật tìm kiếm kiến trúc tự động (\textit{Neural Architecture Search} -- NAS) nhằm tối ưu đồng thời độ chính xác và số phép toán dấu phẩy động (FLOPs), sử dụng các khối \textit{Mobile Inverted Bottleneck Convolution} (MBConv) tích hợp cơ chế chú ý kênh \textit{Squeeze-and-Excitation} (SE). Thay vì mở rộng mạng theo một chiều đơn lẻ (chỉ tăng chiều sâu, chiều rộng hoặc độ phân giải ảnh đầu vào) vốn nhanh chóng bão hòa độ chính xác, EfficientNet áp dụng phương pháp mở rộng tổ hợp (\textit{Compound Scaling}), đồng bộ cả ba chiều thông qua một hệ số $\phi$ duy nhất:
+\begin{equation}
+d = \alpha^\phi, \qquad w = \beta^\phi, \qquad r = \gamma^\phi \qquad \text{với} \qquad \alpha \cdot \beta^2 \cdot \gamma^2 \approx 2, \quad \alpha, \beta, \gamma \ge 1
+\end{equation}
+trong đó $d$, $w$, $r$ lần lượt là hệ số mở rộng chiều sâu, chiều rộng và độ phân giải ảnh đầu vào (Hình~\ref{fig:efficientnet_scaling}). Cách tiếp cận này giúp đạt độ chính xác cao với số lượng tham số và tốc độ suy luận gọn nhẹ hơn nhiều so với các mạng CNN truyền thống.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{images/chuong2/efficientnet_scaling.png}
+\caption{Minh họa cơ chế mở rộng tổ hợp (Compound Scaling) của EfficientNet so với mở rộng đơn chiều truyền thống}\label{fig:efficientnet_scaling}
+\nguonhinh{\cite{ref82}}
+\end{figure}
+
+\noindent\textit{b) Phân loại có chọn lọc và cơ chế từ chối dự đoán (Selective Classification)}
+
+Các mô hình phân loại ảnh tiêu chuẩn hoạt động theo giả định tập đóng (\textit{closed-set}), nghĩa là mô hình chỉ biết một tập hữu hạn các lớp đã học và hàm Softmax ở tầng cuối luôn ép tổng xác suất bằng 1 trên các lớp đó. Hệ quả là ngay cả khi ảnh đầu vào bị mờ, chụp sai đối tượng hoặc xuất hiện triệu chứng lạ nằm ngoài phân phối huấn luyện (\textit{Out-of-Distribution} -- OOD), mô hình vẫn ép gán một nhãn bệnh với độ tự tin ảo.
+
+Để khắc phục rủi ro này, phân loại có chọn lọc (\textit{Selective Classification}) cho phép mô hình chủ động từ chối đưa ra kết luận khi độ tin cậy không đủ cao. Hendrycks và Gimpel đề xuất chuẩn cơ sở dựa trên xác suất cực đại sau lớp Softmax (\textit{Maximum Softmax Probability} -- MSP) \cite{ref2}:
+\begin{equation}
+\mathrm{MSP}(x) = \max_{c \in \{1,\dots,C\}} P(y = c \mid x)
+\end{equation}
+Theo đó, hệ thống chỉ chấp nhận trả về nhãn dự đoán $\hat{y} = \arg\max_c P(y = c \mid x)$ khi $\mathrm{MSP}(x) \ge \tau$; ngược lại, nếu $\mathrm{MSP}(x) < \tau$, mô hình thực hiện từ chối kết luận (\textit{abstention}) để yêu cầu người dùng kiểm tra lại đầu vào hoặc chuyển ca sang chuyên gia xem xét.
+
+\noindent\textit{c) Học đa nhiệm, hợp nhất ngữ cảnh và Conformal Prediction}
+
+Trong nhiều bài toán thực tế, một hình ảnh đầu vào có thể mang thông tin cho nhiều mục tiêu dự đoán có liên hệ với nhau nhưng dữ liệu gán nhãn lại không đồng đều giữa các mục tiêu. Học đa nhiệm (\textit{Multi-task Learning} -- MTL) là phương pháp huấn luyện một mô hình duy nhất có chung mạng trích xuất đặc trưng nội bộ nhưng phân nhánh thành nhiều đầu ra (\textit{heads}) để giải quyết đồng thời các tác vụ liên quan, giúp tận dụng thông tin biểu diễn chung và hạn chế quá khớp. Khi một nhánh tác vụ bị thiếu nhãn hoặc bị nhiễu trên một số mẫu cụ thể, kỹ thuật hàm mất mát mặt nạ (\textit{masked loss}) sẽ loại trừ đóng góp gradient của nhánh đó trên các mẫu không hợp lệ để không làm sai lệch quá trình học của nhánh còn lại. Bên cạnh đó, hợp nhất ngữ cảnh muộn (\textit{late fusion}) cho phép ghép nối vector đặc trưng hình ảnh với vector đặc trưng phi thị giác (như giống cây, giai đoạn sinh trưởng, thời tiết) ngay trước tầng phân loại cuối nhằm phân biệt tốt hơn các trường hợp có biểu hiện thị giác tương đồng.
+
+Để định lượng mức độ bất định một cách có cơ sở thống kê thay vì chỉ dựa vào điểm xác suất đơn lẻ, khung lý thuyết Conformal Prediction \cite{ref86} chuyển đổi đầu ra điểm của bất kỳ mô hình học máy nào thành một tập dự đoán $\mathcal{C}(X_{\text{test}})$ dựa trên điểm không phù hợp (\textit{nonconformity score}) tính trên một tập hiệu chuẩn độc lập. Với mức rủi ro mục tiêu $\alpha \in (0, 1)$, phương pháp đảm bảo xác suất bao phủ hữu hạn mẫu không phụ thuộc vào giả định phân phối dữ liệu:
+\begin{equation}
+\mathbb{P}\!\left(Y_{\text{test}} \in \mathcal{C}(X_{\text{test}})\right) \ge 1 - \alpha
+\end{equation}
+
+Trong kiến trúc CoffeeFed Care, cụm lý thuyết trên được ứng dụng vào hai mô-đun AI thị giác được thiết kế độc lập theo mục tiêu riêng (không bắt buộc dùng chung backbone giữa hai mô-đun):
+
+\begin{itemize}
+
+\item Mô-đun M1 (sàng lọc bệnh lá tại nút biên HTX): ưu tiên họ mạng gọn nhẹ như EfficientNet-B0 chuyển đổi sang định dạng ONNX Runtime để suy luận nhanh trên CPU của máy chủ biên HTX, kết hợp kiểm tra chất lượng ảnh đầu vào và cơ chế từ chối theo ngưỡng MSP nhằm đẩy các ca không chắc chắn sang chuyên gia.
+
+\item Mô-đun M2 (đánh giá kết hợp bệnh và dinh dưỡng): lựa chọn kiến trúc backbone phù hợp riêng cho bài toán đa mục tiêu, áp dụng học đa nhiệm giữa nhánh nhận diện bệnh và nhánh đánh giá dinh dưỡng ngay trong cùng mô-đun M2, kết hợp masked loss để giảm nhiễu trên mẫu bệnh nặng, hợp nhất muộn ngữ cảnh canh tác và Conformal Prediction để kiểm soát rủi ro trước khi đề xuất bón phân.
+
+\end{itemize}
+
+\section{Truy xuất tăng cường sinh (RAG) và truy hồi lai}
+
+\noindent\textit{a) Mô hình ngôn ngữ lớn và kiến trúc Truy xuất tăng cường sinh (RAG)}
+
+Mô hình ngôn ngữ lớn (Large Language Model -- LLM) là mô hình học sâu được huấn luyện trước trên lượng lớn văn bản để hiểu và sinh ngôn ngữ tự nhiên. Tuy nhiên, do toàn bộ tri thức của LLM thuần túy được nén trong trọng số mạng (gọi là bộ nhớ tham số -- \textit{parametric memory}), mô hình tồn tại ba hạn chế lớn trong các lĩnh vực chuyên ngành: dễ sinh ra thông tin sai sự thật nhưng có vẻ hợp lý (hiện tượng ảo giác -- \textit{hallucination}), khó cập nhật kiến thức mới nếu không huấn luyện lại, và không thể chỉ ra nguồn gốc chính xác của thông tin.
+
+Để giải quyết các hạn chế này, Lewis và cộng sự đề xuất kiến trúc Truy xuất tăng cường sinh (\textit{Retrieval-Augmented Generation} -- RAG) \cite{ref87}. Thay vì chỉ dựa vào bộ nhớ tham số của mô hình sinh ($p_\theta$), RAG bổ sung một bộ nhớ phi tham số (\textit{non-parametric memory}) là kho chỉ mục văn bản ngoài có thể cập nhật linh hoạt, kết nối với LLM thông qua bộ truy hồi $p_\eta(z \mid x)$ (Hình~\ref{fig:rag_architecture}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{images/chuong2/rag_architecture.png}
+\caption{Kiến trúc tổng quát của mô hình Truy xuất tăng cường sinh (RAG) kết hợp bộ truy hồi phi tham số và mô hình sinh tham số}\label{fig:rag_architecture}
+\nguonhinh{\cite{ref87}}
+\end{figure}
+
+Cụ thể, khi nhận truy vấn đầu vào $x$, bộ mã hóa truy vấn (\textit{Query Encoder}) biến đổi $x$ thành vector và thực hiện tìm kiếm tích vô hướng cực đại (MIPS) để lấy ra tập $K$ đoạn tài liệu liên quan nhất $z_1, \dots, z_K$ từ kho chỉ mục. Sau đó, mô hình sinh tạo chuỗi câu trả lời $y$ có điều kiện trên cả câu hỏi $x$ lẫn các đoạn tài liệu truy xuất $z$ theo hai biến thể chính: \textit{RAG-Sequence} (sử dụng cùng một tài liệu $z$ cho toàn bộ chuỗi sinh) hoặc \textit{RAG-Token} (cho phép mỗi từ đầu ra phụ thuộc vào tài liệu phù hợp nhất):
+\begin{equation}
+p_{\text{RAG-Sequence}}(y \mid x) \approx \sum_{z \in \text{top-}k(p_\eta(\cdot \mid x))} p_\eta(z \mid x)\prod_{i=1}^{N} p_\theta(y_i \mid x, z, y_{1:i-1})
+\end{equation}
+Cơ chế này giúp câu trả lời bám sát ngữ cảnh tài liệu kiểm duyệt, giảm mạnh hiện tượng ảo giác và cho phép trích dẫn rõ nguồn tài liệu tham chiếu.
+
+\noindent\textit{b) Truy hồi lai (Hybrid Retrieval) và Hợp nhất thứ hạng nghịch đảo (RRF)}
+
+Chất lượng của hệ thống RAG phụ thuộc trực tiếp vào bước truy hồi tài liệu. Trong thực tế, hai phương pháp tìm kiếm phổ biến đều có điểm mạnh và điểm yếu bù trừ nhau:
+
+\begin{itemize}
+
+\item Tìm kiếm theo từ khóa (BM25 \cite{ref88}): là mô hình xếp hạng xác suất dựa trên tần suất xuất hiện của từ khóa có bão hòa ($TF$), độ hiếm của từ trên toàn kho tài liệu ($IDF$) và chuẩn hóa độ dài văn bản. Phương pháp này rất chính xác với tên bệnh, tên hoạt chất, mã hiệu đặc thù nhưng dễ bỏ sót nếu người dùng diễn đạt bằng từ đồng nghĩa hoặc văn nói.
+
+\item Tìm kiếm theo ngữ nghĩa (Dense Vector Retrieval): sử dụng các mô hình nhúng văn bản đa ngôn ngữ (như BGE-M3 \cite{ref90} hoặc Multilingual-E5 \cite{ref91}) để ánh xạ câu hỏi và đoạn văn bản thành vector dày đặc, rồi đo độ tương đồng trong không gian vector. Phương pháp này hiểu tốt ý định diễn đạt tự nhiên nhưng đôi khi khớp nhầm các thuật ngữ chuyên ngành hiếm gặp.
+
+\end{itemize}
+
+Truy hồi lai (\textit{Hybrid Retrieval}) kết hợp song song cả hai kênh tìm kiếm trên để tận dụng ưu điểm của cả hai. Do thang điểm của BM25 và độ tương đồng cosine không đồng nhất nên không thể cộng trực tiếp, kết quả từ hai danh sách xếp hạng được hợp nhất bằng thuật toán \textit{Reciprocal Rank Fusion} (RRF) do Cormack và cộng sự đề xuất \cite{ref89}:
+\begin{equation}
+\mathrm{RRF}(d) = \sum_{r \in R} \frac{1}{k + r(d)}
+\end{equation}
+trong đó $r(d)$ là thứ hạng của tài liệu $d$ trong danh sách xếp hạng $r \in R$, và $k$ là hằng số làm mượt (thường chọn $k = 60$) giúp giảm ảnh hưởng quá mức của các vị trí xếp hạng cao đơn lẻ.
+
+Trong CoffeeFed Care, kiến trúc RAG kết hợp truy hồi lai được ứng dụng trực tiếp tại Mô-đun M3 (Chatbot AI tư vấn kỹ thuật nông nghiệp). Lý do lựa chọn là các tư vấn sai lệch về hoạt chất, liều lượng hoặc thời gian cách ly thuốc bảo vệ thực vật có thể gây thiệt hại trực tiếp đến năng suất và an toàn nông sản. Hệ thống lưu trữ kho tài liệu kỹ thuật đã được chuyên gia kiểm duyệt trong PostgreSQL tích hợp \texttt{pgvector} kết hợp chỉ mục tìm kiếm toàn văn BM25, hợp nhất kết quả bằng RRF và buộc mô hình ngôn ngữ chỉ tổng hợp câu trả lời kèm trích dẫn nguồn từ các đoạn tài liệu truy xuất được.
+
+\section{Học máy phân tán (Federated Learning) và quản trị dữ liệu}
+
+\noindent\textit{a) Khái niệm Học liên kết và phân loại kiến trúc (Horizontal/Vertical, Cross-Device/Cross-Silo)}
+
+Trong học máy tập trung truyền thống, toàn bộ dữ liệu từ nhiều nguồn khác nhau phải được thu thập và lưu trữ tại một máy chủ trung tâm để huấn luyện mô hình. Cách tiếp cận này gặp rào cản lớn về quyền riêng tư, chi phí truyền tải dữ liệu lớn và quyền sở hữu dữ liệu giữa các tổ chức. Học liên kết (\textit{Federated Learning} -- FL) là mô hình học máy phân tán cho phép nhiều bên tham gia (gọi là \textit{client}) cùng cộng tác huấn luyện một mô hình trí tuệ nhân tạo chung mà không cần chia sẻ dữ liệu gốc: dữ liệu thô luôn nằm nguyên tại nơi lưu trữ ban đầu, mỗi bên tự huấn luyện cục bộ rồi chỉ gửi tham số (trọng số) mô hình đã cập nhật về máy chủ điều phối để tổng hợp.
+
+Để lựa chọn kiến trúc triển khai phù hợp, Học liên kết thường được phân loại theo hai trục cơ bản:
+
+\begin{itemize}
+
+\item Theo cách phân hoạch dữ liệu -- Học liên kết ngang và dọc: Học liên kết ngang (\textit{Horizontal FL}) áp dụng khi các bên tham gia có cùng cấu trúc đặc trưng dữ liệu đầu vào (ví dụ đều là ảnh lá cà phê) nhưng mỗi bên nắm giữ tập mẫu khác nhau (các vườn cây khác nhau). Ngược lại, Học liên kết dọc (\textit{Vertical FL}) áp dụng khi các bên nắm giữ cùng một tập đối tượng nhưng sở hữu các nhóm đặc trưng khác nhau của đối tượng đó.
+
+\item Theo quy mô và bản chất các nút tham gia -- Cross-Device và Cross-Silo: \textit{Cross-Device FL} là mô hình học phân tán trên quy mô rất lớn gồm hàng nghìn đến hàng triệu thiết bị cá nhân (như điện thoại thông minh, thiết bị IoT); các thiết bị này có tài nguyên tính toán hạn chế, kết nối mạng chập chờn và tỷ lệ rớt mạng cao, buộc máy chủ chỉ chọn ngẫu nhiên một tập con nhỏ thiết bị tham gia ở mỗi vòng. Ngược lại, \textit{Cross-Silo FL} là mô hình liên kết giữa một số lượng hữu hạn các tổ chức hoặc đơn vị có kho dữ liệu độc lập (gọi là \textit{silo}, chẳng hạn bệnh viện, ngân hàng hay hợp tác xã); mỗi silo sở hữu máy chủ có năng lực tính toán ổn định, kết nối tin cậy và danh tính cố định có thể xác thực xuyên suốt nhiều vòng huấn luyện.
+
+\end{itemize}
+
+Nhờ đặc tính ổn định và danh tính xác thực của các silo, mô hình Cross-Silo FL cho phép áp dụng cơ chế điều phối đồng bộ theo vòng (\textit{synchronous round-based coordination}), đơn giản hóa đáng kể việc quản lý phiên huấn luyện so với môi trường Cross-Device biến động cao.
+
+\noindent\textit{b) Thuật toán nền tảng Federated Averaging (FedAvg) và giới hạn trên dữ liệu Non-IID}
+
+Thuật toán nền tảng phổ biến nhất của Học liên kết là Federated Averaging (FedAvg) do McMahan và cộng sự đề xuất \cite{ref5}. Giả sử hệ thống liên minh gồm $K$ nút tham gia (silo), mỗi silo $k$ nắm giữ một tập dữ liệu cục bộ $P_k$ gồm $n_k$ mẫu đã gán nhãn, tổng số mẫu toàn liên minh là $n = \sum_{k=1}^{K} n_k$. Hàm mục tiêu toàn cục cần tối thiểu hóa được xác định như sau:
 \begin{equation}
 F(w)=\sum_{k=1}^{K}\frac{n_k}{n}\,F_k(w) \qquad\text{với}\qquad F_k(w)=\frac{1}{n_k}\sum_{i\in P_k} f_i(w)
 \end{equation}
-
-trong đó $w$ là véc-tơ trọng số của mô hình toàn cục, $F_k(w)$ là hàm mất mát cục bộ trung bình trên tập dữ liệu của riêng silo $k$, và $f_i(w)$ là hàm mất mát trên từng mẫu dữ liệu $i$. Tại mỗi vòng huấn luyện $t$, máy chủ điều phối gửi trọng số toàn cục hiện tại $w^t$ đến các silo tham gia; mỗi silo $k$ thực hiện một số vòng lặp tối ưu hóa độ dốc ngẫu nhiên (SGD) trên $P_k$ của riêng mình, xuất phát từ $w^t$, để thu được trọng số cục bộ đã cập nhật $w_k^{t+1}$; thay vì truyền ảnh gốc, chỉ riêng các trọng số cục bộ này được mã hóa và truyền về máy chủ. Máy chủ tổng hợp bằng trung bình có trọng số, tỷ lệ thuận với quy mô dữ liệu từng silo:
-
+trong đó $w$ là véc-tơ trọng số của mô hình toàn cục, $F_k(w)$ là hàm mất mát cục bộ trung bình trên tập dữ liệu của riêng silo $k$, và $f_i(w)$ là hàm mất mát trên từng mẫu dữ liệu $i$. Tại mỗi vòng huấn luyện $t$, máy chủ điều phối gửi trọng số toàn cục hiện tại $w^t$ đến các silo tham gia; mỗi silo $k$ thực hiện một số vòng lặp tối ưu hóa độ dốc ngẫu nhiên (SGD) trên $P_k$ của riêng mình, xuất phát từ $w^t$, để thu được trọng số cục bộ đã cập nhật $w_k^{t+1}$. Thay vì truyền dữ liệu gốc, chỉ riêng các trọng số cục bộ này được mã hóa và truyền về máy chủ để tổng hợp bằng trung bình có trọng số theo quy mô dữ liệu:
 \begin{equation}
 w^{t+1}=\sum_{k=1}^{K}\frac{n_k}{n}\,w_k^{t+1}
 \end{equation}
+để tạo trọng số toàn cục cho vòng kế tiếp rồi phân phối ngược lại toàn bộ mạng lưới.
 
-để tạo trọng số toàn cục cho vòng kế tiếp, rồi phân phối ngược lại toàn bộ mạng lưới. Nhiều nghiên cứu thực nghiệm trong lĩnh vực nông nghiệp -- điển hình là kết quả của Durrant và cộng sự về vai trò của học liên kết cross-silo trong việc thúc đẩy chia sẻ dữ liệu ngành nông sản \cite{ref6} -- cho thấy dữ liệu nông nghiệp giữa các silo mang tính phân phối dữ liệu không đồng nhất (Non-IID) rõ rệt, không tuân theo giả định phân phối độc lập và đồng nhất (\textit{IID}) mà FedAvg nguyên bản ngầm giả định để đạt hội tụ tối ưu. Khác biệt về số lượng ảnh giữa các silo, phân phối lệch của các loại bất thường theo vùng địa lý, và khác biệt về điều kiện thu thập ảnh gây ra hiện tượng “trôi dạt trọng số” (\textit{client drift}): vì mỗi hàm mất mát cục bộ $F_k(w)$ thường có một điểm cực tiểu riêng khác biệt so với điểm cực tiểu toàn cục, việc thực hiện nhiều vòng lặp SGD cục bộ liên tiếp có xu hướng kéo trọng số cục bộ trôi dạt về phía cực tiểu cục bộ đó, khiến phép trung bình tổng hợp ở máy chủ tạo ra một mô hình toàn cục hội tụ kém, dao động không ổn định, hoặc trong trường hợp dị đồng nhất cực đoan, thậm chí phân kỳ khi kiểm chứng trên dữ liệu thực địa.
+Tuy nhiên, trong thực tế nông nghiệp -- như phân tích của Durrant và cộng sự về học liên kết cross-silo trong ngành nông sản \cite{ref6} -- dữ liệu giữa các tổ chức thường không phân phối độc lập và đồng nhất (\textit{IID}) mà mang tính phân phối không đồng nhất (\textit{Non-IID}) rõ rệt: mỗi vùng có số lượng ảnh khác nhau, tỷ lệ xuất hiện các loại bệnh lệch nhau theo khí hậu/giống cây và điều kiện chụp ảnh khác nhau. Khi dữ liệu là Non-IID, mỗi hàm mất mát cục bộ $F_k(w)$ có điểm cực tiểu riêng khác xa điểm cực tiểu toàn cục; việc thực hiện nhiều bước SGD cục bộ liên tiếp kéo trọng số của từng silo lệch về cực tiểu riêng của nó (hiện tượng trôi dạt trọng số -- \textit{client drift}), khiến phép trung bình tổng hợp ở máy chủ hội tụ chậm, dao động hoặc giảm độ chính xác trên thực địa.
 
-Một số nghiên cứu ứng dụng học liên kết trong phát hiện bệnh cây trồng, như công trình của Kabala và cộng sự \cite{ref18}, mô phỏng tính không đồng nhất bằng cách chia ngẫu nhiên dữ liệu tổng hợp theo phân phối Dirichlet cho các client giả lập. Cách này thuận tiện cho thực nghiệm nhưng không phản ánh trung thực ranh giới pháp lý và vật lý thực tế của các nông trại độc lập. CoffeeFed Care chỉ xem đây như giả lập chưa sát thực tế vì ranh giới phân chia dữ liệu giữa các silo bắt buộc phải phản ánh đúng ranh giới tổ chức thực tế, không được xáo trộn ngẫu nhiên chỉ vì thuận tiện thực nghiệm.
+\noindent\textit{c) Tối ưu hóa dị thể với thuật toán FedProx}
 
-\subsection{Tối ưu hóa dị thể với thuật toán FedProx}
-
-Để khắc phục hiện tượng trôi dạt trọng số tại Mục 2.5.2, cơ sở lý thuyết bổ sung FedProx do Li và cộng sự đề xuất \cite{ref19}, một phiên bản mở rộng có thêm thành phần điều chuẩn từ FedAvg. Đóng góp cốt lõi của FedProx là bổ sung một thành phần phạt lân cận (\textit{proximal term}) vào hàm mục tiêu cục bộ; thay vì tối thiểu hóa thuần túy $F_k(w)$ như FedAvg nguyên bản, mỗi silo $k$ tối thiểu hóa hàm mục tiêu điều chỉnh:
-
+Để khắc phục hiện tượng trôi dạt trọng số trên dữ liệu Non-IID, Li và cộng sự đề xuất thuật toán FedProx \cite{ref19}, mở rộng trực tiếp từ FedAvg bằng cách bổ sung thành phần phạt lân cận (\textit{proximal term}) vào hàm mục tiêu cục bộ của mỗi silo $k$:
 \begin{equation}
 h_k(w;\,w^{t})=F_k(w)+\frac{\mu}{2}\,\lVert w-w^{t}\rVert^{2}
 \end{equation}
+trong đó $w^t$ là trọng số toàn cục tại vòng hiện tại dùng làm điểm neo tham chiếu, $\lVert w-w^{t}\rVert^{2}$ là bình phương chuẩn Euclid, và $\mu \ge 0$ là hệ số lân cận (\textit{proximal coefficient}) kiểm soát cường độ ràng buộc; khi $\mu = 0$, hàm mục tiêu thu về đúng trường hợp FedAvg nguyên bản. Thành phần phạt lân cận giới hạn biên độ mà trọng số cục bộ $w$ được phép dịch chuyển ra xa $w^t$, qua đó khống chế trực tiếp độ lớn của trôi dạt trọng số. Bên cạnh đó, FedProx cho phép các silo thực hiện khối lượng tính toán cục bộ không đồng đều -- nghiệm cục bộ chỉ cần đạt độ chính xác gần đúng ở mức dung sai $\gamma$ ($\gamma$-inexact solutions) thay vì bắt buộc hội tụ hoàn hảo, phù hợp với thực tế các tổ chức có năng lực phần cứng khác nhau.
 
-trong đó $w^t$ là trọng số toàn cục tại vòng hiện tại dùng làm điểm neo tham chiếu, $\lVert w-w^{t}\rVert^{2}$ là bình phương chuẩn Euclid, và $\mu \ge 0$ là hệ số lân cận (\textit{proximal coefficient}) kiểm soát cường độ ràng buộc; khi $\mu = 0$, hàm mục tiêu thu về đúng trường hợp FedAvg nguyên bản, xác nhận FedProx là một tổng quát hóa trực tiếp chứ không phải một họ thuật toán tách biệt. Thành phần phạt lân cận giới hạn biên độ mà trọng số cục bộ $w$ được phép dịch chuyển ra xa trọng số toàn cục $w^t$ của vòng trước, qua đó khống chế trực tiếp độ lớn của trôi dạt trọng số. Một đóng góp kỹ thuật khác của công trình gốc là cơ chế cho phép các silo thực hiện khối lượng tính toán cục bộ không đồng đều -- nghiệm cục bộ chỉ cần đạt độ chính xác gần đúng ở mức dung sai $\gamma$ ($\gamma$-inexact solutions) thay vì bắt buộc hội tụ hoàn hảo, phù hợp với thực tế các hợp tác xã sở hữu năng lực tính toán không đồng đều.
+\noindent\textit{d) Thích ứng cá nhân hóa với kiến trúc FedRep (Personalized FL)}
 
-\subsection{Thích ứng cá nhân hóa với kiến trúc FedRep (Personalized FL) cho không gian nhãn dị biệt}
+Trong khi FedAvg và FedProx hướng tới một mô hình toàn cục duy nhất chia sẻ đồng nhất, Collins và cộng sự đề xuất kiến trúc Học liên kết cá nhân hóa FedRep \cite{ref20} nhằm xử lý tình huống không gian nhãn hoặc phân phối cục bộ dị biệt giữa các silo. Về kiến trúc, FedRep phân tách mạng nơ-ron thành hai thành phần tách biệt: một bộ trích xuất đặc trưng chung $\varphi$ chia sẻ cho toàn liên minh và một lớp phân loại đầu ra cục bộ $h_k$ giữ riêng tại từng silo $k$, sao cho dự đoán cho đầu vào $x$ là $\hat{y} = h_k(\varphi(x))$ (Hình~\ref{fig:fedrep_architecture}).
 
-Trong khi FedAvg và FedProx tập trung giải quyết bài toán hội tụ của một mô hình toàn cục duy nhất chia sẻ đồng nhất cho toàn liên minh, cơ sở lý thuyết mở rộng bổ sung Học liên kết cá nhân hóa (Personalized Federated Learning) qua công trình FedRep của Collins và cộng sự \cite{ref20}, nhằm giải quyết một tình huống thực tế mà hai thuật toán trên chưa xử lý triệt để: sự khác biệt về không gian nhãn giữa các hợp tác xã, khi mỗi đơn vị có thể dùng một hệ thống phân loại mức độ nghiêm trọng hoặc một tập danh mục bất thường cục bộ không hoàn toàn tương thích với các đơn vị khác. Về kiến trúc, FedRep phân tách mạng nơ-ron thành hai thành phần tách biệt về chức năng: một bộ trích xuất đặc trưng chung $\varphi$, biến đổi ảnh đầu vào thành một không gian đặc trưng trừu tượng dùng chung cho toàn liên minh, và một lớp phân loại đầu ra cục bộ $h_k$ riêng cho từng silo $k$, sao cho dự đoán tại silo $k$ cho đầu vào $x$ là $\hat{y} = h_k(\varphi(x))$.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{images/chuong2/fedrep_architecture.png}
+\caption{Kiến trúc học biểu diễn phân tán FedRep phân tách bộ trích xuất đặc trưng chung $\phi^t$ và lớp đầu ra cục bộ $h_i^t$ tại từng client}\label{fig:fedrep_architecture}
+\nguonhinh{\cite{ref20}}
+\end{figure}
 
-Cơ chế tối ưu hóa của FedRep vận hành theo một chu trình xen kẽ hai pha tại mỗi vòng huấn luyện, khác biệt căn bản so với cơ chế cập nhật đơn pha của FedAvg/FedProx. Ở pha thứ nhất, cập nhật lớp phân loại cục bộ với $\varphi$ được giữ cố định, mỗi silo k thực hiện một số bước tối ưu hóa cục bộ chỉ trên riêng lớp phân loại của mình:
-
+Cơ chế tối ưu hóa của FedRep vận hành theo chu trình xen kẽ hai pha tại mỗi vòng huấn luyện. Ở pha thứ nhất, giữ cố định biểu diễn chung $\varphi$ và cập nhật riêng lớp phân loại cục bộ $h_k$ tại mỗi silo:
 \begin{equation}
 \min_{h_k} F_k\left(h_k\circ\varphi\right)
 \end{equation}
-
-Ở pha thứ hai, cập nhật biểu diễn chung với các lớp phân loại cục bộ \textit{\{h$_k$\}} lần lượt được giữ cố định sau khi đã cập nhật ở pha một, mỗi silo thực hiện một hoặc vài bước cập nhật gradient trên riêng $\varphi$, tạo ra phiên bản cục bộ $\varphi_k^{t+1}$ đã cập nhật; các phiên bản này sau đó được tổng hợp tại máy chủ theo đúng cơ chế trung bình có trọng số của FedAvg:
-
+Ở pha thứ hai, giữ cố định các lớp phân loại cục bộ $\{h_k\}$ vừa cập nhật, mỗi silo cập nhật gradient trên riêng $\varphi$ để tạo phiên bản cục bộ $\varphi_k^{t+1}$, sau đó máy chủ tổng hợp biểu diễn chung bằng trung bình có trọng số:
 \begin{equation}
 \varphi^{t+1}=\sum_{k=1}^{K}\frac{n_k}{n}\,\varphi_k^{t+1}
 \end{equation}
+Bằng cách duy trì lớp phân loại đầu ra tách biệt tại từng silo, FedRep cho phép mỗi đơn vị bảo toàn không gian nhãn đặc thù của riêng mình (giải quyết xung đột bản thể học nhãn -- \textit{label ontology conflict}) trong khi vẫn tận dụng đầy đủ sức mạnh của bộ trích xuất đặc trưng thị giác được học cộng tác từ toàn liên minh.
 
-Bằng cách cho phép lớp phân loại đầu ra được huấn luyện và duy trì hoàn toàn tách biệt tại từng silo, kiến trúc FedRep cho phép mỗi hợp tác xã bảo toàn không gian nhãn nội bộ đặc thù của riêng mình kể cả khi các không gian nhãn không hoàn toàn trùng khớp về số lượng lớp hay ngữ nghĩa phân loại giữa các đơn vị trong khi vẫn thu được đầy đủ lợi ích cộng tác từ bộ trích xuất đặc trưng thị giác chung, được huấn luyện trên toàn bộ khối lượng dữ liệu ảnh của cả liên minh. Điều này giải quyết trực tiếp một xung đột bản thể học nhãn (\textit{label ontology conflict}) mà một kiến trúc mô hình toàn cục đơn nhất như FedAvg/FedProx thuần túy không có cơ chế xử lý nội tại.
+\noindent\textit{e) Truy vết nguồn gốc và bảo mật dữ liệu phân tán}
 
-CoffeeFed Care xếp FedRep vào hạng mục lý thuyết mở rộng, không phải thành phần bắt buộc của phiên bản khả dụng tối thiểu, được cân nhắc triển khai tùy nguồn lực tính toán và mức độ dị biệt thực tế của không gian nhãn quan sát được giữa các hợp tác xã tham gia thí điểm. Cụm lý thuyết Học liên kết cá nhân hóa tại Mục 2.5.4 phục vụ trực tiếp việc trả lời Câu hỏi Nghiên cứu số 2 (RQ2) về khả năng của kiến trúc tách biệt “Shared Representation” trong giải quyết xung đột bản thể học nhãn giữa các client, cấu thành dịch vụ đánh giá cùng kho đăng ký phiên bản mô hình, đo lường qua chỉ số Macro-F1 của Client tồi nhất (\textit{Worst-client Macro-F1}) cùng độ lệch chuẩn giữa các client, trong phép so sánh trực tiếp giữa FedProx và FedRep/FedPer. Cụm Học liên kết xuyên hầm chứa nền tảng (Mục 2.5.1 – 2.5.3) phục vụ việc trả lời câu hỏi nghiên cứu số 1 (RQ1) về lợi ích của học liên kết so với huấn luyện cục bộ đơn lẻ, cấu thành Bộ điều phối toàn cục cùng Client Training Runtime, đo lường qua chỉ số Macro-F1 trung bình toàn cục, trong phép so sánh ba đường cơ sở Local-only, Centralized (Reference), và FedAvg.
+Trong hệ thống phân tán đa tổ chức, việc đảm bảo quyền riêng tư và tính giải trình dữ liệu dựa trên hai trụ cột:
+
+\begin{itemize}
+
+\item Truy vết nguồn gốc dữ liệu (PROV-DM): mô hình dữ liệu chuẩn W3C PROV-DM \cite{ref4} biểu diễn chuỗi liên kết giữa thực thể dữ liệu (ảnh gốc, nhãn gán, tập dữ liệu đóng băng), hoạt động xử lý (suy luận AI, thẩm định chuyên gia, huấn luyện liên kết) và tác nhân thực hiện, giúp tách bạch rõ nhãn AI dự đoán với nhãn chuyên gia xác nhận.
+
+\item Quản trị quyền truy cập và đồng thuận dữ liệu: áp dụng nguyên tắc cô lập dữ liệu theo vai trò và phạm vi tổ chức (RBAC kết hợp Row-Level Security), chỉ cho phép chia sẻ dữ liệu ra ngoài phạm vi đơn vị khi có xác nhận đồng thuận hợp lệ và thời hạn tự hủy rõ ràng \cite{ref16}.
+
+\end{itemize}
+
+Trong CoffeeFed Care, cụm lý thuyết Học máy phân tán và quản trị dữ liệu định hình trực tiếp kiến trúc huấn luyện liên HTX:
+
+\begin{itemize}
+
+\item Định vị Horizontal Cross-Silo FL trên ranh giới HTX thực tế: các HTX đều sử dụng ảnh RGB lá cà phê nhưng lưu giữ dữ liệu gốc cục bộ tại máy chủ biên HTX (\textit{HTX Node}). Khác với một số nghiên cứu giả lập chia ngẫu nhiên dữ liệu theo phân phối Dirichlet như Kabala và cộng sự \cite{ref18}, CoffeeFed Care giữ nguyên ranh giới tổ chức vật lý và pháp lý của từng HTX; bộ điều phối trung tâm (\textit{FL Orchestrator} trên nền tảng Flower Server) chỉ quản lý phiên huấn luyện đồng bộ theo vòng và tổng hợp trọng số đã mã hóa.
+
+\item Chiến lược thuật toán phân tầng: cụm lý thuyết nền tảng FedAvg/FedProx được áp dụng cho phiên bản lõi nhằm hạn chế trôi dạt trọng số giữa các vùng trồng và đánh giá qua chỉ số Macro-F1 trung bình so với huấn luyện cục bộ đơn lẻ. Trong khi đó, FedRep được xếp vào hướng mở rộng cá nhân hóa (tùy mức độ dị biệt không gian nhãn thực tế giữa các HTX thí điểm) và đánh giá thông qua chỉ số \textit{Worst-client Macro-F1} cùng độ lệch chuẩn giữa các silo.
+
+\item Quản trị dữ liệu và truy vết nguồn gốc: chuẩn W3C PROV-DM cùng cơ chế đồng thuận có thời hạn và cô lập RBAC/RLS được áp dụng xuyên suốt từ lúc nông dân chụp ảnh, chuyên gia xác nhận nhãn đến khi đóng băng tập huấn luyện tại HTX Node, đảm bảo quyền tự chủ dữ liệu cho từng hợp tác xã.
+
+\end{itemize}
