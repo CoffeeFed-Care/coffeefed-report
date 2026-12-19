@@ -634,3 +634,35 @@ Thiết kế giao diện Mobile App (Figma) & Mục 5.3.7.1 & \urlFigmaMobile \\
 Thiết kế giao diện Web Portal (Figma) & Mục 5.3.7.2 &  \\ \hline
 \end{xltabular}
 \endgroup
+
+\section{Kết quả phân tích chuyên sâu và trực quan hóa của module M1}\label{app:m1_eval}
+
+Phụ lục này tổng hợp các biểu đồ phân tích thành phần, hiệu chuẩn xác suất, sơ đồ thiết lập kiểm thử ngoài miền và bản đồ trực quan hóa lỗi bằng Grad-CAM bổ trợ cho phần đánh giá module sàng lọc bệnh lá (M1) tại Mục 7.1.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth,height=0.38\textheight,keepaspectratio]{images/phuluc/m1/m1_ablation.png}
+\caption{Chênh lệch Macro-F1 khi hoàn nguyên từng thành phần trong quy trình huấn luyện của module M1 (điểm tô đen thể hiện khác biệt có ý nghĩa thống kê)}
+\end{figure}
+\noindent\textit{Nhận xét:} Cấu hình siêu tham số tối ưu (tốc độ học, warmup, lịch cosine và weight decay) ảnh hưởng lớn nhất tới chất lượng mô hình; khi hoàn nguyên về cấu hình cũ, Macro-F1 giảm 0,046 điểm.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.38\textheight,keepaspectratio]{images/phuluc/m1/m1_calibration_ece.png}
+\caption{Biểu đồ độ tin cậy xác suất trên tập DEV (OOF) trước và sau khi hiệu chuẩn nhiệt độ ($T = 0{,}61$)}
+\end{figure}
+\noindent\textit{Nhận xét:} Đường cong hiệu chuẩn sau khi áp dụng nhiệt độ $T = 0{,}61$ tiệm cận sát đường chéo lý tưởng, kéo sai số hiệu chuẩn kỳ vọng (ECE) giảm từ 0,112 xuống còn 0,020.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth,height=0.38\textheight,keepaspectratio]{images/phuluc/m1/m1_test_setup.png}
+\caption{Thiết lập (a) kiểm thử tích hợp API qua \texttt{/v1/diagnose} và (b) kiểm tra Cổng 2 với các tập ảnh âm ngoài phân phối}
+\end{figure}
+\noindent\textit{Nhận xét:} Hai kịch bản kiểm thử độc lập giúp đánh giá tách bạch hiệu năng vận hành toàn chuỗi của API trên CPU và khả năng từ chối ảnh ngoài miền (iBeans, Flowers102) của bộ lọc Mahalanobis.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{images/phuluc/m1/m1_gradcam.png}
+\caption{Bản đồ Grad-CAM của mô hình M1 triển khai: 6 ảnh dự đoán đúng (2 ảnh mỗi lớp) và 4 ảnh nhện đỏ bị phân loại nhầm thành gỉ sắt}
+\end{figure}
+\noindent\textit{Nhận xét:} Trên các mẫu đúng, vùng chú ý tập trung chính xác vào phiến lá và tổn thương bệnh lý; ở các ca nhện đỏ nhầm sang gỉ sắt, mô hình phản ứng mạnh với các đốm vàng nâu có hình thái tương đồng bào tử gỉ sắt.

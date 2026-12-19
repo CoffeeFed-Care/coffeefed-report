@@ -1,3 +1,72 @@
 \chapter{Hiện thực và kiểm thử}\label{chap:6}
 
-\placeholder{Nội dung đang được hoàn thiện.}
+Chương này trình bày quá trình hiện thực hóa và kiểm thử từng phân hệ trong hệ thống CoffeeFed Care, bắt đầu từ module AI sàng lọc bệnh lá cà phê (M1).
+
+\section{Hiện thực và kiểm thử module sàng lọc bệnh trên lá (M1)}
+
+\subsection{Môi trường, công cụ và kiến trúc thành phần}
+
+Module M1 được hiện thực theo nguyên tắc tách biệt hoàn toàn giữa môi trường huấn luyện và môi trường suy luận (serving). Hai môi trường chỉ giao tiếp thông qua các tạo tác mô hình có phiên bản (\textit{versioned artifacts}), nhờ đó API suy luận tại nút biên không phụ thuộc vào PyTorch hay mã nguồn huấn luyện. Các công cụ chính sử dụng trong từng giai đoạn được tổng hợp trong Bảng~\ref{tab:m1_tools}, và kiến trúc tổ chức thành phần được minh họa ở Hình~\ref{fig:m1_component_arch}.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}X|}
+\caption{Công cụ sử dụng để hiện thực module M1}\label{tab:m1_tools}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Thành phần} & \hd \textbf{Công cụ} & \hd \textbf{Vai trò} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Thành phần} & \hd \textbf{Công cụ} & \hd \textbf{Vai trò} \\ \hline
+\endhead
+Huấn luyện & Python, PyTorch, timm, Google Colab (GPU) & Tinh chỉnh ConvNeXt-T, thực hiện kiểm định chéo \\ \hline
+Thống kê, hiệu chuẩn & NumPy, pandas, SciPy, scikit-learn & Tính khoảng tin cậy bootstrap, hiệu chuẩn nhiệt độ, ngưỡng Clopper--Pearson \\ \hline
+Xuất mô hình & ONNX (opset 17), ONNX Runtime quantization & Đóng gói mô hình độc lập framework, lượng tử hóa INT8 \\ \hline
+Phục vụ suy luận & FastAPI, Uvicorn, Pydantic, OpenCV, ONNX Runtime (CPU) & Cung cấp API \texttt{/v1/diagnose}, tiền xử lý ảnh và chạy suy luận \\ \hline
+Lưu trữ & PostgreSQL & Ghi nhật ký yêu cầu và quản lý hàng đợi gán nhãn lại \\ \hline
+Đóng gói, kiểm thử & Docker, Docker Compose, pytest & Đóng gói dịch vụ và chạy kiểm thử tự động \\ \hline
+\end{xltabular}
+\endgroup
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.38\textheight,keepaspectratio]{images/chuong6/m1_component_arch.png}
+\caption{Kiến trúc thành phần của module M1}\label{fig:m1_component_arch}
+\end{figure}
+
+Cách phân tách này mang lại hai lợi ích vận hành trực tiếp: (1) khi cập nhật phiên bản mô hình mới, hệ thống chỉ cần thay thế bộ tệp tạo tác mà không phải sửa mã nguồn API; và (2) các tham số hiệu chuẩn như nhiệt độ $T$ và ngưỡng tin cậy $\tau$ được lưu dưới dạng dữ liệu cấu hình do quy trình hiệu chuẩn sinh ra, tránh việc mã hóa cứng trong mã nguồn.
+
+\subsection{Quy trình huấn luyện, đóng gói và xuất mô hình}
+
+Quá trình huấn luyện thử nghiệm được tổ chức thành một chuỗi bước độc lập, chạy tuần tự từ khâu chia tập dữ liệu, đối sánh các kiến trúc nền, tinh chỉnh siêu tham số, hiệu chuẩn cho bài toán ba nhãn đến xuất mô hình triển khai. Mỗi bước đọc trực tiếp kết quả đầu ra của bước liền trước, bảo đảm khả năng tái lập và kiểm chứng từng công đoạn.
+
+Khi đóng gói mô hình phục vụ triển khai (Hình~\ref{fig:m1_export_pipeline}), hệ thống huấn luyện lại kiến trúc ConvNeXt-T trên toàn bộ tập phát triển (DEV) với 3 hạt giống ngẫu nhiên (seed) khác nhau. Các mô hình này được gộp cùng phép tăng cường suy luận lật ảnh ngang (test-time augmentation) thành một đồ thị tính toán duy nhất, xuất sang chuẩn ONNX và lượng tử hóa về định dạng INT8, giúp giảm dung lượng tệp mô hình từ 318,6~MB xuống còn 96,7~MB. Trên tập 120 ảnh kiểm tra đối chiếu, nhãn dự đoán của bản INT8 trùng khớp 100\% so với mô hình PyTorch gốc. Nhiệt độ hiệu chuẩn $T$, ngưỡng tự trả lời $\tau$ và bộ lọc phát hiện ảnh ngoài miền (Cổng 2) đều được ước lượng từ dự đoán \textit{out-of-fold} (OOF) trên tập DEV; riêng Cổng 2 được khớp trên không gian đặc trưng (embedding) của DEV theo tỷ lệ chia theo cây gồm 60\% ước lượng phân bố, 20\% đặt ngưỡng conformal và 20\% kiểm tra nội bộ.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.38\textheight,keepaspectratio]{images/chuong6/m1_export_pipeline.png}
+\caption{Quy trình tạo các tệp mô hình triển khai từ kết quả kiểm định chéo}\label{fig:m1_export_pipeline}
+\end{figure}
+
+\subsection{Hiện thực luồng suy luận và kiểm tra an toàn qua API}
+
+Dịch vụ suy luận của M1 tiếp nhận ảnh đầu vào qua endpoint \texttt{/v1/diagnose} và xử lý tuần tự qua các bước tiền xử lý, kiểm soát chất lượng và ba cổng sàng lọc nối tiếp (Hình~\ref{fig:m1_diagnose_flow}):
+
+\begin{itemize}
+
+\item Tiền xử lý đồng nhất: ảnh đầu vào được chuyển sang không gian màu RGB, thay đổi kích thước cạnh dài theo chuẩn cấu hình mô hình, đệm thành ảnh vuông và chuẩn hóa theo phân phối ImageNet tương tự giai đoạn huấn luyện. Một ca kiểm thử tự động luôn đối chiếu giữa pipeline huấn luyện và pipeline API để phát hiện sớm sai lệch tiền xử lý.
+
+\item Cổng 1 -- Kiểm tra chất lượng ảnh (\texttt{quality\_gate}): đánh giá độ sáng trung bình, tỷ lệ điểm ảnh cháy sáng, độ nét (thông qua phương sai Laplacian) và độ tương phản nhằm loại bỏ các ảnh mờ nhòe hoặc thiếu sáng ngay trước khi chạy mạng nơ-ron.
+
+\item Cổng 2 -- Xác minh đối tượng lá cà phê (\texttt{MahalanobisGate}): vector đặc trưng 768 chiều trích xuất từ ảnh được chiếu giảm chiều xuống 128 thành phần chính (PCA), sau đó tính khoảng cách Mahalanobis với ma trận hiệp phương sai co rút OAS. Nếu khoảng cách vượt ngưỡng conformal, ảnh được kết luận là ngoài miền dữ liệu lá cà phê và bị từ chối.
+
+\item Cổng 3 -- Kiểm soát độ tin cậy và an toàn bệnh lý: với cấu hình triển khai chuẩn ($T = 0{,}6116$, $\tau = 0{,}8855$), hệ thống chỉ tự động trả về kết luận khi xác suất cực đại sau hiệu chuẩn đạt từ $\tau$ trở lên. Trường hợp chưa đủ độ tin cậy nhưng xác suất dự đoán bệnh gỉ sắt đạt từ $0{,}25$ trở lên sẽ được chuyển sang chuyên gia thẩm định; các trường hợp còn lại bị từ chối và yêu cầu chụp lại. Ngoài ra, để hạn chế bỏ sót ca bệnh nguy hiểm, hệ thống không cho phép tự động kết luận nhãn lá khỏe hoặc nhện đỏ nếu xác suất gỉ sắt còn ở mức $\ge 0{,}25$.
+
+\item Kiểm tra tương thích khi khởi động: khi dịch vụ API khởi động, hàm \texttt{compat\_errors} đối chiếu tự động số lượng lớp, danh sách nhãn hiệu chuẩn và số chiều embedding giữa tệp mô hình ONNX, tệp ngưỡng và cấu hình Cổng 2. Nếu phát hiện bất kỳ sai lệch nào, module M1 chủ động vô hiệu hóa và endpoint \texttt{/v1/diagnose} trả về mã lỗi HTTP~503 thay vì âm thầm trả về nhãn sai.
+
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.40\textheight,keepaspectratio]{images/chuong6/m1_diagnose_flow.png}
+\caption{Luồng xử lý một yêu cầu tại endpoint \texttt{/v1/diagnose}}\label{fig:m1_diagnose_flow}
+\end{figure}

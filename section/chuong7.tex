@@ -1,5 +1,150 @@
 \chapter{Đánh giá hệ thống}\label{chap:7}
 
+Chương này trình bày kết quả đánh giá định lượng và kiểm thử tích hợp cho từng phân hệ đã hiện thực của hệ thống CoffeeFed Care, bao gồm module AI sàng lọc bệnh lá (M1) và giao diện Web quản trị (Desktop).
+
+\section{Đánh giá module sàng lọc bệnh trên lá (M1)}
+
+\subsection{Mục tiêu và thiết lập đánh giá}
+
+Module M1 được đánh giá trên ba phương diện cốt lõi: độ chính xác phân loại đa lớp, độ tin cậy của xác suất đầu ra (hiệu chuẩn và cơ chế tự trả lời), và khả năng vận hành thực tế khi tích hợp qua API trên phần cứng CPU.
+
+Bộ dữ liệu đánh giá là RoCoLe \cite{ref1} sau khi loại bỏ các ảnh trùng lặp và gộp bốn mức độ bệnh gỉ sắt thành một nhãn chung, thu được tổng cộng 1.462 ảnh thuộc 349 cây cà phê. Để tránh rò rỉ dữ liệu cùng một cây giữa các tập, dữ liệu được phân chia theo đơn vị cây thành hai tập không giao nhau: tập phát triển (DEV) và tập kiểm thử độc lập (TEST) (Bảng~\ref{tab:m1_dataset}). Do lớp nhện đỏ chỉ chiếm khoảng 10\% số mẫu trên tập DEV, chỉ số đánh giá chính được chọn là Macro-F1 nhằm phản ánh công bằng chất lượng nhận diện trên cả ba lớp, kết hợp theo dõi riêng chỉ số Recall của lớp nhện đỏ.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
+\caption{Phân bố dữ liệu dùng để đánh giá module M1}\label{tab:m1_dataset}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Tập} & \hd \textbf{Số ảnh} & \hd \textbf{Số cây} & \hd \textbf{Lá khỏe} & \hd \textbf{Nhện đỏ} & \hd \textbf{Gỉ sắt} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Tập} & \hd \textbf{Số ảnh} & \hd \textbf{Số cây} & \hd \textbf{Lá khỏe} & \hd \textbf{Nhện đỏ} & \hd \textbf{Gỉ sắt} \\ \hline
+\endhead
+DEV & 1.190 & 285 & 609 & 116 & 465 \\ \hline
+TEST & 272 & 64 & 145 & 39 & 88 \\ \hline
+\end{xltabular}
+\endgroup
+
+Mọi quyết định lựa chọn mô hình, tinh chỉnh siêu tham số và hiệu chuẩn ngưỡng đều được thực hiện trên tập DEV bằng kiểm định chéo 5-fold phân tầng theo cây (Hình~\ref{fig:m1_cv_protocol}). Theo giao thức này, mỗi ảnh trong DEV có đúng một dự đoán ngoài mẫu (\textit{out-of-fold} -- OOF) sinh ra từ mô hình chưa từng nhìn thấy dữ liệu của cây đó. Khoảng tin cậy 95\% được ước lượng bằng phương pháp lấy mẫu lại bootstrap theo cây, trong khi tập TEST được khóa hoàn toàn và chỉ sử dụng một lần duy nhất ở bước đánh giá cuối cùng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.35\textheight,keepaspectratio]{images/chuong7/m1_cv_protocol.png}
+\caption{Giao thức đánh giá trên tập DEV: kiểm định chéo 5-fold theo cây và dự đoán out-of-fold}\label{fig:m1_cv_protocol}
+\end{figure}
+
+\subsection{Kết quả phân loại và so sánh kiến trúc}
+
+Kết quả định lượng của mô hình triển khai được chọn (ConvNeXt-T tinh chỉnh theo quy trình chuẩn hóa, lấy trung bình 3 hạt giống ngẫu nhiên) so với mô hình cơ sở (ConvNeXt + CORAL) trên cả hai tập DEV và TEST được trình bày ở Bảng~\ref{tab:m1_main_results}.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{4.3cm}|>{\centering\arraybackslash}p{4.3cm}|}
+\caption{Kết quả phân loại chính của module M1 (ConvNeXt-T, trung bình 3 seed)}\label{tab:m1_main_results}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Chỉ số đánh giá} & \hd \textbf{DEV (OOF, 1.190 ảnh)} & \hd \textbf{TEST (272 ảnh)} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Chỉ số đánh giá} & \hd \textbf{DEV (OOF, 1.190 ảnh)} & \hd \textbf{TEST (272 ảnh)} \\ \hline
+\endhead
+Macro-F1 [CI 95\%] & 0,846 (0,814 đến 0,873) & 0,805 (0,745 đến 0,859) \\ \hline
+Accuracy & 0,915 & 0,875 \\ \hline
+Recall lớp nhện đỏ & 0,65 & 0,56 \\ \hline
+Macro-F1 của baseline (ConvNeXt + CORAL) & 0,784 & 0,752 \\ \hline
+Chênh lệch so với baseline [CI 95\%] & +0,062 (+0,024 đến +0,098) & +0,052 ($-$0,002 đến +0,109) \\ \hline
+\end{xltabular}
+\endgroup
+
+Mô hình đề xuất vượt mô hình cơ sở +0,062 điểm Macro-F1 trên DEV (khác biệt có ý nghĩa thống kê) và +0,052 điểm trên TEST (khoảng tin cậy chạm 0 chủ yếu do tập TEST chỉ có 64 cây). Mức chênh lệch khoảng 0,04 điểm giữa TEST và DEV vẫn nằm trong biên độ dao động bình thường giữa các fold.
+
+Phân tích chi tiết theo từng lớp qua ma trận nhầm lẫn trên DEV (Hình~\ref{fig:m1_confusion_matrix}) cho thấy mô hình nhận diện chính xác 98\% mẫu lá khỏe và 90\% mẫu gỉ sắt. Điểm hạn chế lớn nhất nằm ở lớp nhện đỏ khi chỉ đạt Recall 65\%, với 32\% mẫu nhện đỏ bị dự đoán nhầm thành bệnh gỉ sắt. Tuy nhiên, sai sót chủ yếu chỉ xảy ra giữa hai lớp bất thường (bệnh/sâu hại) và hầu như không có trường hợp cây bệnh bị nhận diện nhầm thành lá khỏe.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth,height=0.35\textheight,keepaspectratio]{images/chuong7/m1_confusion_matrix.png}
+\caption{Ma trận nhầm lẫn trên tập DEV (OOF, mô hình tổ hợp 3 seed)}\label{fig:m1_confusion_matrix}
+\end{figure}
+
+Khi đối sánh các kiến trúc mạng khác nhau trên cùng giao thức OOF (Hình~\ref{fig:m1_arch_comparison}), ConvNeXt-T tinh chỉnh toàn phần đạt kết quả cao nhất (0,825 với 1 seed và 0,846 với 3 seed). Nếu giữ nguyên backbone ConvNeXt-T ở trạng thái đóng băng chỉ huấn luyện tầng phân loại, Macro-F1 giảm xuống 0,765. Các phương án khác như DINOv2 đóng băng (0,731--0,753), các mạng siêu nhẹ họ MobileNet/EfficientNet (0,744--0,769) và ResNet18 kết hợp SVM (0,565) đều đạt hiệu năng thấp hơn rõ rệt.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth,height=0.36\textheight,keepaspectratio]{images/chuong7/m1_arch_comparison.png}
+\caption{So sánh Macro-F1 trên tập DEV (OOF) giữa các kiến trúc mô hình (thanh sai số là khoảng tin cậy 95\%)}\label{fig:m1_arch_comparison}
+\end{figure}
+
+Kết quả nghiên cứu loại bỏ thành phần (\textit{ablation study}, biểu đồ chi tiết xem Phụ lục~\ref{app:m1_eval}) cho thấy cấu hình tối ưu hóa (tốc độ học, warmup, lịch cosine và weight decay) đóng vai trò quyết định nhất: quay về cấu hình mặc định cũ làm giảm 0,046 điểm Macro-F1. Việc áp dụng hàm mất mát điều chỉnh logit (\textit{logit-adjusted loss}) giúp cải thiện đáng kể Recall của lớp thiểu số nhện đỏ (tăng từ 0,52 lên 0,60). Ngoài ra, kích thước ảnh đầu vào 224~px cho độ chính xác tương đương 384~px nhưng rút ngắn thời gian huấn luyện khoảng 2,6 lần.
+
+\subsection{Hiệu chuẩn xác suất, cơ chế tự trả lời và kiểm soát ảnh ngoài miền}
+
+Trước khi hiệu chuẩn, xác suất đầu ra của mô hình có xu hướng thiếu tự tin (một phần do kỹ thuật làm mượt nhãn khi huấn luyện). Sau khi áp dụng hiệu chuẩn nhiệt độ với $T = 0{,}61$, sai số hiệu chuẩn kỳ vọng (ECE) giảm mạnh từ 0,112 xuống còn 0,020 mà không làm thay đổi nhãn dự đoán (biểu đồ hiệu chuẩn xem Phụ lục~\ref{app:m1_eval}).
+
+Để kiểm soát rủi ro chẩn đoán sai, ngưỡng tin cậy $\tau$ cho cơ chế tự trả lời (Cổng 3) được xác định là giá trị nhỏ nhất sao cho cận dưới khoảng tin cậy Clopper--Pearson 95\% của độ chính xác trên phần ảnh tự trả lời đạt tối thiểu 95\% (Hình~\ref{fig:m1_selective_tradeoff}). Kết quả đối chiếu trên DEV và TEST được tổng hợp ở Bảng~\ref{tab:m1_selective}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth,height=0.35\textheight,keepaspectratio]{images/chuong7/m1_selective_tradeoff.png}
+\caption{Độ chính xác trên phần ảnh tự trả lời theo tỷ lệ ảnh được tự trả lời (DEV, OOF; điểm đánh dấu là ngưỡng triển khai)}\label{fig:m1_selective_tradeoff}
+\end{figure}
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{3.0cm}|>{\centering\arraybackslash}p{3.4cm}|>{\centering\arraybackslash}p{3.0cm}|}
+\caption{Kết quả cơ chế tự trả lời với mục tiêu độ chính xác 95\%}\label{tab:m1_selective}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Tập dữ liệu} & \hd \textbf{Tỷ lệ tự trả lời} & \hd \textbf{Độ chính xác phần tự trả lời} & \hd \textbf{Cận dưới CP 95\%} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Tập dữ liệu} & \hd \textbf{Tỷ lệ tự trả lời} & \hd \textbf{Độ chính xác phần tự trả lời} & \hd \textbf{Cận dưới CP 95\%} \\ \hline
+\endhead
+DEV (cross-fit) & 75\% & 96,0\% & 0,947 \\ \hline
+TEST (ngưỡng $\tau = 0{,}886$ đã chốt) & 69\% (187/272) & 98,4\% & 0,959 \\ \hline
+\end{xltabular}
+\endgroup
+
+Như vậy, mô hình tự động trả lời khoảng 69--75\% số ảnh với độ chính xác thực tế vượt 95\% (đạt 98,4\% trên TEST) và chuyển các ca còn lại sang chuyên gia. Ngược lại, thử nghiệm hạ mục tiêu xuống 90\% khiến độ chính xác trên TEST tụt xuống 87,5\%, do đó mức ngưỡng bảo vệ 95\% được giữ cố định cho bản triển khai.
+
+Để đánh giá khả năng chặn ảnh ngoài miền của Cổng 2 (\texttt{MahalanobisGate}), nhóm đưa vào hai tập ảnh âm công khai gồm 300 ảnh lá đậu (iBeans) và 300 ảnh hoa (Flowers102) theo đúng pipeline tiền xử lý triển khai (sơ đồ thiết lập xem Phụ lục~\ref{app:m1_eval}). Kết quả ở Hình~\ref{fig:m1_gate2_ood} cho thấy Cổng 2 gần như không chặn nhầm ảnh lá cà phê hợp lệ (tỷ lệ loại trên DEV là 0,25\% và trên TEST là 0\%) đồng thời chặn chính xác 100\% ảnh hoa. Tuy nhiên, đối với ảnh lá đậu có đặc trưng thị giác gần với lá cà phê, tỷ lệ từ chối chỉ đạt 64--70\%, cho thấy Cổng 2 hiệu quả với đối tượng khác biệt hoàn toàn nhưng chưa đủ nhạy để phân tách triệt để lá của các loài cây trồng khác.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.34\textheight,keepaspectratio]{images/chuong7/m1_gate2_ood_rejection.png}
+\caption{Tỷ lệ ảnh bị Cổng 2 từ chối theo từng loại ảnh với hai bản mô hình triển khai}\label{fig:m1_gate2_ood}
+\end{figure}
+
+\subsection{Hiệu năng trên CPU và kiểm thử tích hợp API}
+
+Để kiểm chứng khả năng vận hành tại nút biên HTX không có GPU, nhóm đo thời gian suy luận trên CPU của các mô hình đã xuất sang định dạng ONNX INT8 (Hình~\ref{fig:m1_cpu_latency}). Kết quả cho thấy ConvNeXt-T với kích thước ảnh 224~px đạt độ chính xác ngang bản 384~px nhưng cho tốc độ suy luận nhanh hơn khoảng 3,4 lần. Trong khi đó, MobileNetV3 có tốc độ nhanh nhất nhưng Macro-F1 bị suy giảm khoảng 0,08 điểm so với ConvNeXt-T.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\linewidth,height=0.34\textheight,keepaspectratio]{images/chuong7/m1_cpu_latency_f1.png}
+\caption{Tương quan giữa Macro-F1 (DEV, 1 seed) và thời gian suy luận CPU của các mô hình ONNX INT8}\label{fig:m1_cpu_latency}
+\end{figure}
+
+Ở bước kiểm thử tích hợp đầu--cuối, 90 ảnh RoCoLe thuộc tập DEV được gửi tuần tự qua endpoint \texttt{/v1/diagnose} trên môi trường CPU 4 nhân để kiểm chứng tính đúng đắn của chuỗi xử lý và đo độ trễ toàn phần (Bảng~\ref{tab:m1_api_int}). Toàn bộ nhãn trả về từ API khớp hoàn toàn với kết quả chạy trên notebook, và cả hai phiên bản triển khai đều đạt độ trễ phân vị thứ 95 (p95) dưới 1,5 giây (0,52~s đối với bản đơn mô hình \texttt{s0} và 1,20~s đối với bản tổ hợp 3 seed \texttt{ens}). Bản \texttt{ens} được chọn làm cấu hình mặc định nhờ độ chính xác cao hơn, trong khi \texttt{s0} sẵn sàng làm phương án dự phòng khi cần tối ưu tốc độ.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{3.0cm}|>{\centering\arraybackslash}p{3.8cm}|>{\centering\arraybackslash}p{3.4cm}|}
+\caption{Kết quả kiểm thử tích hợp API qua \texttt{/v1/diagnose} (90 ảnh, CPU 4 nhân)}\label{tab:m1_api_int}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Bản triển khai} & \hd \textbf{Qua Cổng 1 và 2} & \hd \textbf{Trả kết luận / kết luận đúng} & \hd \textbf{Độ trễ p95 toàn chuỗi} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Bản triển khai} & \hd \textbf{Qua Cổng 1 và 2} & \hd \textbf{Trả kết luận / kết luận đúng} & \hd \textbf{Độ trễ p95 toàn chuỗi} \\ \hline
+\endhead
+\texttt{s0} (1 seed) & 88/90 & 71 / 70 & 0,52 s \\ \hline
+\texttt{ens} (3 seed) & 89/90 & 69 / 68 & 1,20 s \\ \hline
+\end{xltabular}
+\endgroup
+
+\subsection{Phân tích lỗi và kết luận đánh giá M1}
+
+Phân tích bản đồ kích hoạt Grad-CAM (xem Phụ lục~\ref{app:m1_eval}) cho thấy ở các ca dự đoán đúng, mô hình tập trung đúng vào vùng phiến lá và các vết bệnh đặc trưng thay vì nhiễu nền. Đối với các ca nhện đỏ bị phân loại nhầm thành gỉ sắt, vùng chú ý của mô hình rơi vào các đốm tròn màu vàng nâu có hình thái tương đồng với ổ bào tử gỉ sắt (một phần nguyên nhân có thể do ảnh thực địa mang đồng thời cả hai triệu chứng).
+
+Tổng kết lại, module M1 đạt Macro-F1 0,846 trên tập DEV và 0,805 trên tập TEST, cao hơn mô hình cơ sở từ 0,05 đến 0,06 điểm. Sau hiệu chuẩn và áp dụng cơ chế ba cổng, hệ thống tự động trả lời 69--75\% số ảnh với độ chính xác trên 95\% cùng độ trễ p95 trên CPU từ 0,52 đến 1,20 giây. Với các giới hạn hiện tại về Recall lớp nhện đỏ, quy mô tập TEST còn nhỏ và chưa có dữ liệu thực địa tại Việt Nam, M1 phù hợp đóng vai trò công cụ sàng lọc ban đầu có cơ chế chuyển chuyên gia, chưa thay thế hoàn toàn chuyên gia nông nghiệp.
+
 \section{Đánh giá hiện thực Frontend Web (Desktop)}
 
 \subsection{Đánh giá hiệu năng và tối ưu hóa}
