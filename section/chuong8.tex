@@ -1,66 +1,44 @@
 \chapter{Tổng kết}\label{chap:8}
 
-\section{Những việc đã làm}
+\section{Những việc đã thực hiện}
 
-Trong giai đoạn Đồ án chuyên ngành, nhóm đã thực hiện các hạng mục nền tảng phục vụ phân tích và thiết kế hệ thống CoffeeFed Care:
+Trong giai đoạn Đồ án chuyên ngành, nhóm đã triển khai các nhóm công việc chính sau:
 
 \begin{itemize}
 
-\item \textbf{Nghiên cứu cơ sở lý thuyết:} Tìm hiểu đặc điểm sinh trưởng, tác nhân gây hại trên cây cà phê và nền tảng Học liên kết (Cross-Silo Federated Learning).
+\item \textbf{Nghiên cứu lý thuyết và khảo sát hiện trạng:} Hệ thống hóa cơ sở nông học cây cà phê, bài toán thị giác máy tính, RAG, Cross-Silo Federated Learning; đồng thời khảo sát, đối sánh các công trình nghiên cứu và ứng dụng hiện có để định vị đề tài.
 
-\item \textbf{Khảo sát hiện trạng:} Khảo sát, đối sánh các công trình nghiên cứu và ứng dụng nông nghiệp liên quan để xác định khoảng trống đề tài.
+\item \textbf{Phân tích và mô hình hóa nghiệp vụ:} Xác định các nhóm người dùng, đặc tả yêu cầu chức năng/phi chức năng/dữ liệu và mô hình hóa quy trình qua sơ đồ hoạt động (Activity) cùng sơ đồ ca sử dụng (Use Case).
 
-\item \textbf{Phân tích yêu cầu:} Xác định các nhóm người dùng và đặc tả yêu cầu chức năng, phi chức năng cùng yêu cầu dữ liệu.
+\item \textbf{Thiết kế kiến trúc, dữ liệu và API:} Lựa chọn ngăn xếp công nghệ, thiết kế kiến trúc tổng thể phân tách Trung tâm -- Nút biên HTX, xây dựng lược đồ dữ liệu (EERD, quan hệ, vật lý) và đặc tả RESTful API theo chuẩn OpenAPI.
 
-\item \textbf{Mô hình hóa nghiệp vụ:} Xây dựng sơ đồ hoạt động (Activity Diagram) và sơ đồ ca sử dụng (Use Case Diagram) cho các quy trình cốt lõi.
+\item \textbf{Thiết kế UI/UX và kịch bản kiểm thử:} Xây dựng Sitemap, nguyên mẫu giao diện Mobile trên Figma và bộ kịch bản kiểm thử hộp đen cho các luồng chức năng chính.
 
-\item \textbf{Định hướng công nghệ:} Phân tích và lựa chọn bộ công nghệ phù hợp cho ba tầng của hệ thống (Mobile/Web, Back-end và dịch vụ AI).
+\item \textbf{Hiện thực và đánh giá bước đầu mô hình AI (M1, M2):} Huấn luyện, lượng tử hóa ONNX INT8 và đóng gói dịch vụ sàng lọc bệnh M1 qua endpoint \texttt{/v1/diagnose}; triển khai tách nền SAM~2.1 và đối sánh 7 kiến trúc học sâu cho nhánh thị giác đánh giá dinh dưỡng M2.
 
-\item \textbf{Thiết kế kiến trúc tổng thể:} Phác thảo kiến trúc phân tách giữa máy chủ trung tâm, dịch vụ AI và nút biên tại hợp tác xã (Node HTX).
-
-\item \textbf{Thiết kế cơ sở dữ liệu:} Xây dựng mô hình dữ liệu từ EERD sang lược đồ quan hệ và thiết kế vật lý trên PostgreSQL.
-
-\item \textbf{Thiết kế API:} Đặc tả các nhóm RESTful API chính theo chuẩn OpenAPI cho các module nghiệp vụ.
-
-\item \textbf{Thiết kế giao diện (UI/UX):} Phác thảo Sitemap và thiết kế giao diện ứng dụng di động trên Figma cho nông dân.
-
-\item \textbf{Thiết kế kịch bản kiểm thử:} Xây dựng bộ kịch bản kiểm thử hộp đen cho các luồng chức năng chính trên ứng dụng di động.
-
-\item \textbf{Hiện thực và đánh giá bước đầu Module M1:} Huấn luyện, lượng tử hóa ONNX INT8 và triển khai dịch vụ suy luận sàng lọc bệnh lá kèm cơ chế ba cổng qua endpoint \texttt{/v1/diagnose}, đồng thời đánh giá định lượng trên bộ dữ liệu RoCoLe.
-
-\item \textbf{Hiện thực phiên bản đầu Giao diện Web Desktop:} Xây dựng nguyên mẫu giao diện Web (Trang chủ, Cổng Quản lý HTX và Cổng Chuyên gia) trên dữ liệu giả lập và đo lường hiệu năng, tính tương thích đa độ phân giải Desktop.
+\item \textbf{Hiện thực phiên bản đầu Giao diện Web Desktop:} Xây dựng nguyên mẫu Web (Trang chủ, Cổng Quản lý HTX, Cổng Chuyên gia) trên dữ liệu giả lập và đo lường hiệu năng, tính tương thích đa độ phân giải Desktop.
 
 \end{itemize}
 
 \section{Kết quả đạt được}
 
-Trên cơ sở các hạng mục công việc đã triển khai ở Mục 8.1, giai đoạn Đồ án chuyên ngành đã đạt được một số kết quả cụ thể, tạo nền tảng kỹ thuật cho bước hiện thực và đánh giá tiếp theo:
+Các kết quả cụ thể đạt được trong giai đoạn Đồ án chuyên ngành bao gồm:
 
 \begin{itemize}
 
-\item \textbf{Tổng hợp nền tảng lý thuyết:} Hệ thống hóa các đặc trưng nông học của cây cà phê và khung lý thuyết Cross-Silo Federated Learning (FedAvg, FedProx, FedRep) làm cơ sở thiết kế.
+\item \textbf{Khung cơ sở lý thuyết và đối sánh:} Hoàn thiện tổng hợp lý thuyết (nông học cà phê, Selective Classification, RAG, FedAvg/FedProx/FedRep) và đối sánh 6 công trình nghiên cứu cùng 4 hệ thống hiện có (Plantix, Agrio, 2Nông, mobiAgri).
 
-\item \textbf{Đối sánh hiện trạng và định vị giải pháp:} Khảo sát 6 công trình nghiên cứu khoa học cùng 4 nền tảng nông nghiệp số hiện có (Plantix, Agrio, 2Nông, mobiAgri), làm rõ các khoảng trống về quản trị dữ liệu phân tán, ngữ cảnh canh tác và vòng lặp chuyên gia.
+\item \textbf{Hồ sơ phân tích và thiết kế toàn hệ thống:} Hoàn thiện đặc tả cho 7 nhóm người dùng (5 module nghiệp vụ), 8 sơ đồ hoạt động, 5 sơ đồ ca sử dụng, sơ đồ kiến trúc thành phần, lược đồ EERD và lược đồ quan hệ 75 bảng trên PostgreSQL (PostGIS, pgvector, RLS), đặc tả OpenAPI 3.0.3 cho 10 module, Sitemap, Figma Mobile và 27 kịch bản kiểm thử hộp đen.
 
-\item \textbf{Đặc tả yêu cầu hệ thống:} Xác định 7 nhóm người dùng, phân rã yêu cầu chức năng theo 5 module nghiệp vụ cùng 7 nhóm yêu cầu phi chức năng.
+\item \textbf{Kết quả bước đầu Module M1 (Sàng lọc bệnh lá):} Bản ConvNeXt-T lượng tử hóa ONNX INT8 (96,7~MB) đạt Macro-F1 \textbf{0,846} (DEV) và \textbf{0,805} (TEST) trên bộ dữ liệu RoCoLe (3 lớp); sau hiệu chuẩn nhiệt độ và áp dụng cơ chế ba cổng, hệ thống tự trả lời 69--75\% số ảnh với độ chính xác trên 95\% và độ trễ CPU p95 từ 0,52 đến 1,20 giây.
 
-\item \textbf{Mô hình hóa quy trình và tương tác:} Hoàn thiện 8 sơ đồ hoạt động (Activity Diagram) và 5 sơ đồ ca sử dụng (Use Case Diagram) làm khung tham chiếu thống nhất cho nhóm phát triển.
+\item \textbf{Kết quả bước đầu nhánh thị giác Module M2 (Đánh giá dinh dưỡng):} Trên tập CoLeaf-DB (9 lớp, 767 ảnh Train+Val 5-fold CV) kết hợp tách nền SAM~2.1, mô hình \textbf{DINOv2-B} dẫn đầu với Macro-F1 bỏ Healthy đạt \textbf{0,7937}, Accuracy \textbf{83,44\%}, ROC-AUC 0,9732 và AUPRC 0,8441.
 
-\item \textbf{Kiến trúc tổng thể và giải pháp công nghệ:} Xác định bộ công nghệ cho ba tầng (Mobile/Web, Back-end, AI) và hoàn thiện sơ đồ kiến trúc thành phần (Component Diagram).
-
-\item \textbf{Thiết kế cơ sở dữ liệu:} Hoàn thiện lược đồ EERD và lược đồ quan hệ gồm 75 bảng trên PostgreSQL (hỗ trợ PostGIS, pgvector và RLS).
-
-\item \textbf{Đặc tả giao diện lập trình (API):} Xây dựng bộ đặc tả RESTful API theo chuẩn OpenAPI 3.0.3 cho 10 module nghiệp vụ và công bố trên SwaggerHub.
-
-\item \textbf{Nguyên mẫu giao diện (UI/UX) và phiên bản đầu Web Desktop:} Hoàn thiện hệ thống Sitemap và nguyên mẫu giao diện ứng dụng di động trên Figma; đồng thời xây dựng phiên bản bước đầu của Giao diện Web Desktop (Trang chủ, Cổng HTX, Cổng Chuyên gia) trên dữ liệu giả lập, đạt điểm Lighthouse Performance 98--100 tại hai cổng tác nghiệp và 0~px tràn ngang trên các độ phân giải màn hình máy tính phổ biến (giao diện này vẫn là phiên bản đầu và sẽ tiếp tục được hoàn thiện, cải thiện thêm).
-
-\item \textbf{Hiện thực và đánh giá định lượng bước đầu Module M1:} Hoàn thiện pipeline huấn luyện ConvNeXt-T, xuất ONNX INT8 (giảm từ 318,6~MB xuống 96,7~MB) và tích hợp vào API \texttt{/v1/diagnose} với cơ chế ba cổng. Trên bộ dữ liệu RoCoLe (3 lớp), mô hình đạt Macro-F1 0,846 (DEV) và 0,805 (TEST), tỷ lệ tự trả lời 69--75\% với độ chính xác trên 95\% cùng độ trễ p95 trên CPU từ 0,52 đến 1,20 giây.
-
-\item \textbf{Bộ kịch bản kiểm thử bước đầu:} Thiết kế bộ 27 kịch bản kiểm thử hộp đen chia theo 8 nhóm chức năng để phục vụ bước kiểm chứng giao diện và luồng nghiệp vụ.
+\item \textbf{Nguyên mẫu Giao diện Web Desktop (dữ liệu giả lập):} Phiên bản đầu của hai cổng tác nghiệp đạt điểm Lighthouse Performance \textbf{98--100} và 0~px tràn ngang trên các độ phân giải Desktop phổ biến (1366$\times$768, 1440$\times$900, 1920$\times$1080), đóng vai trò giao diện thử nghiệm ban đầu trước khi ghép nối dữ liệu thực.
 
 \end{itemize}
 
-Nhìn chung, các kết quả trong giai đoạn này tập trung chủ yếu vào phân tích, thiết kế kiến trúc toàn hệ thống cùng với việc hiện thực và đánh giá bước đầu cho Module M1 và phiên bản đầu của Giao diện Web Desktop. Các nội dung về hoàn thiện toàn bộ tầng Backend và Mobile App, ghép nối Web Desktop với dữ liệu thực, cải thiện giao diện, phát triển và đánh giá các module M2, M3, cũng như thử nghiệm huấn luyện liên kết (Cross-Silo FL) giữa nhiều nút HTX trên dữ liệu thực địa tại Việt Nam sẽ tiếp tục được triển khai và kiểm chứng đầy đủ trong giai đoạn Đồ án tốt nghiệp.
+Nhìn chung, giai đoạn này đã hoàn tất phần phân tích, thiết kế kiến trúc tổng thể cùng các kết quả hiện thực và đánh giá bước đầu cho Module M1, nhánh thị giác Module M2 và phiên bản đầu Giao diện Web Desktop. Việc hoàn thiện toàn bộ tầng Backend và Mobile App, ghép nối Web với dữ liệu thực, mở rộng ngữ cảnh canh tác cho M2, phát triển M3 (RAG) và thử nghiệm huấn luyện liên kết (Cross-Silo FL) giữa nhiều nút HTX sẽ được triển khai đầy đủ ở giai đoạn Đồ án tốt nghiệp.
 
 \section{Hướng phát triển}
 

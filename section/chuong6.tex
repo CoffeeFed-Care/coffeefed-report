@@ -1,8 +1,8 @@
 \chapter{Hiện thực và kiểm thử}\label{chap:6}
 
-Chương này trình bày quá trình hiện thực hóa và kiểm thử từng phân hệ trong hệ thống CoffeeFed Care, bắt đầu từ module AI sàng lọc bệnh lá cà phê (M1).
+Chương này trình bày quá trình hiện thực hóa và kiểm thử bước đầu các phân hệ AI cốt lõi trong hệ thống CoffeeFed Care, bao gồm module sàng lọc bệnh trên lá (M1) và nhánh thị giác của module đánh giá dinh dưỡng (M2); phiên bản nguyên mẫu Giao diện Web Desktop được đánh giá trực tiếp về hiệu năng và tương thích bố cục tại Chương~\ref{chap:7}.
 
-\section{Hiện thực và kiểm thử module sàng lọc bệnh trên lá (M1)}
+\section{Hiện thực và kiểm thử module sàng lọc bệnh trên lá (M1)}\label{sec:impl_m1}
 
 \subsection{Môi trường, công cụ và kiến trúc thành phần}
 
@@ -18,10 +18,10 @@ Module M1 được hiện thực theo nguyên tắc tách biệt hoàn toàn gi�
 \hline
 \rowcolor{headbg} \hd \textbf{Thành phần} & \hd \textbf{Công cụ} & \hd \textbf{Vai trò} \\ \hline
 \endhead
-Huấn luyện & Python, PyTorch, timm, Google Colab (GPU) & Tinh chỉnh ConvNeXt-T, thực hiện kiểm định chéo \\ \hline
-Thống kê, hiệu chuẩn & NumPy, pandas, SciPy, scikit-learn & Tính khoảng tin cậy bootstrap, hiệu chuẩn nhiệt độ, ngưỡng Clopper--Pearson \\ \hline
-Xuất mô hình & ONNX (opset 17), ONNX Runtime quantization & Đóng gói mô hình độc lập framework, lượng tử hóa INT8 \\ \hline
-Phục vụ suy luận & FastAPI, Uvicorn, Pydantic, OpenCV, ONNX Runtime (CPU) & Cung cấp API \texttt{/v1/diagnose}, tiền xử lý ảnh và chạy suy luận \\ \hline
+Huấn luyện & Python, PyTorch \cite{ref64}, timm, Google Colab (GPU) & Tinh chỉnh ConvNeXt-T \cite{ref101}, thực hiện kiểm định chéo \\ \hline
+Thống kê, hiệu chuẩn & NumPy, pandas, SciPy, scikit-learn & Tính khoảng tin cậy bootstrap, hiệu chuẩn nhiệt độ \cite{ref108}, ngưỡng Clopper--Pearson \\ \hline
+Xuất mô hình & ONNX (opset 17), ONNX Runtime quantization \cite{ref81} & Đóng gói mô hình độc lập framework, lượng tử hóa INT8 \\ \hline
+Phục vụ suy luận & FastAPI \cite{ref62}, Uvicorn, Pydantic, OpenCV, ONNX Runtime (CPU) & Cung cấp API \texttt{/v1/diagnose}, tiền xử lý ảnh và chạy suy luận \\ \hline
 Lưu trữ & PostgreSQL & Ghi nhật ký yêu cầu và quản lý hàng đợi gán nhãn lại \\ \hline
 Đóng gói, kiểm thử & Docker, Docker Compose, pytest & Đóng gói dịch vụ và chạy kiểm thử tự động \\ \hline
 \end{xltabular}
@@ -69,4 +69,58 @@ Dịch vụ suy luận của M1 tiếp nhận ảnh đầu vào qua endpoint \te
 \centering
 \includegraphics[width=0.95\linewidth,height=0.40\textheight,keepaspectratio]{images/chuong6/m1_diagnose_flow.png}
 \caption{Luồng xử lý một yêu cầu tại endpoint \texttt{/v1/diagnose}}\label{fig:m1_diagnose_flow}
+\end{figure}
+
+\section{Hiện thực và kiểm thử bước đầu module đánh giá dinh dưỡng (M2)}\label{sec:impl_m2}
+
+Trong giai đoạn hiện tại, module M2 được hiện thực và kiểm thử ở nhánh thị giác phân loại thiếu dinh dưỡng trên lá cà phê với 9 lớp mục tiêu (gồm 8 nhóm thiếu chất và lớp lá khỏe) trước khi tích hợp tầng hợp nhất ngữ cảnh canh tác và lượng tử hóa bất định.
+
+\subsection{Dữ liệu thực nghiệm và tiền xử lý tách lá bằng SAM 2.1}
+
+Quá trình huấn luyện và đối sánh mô hình sử dụng bộ dữ liệu CoLeaf-DB \cite{ref104} gồm 1.006 ảnh lá cà phê thuộc 10 lớp ban đầu. Để đảm bảo tính nhất quán triệu chứng, lớp \texttt{Multiple\_deficiencies} (104 ảnh thiếu đa chất pha trộn) được loại bỏ; phần còn lại gồm 135 ảnh tách riêng làm tập kiểm thử độc lập (Test) và 767 ảnh (Train + Val) được chia theo giao thức kiểm định chéo 5-fold phân tầng (\texttt{Stratified K-Fold}, \texttt{seed = 42}) để đánh giá \textit{Out-of-Fold} (OOF) như tổng hợp ở Bảng~\ref{tab:m2_dataset}.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.6cm}|>{\centering\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.6cm}|>{\centering\arraybackslash}p{1.6cm}|}
+\caption{Phân bố số lượng ảnh 9 lớp trong tập Train + Val của module M2 (767 ảnh)}\label{tab:m2_dataset}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Lớp dinh dưỡng} & \hd \textbf{Số ảnh} & \hd \textbf{Tỷ lệ} & \hd \textbf{Lớp dinh dưỡng} & \hd \textbf{Số ảnh} & \hd \textbf{Tỷ lệ} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Lớp dinh dưỡng} & \hd \textbf{Số ảnh} & \hd \textbf{Tỷ lệ} & \hd \textbf{Lớp dinh dưỡng} & \hd \textbf{Số ảnh} & \hd \textbf{Tỷ lệ} \\ \hline
+\endhead
+Boron (Bo -- B) & 86 & 11,21\% & Phosphorus (Lân -- P) & 209 & 27,25\% \\ \hline
+Calcium (Canxi -- Ca) & 137 & 17,86\% & Potassium (Kali -- K) & 82 & 10,69\% \\ \hline
+Iron (Sắt -- Fe) & 56 & 7,30\% & Nitrogen (Đạm -- N) & 54 & 7,04\% \\ \hline
+Magnesium (Magie -- Mg) & 67 & 8,74\% & Healthy (Lá khỏe) & 5 & 0,65\% \\ \hline
+Manganese (Mangan -- Mn) & 71 & 9,26\% & \textbf{Tổng cộng (9 lớp)} & \textbf{767} & \textbf{100,00\%} \\ \hline
+\end{xltabular}
+\endgroup
+
+Do lớp \texttt{Healthy} chỉ chiếm 5 ảnh (0,65\%), bên cạnh việc vẫn huấn luyện và dự đoán đầy đủ cả 9 lớp, hệ thống chọn \textbf{Macro-F1 bỏ Healthy} (trung bình F1 trên 8 lớp thiếu chất) làm thước đo xếp hạng chính để tránh nhiễu thống kê, kết hợp với Accuracy, ROC-AUC và AUPRC. Về tiền xử lý, toàn bộ ảnh được đưa qua mô hình \textbf{SAM~2.1 Tiny} \cite{ref103} để tạo mặt nạ tách lá khỏi nền thực địa: phần nền ngoài lá được tô xám đồng nhất $(200, 200, 200)$, cắt sát khung bao lá cộng 6\% lề và đệm vuông giữ tỷ lệ trước khi đưa vào mạng (Hình~\ref{fig:m2_sam2}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.36\textheight,keepaspectratio]{images/chuong6/m2_sam2_segmentation.png}
+\caption{Minh họa quy trình tách lá khỏi nền thực địa bằng SAM 2.1 cho module M2}\label{fig:m2_sam2}
+\end{figure}
+
+\subsection{Chiến lược huấn luyện hai giai đoạn}
+
+Nhóm tiến hành đối sánh 7 kiến trúc thuộc hai họ: 5 mô hình CNN kết hợp khối chú ý CBAM \cite{ref105} (\texttt{ResNet50} \cite{ref106}, \texttt{ConvNeXt-T} \cite{ref101}, \texttt{EfficientNet-B0}, \texttt{EfficientNet-B3} \cite{ref82}, \texttt{MobileNetV3-L} \cite{ref107}) và 2 mô hình Vision Transformer (\texttt{ViT-B/16} \cite{ref95} tiền huấn luyện có nhãn trên ImageNet \cite{ref83} và \texttt{DINOv2 ViT-B/14} \cite{ref102} tiền huấn luyện tự giám sát trên LVD-142M với đầu vào $448\times448$~px).
+
+Tất cả mô hình đều áp dụng quy trình huấn luyện 2 giai đoạn với bộ tối ưu \texttt{AdamW} \cite{ref84} và hàm mất mát \texttt{Cross-Entropy} có trọng số lớp kết hợp làm mượt nhãn ($0{,}1$) để cân bằng các lớp ít mẫu (\texttt{Healthy}, \texttt{N}, \texttt{Fe}):
+\begin{itemize}
+\item \textbf{Giai đoạn 1 (tối đa 20 epoch, dừng sớm 7 epoch):} Đóng băng hoàn toàn backbone, chỉ huấn luyện lớp phân loại đầu ra với tốc độ học $10^{-3}$ (batch size 16) để tầng phân loại hội tụ ổn định.
+\item \textbf{Giai đoạn 2 (tối đa 30 epoch, dừng sớm 8 epoch):} Mở băng toàn bộ mạng với tốc độ học nhỏ ($2\times10^{-5}$ cho ViT/DINOv2 kèm phân tầng tốc độ học \texttt{LLRD = 0,8}; $3\times10^{-5}$ cho CNN), warmup 2 epoch và giảm theo lịch Cosine \cite{ref85}, đóng băng thống kê BatchNorm khi batch size giảm còn 8, đồng thời áp dụng trung bình trượt trọng số (EMA decay $0{,}995$) và tăng cường dữ liệu không biến đổi sắc độ (Hue) nhằm bảo toàn màu sắc bệnh lý dinh dưỡng. Cấu hình chi tiết của từng mô hình đối sánh được tổng hợp tại Phụ lục~\ref{app:m2_eval}.
+\end{itemize}
+
+\subsection{Luồng suy luận triển khai thực tế}
+
+Từ kết quả đánh giá, mô hình tốt nhất là \textbf{DINOv2-B} được đóng gói phục vụ suy luận theo cơ chế tổ hợp 5~fold (\textit{ensemble}). Khi tiếp nhận ảnh lá đầu vào, hệ thống thực hiện tuần tự bước tách nền bằng SAM~2.1, chuẩn hóa kích thước $448\times448$~px, trích xuất đặc trưng nối ghép \texttt{[CLS || mean]} qua cả 5~fold của DINOv2-B và lấy trung bình phân phối xác suất trên 9 lớp để đưa ra dự đoán cuối cùng (Hình~\ref{fig:m2_diagnose_flow}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.28\textheight,keepaspectratio]{images/chuong6/m2_diagnose_flow.png}
+\caption{Luồng suy luận triển khai module M2 kết hợp SAM 2.1 và ensemble 5 fold DINOv2-B}\label{fig:m2_diagnose_flow}
 \end{figure}

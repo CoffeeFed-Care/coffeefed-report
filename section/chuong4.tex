@@ -4,40 +4,38 @@
 
 \subsection{Tổng quan về hệ thống}
 
-CoffeeFed Care quản lý và sàng lọc sức khỏe cây cà phê theo phạm vi từng hợp tác xã (HTX). Hệ thống gắn thông tin nông hộ, lô trồng và mùa vụ với nhật ký chăm sóc và ảnh chụp thực địa, tạo thành lịch sử theo dõi liên tục cho từng vườn cây. Khi nông dân gửi ảnh kiểm tra, mô hình AI hỗ trợ sàng lọc nhanh dấu hiệu bệnh và dinh dưỡng, còn các ca nghi ngờ hoặc độ tin cậy thấp sẽ được chuyển cho chuyên gia nông nghiệp đánh giá.
+CoffeeFed Care là nền tảng quản lý và theo dõi sức khỏe cây cà phê theo phạm vi từng hợp tác xã (HTX), đồng thời vẫn hỗ trợ nông dân canh tác tự do. Hệ thống bao gồm ứng dụng di động cho nông dân sử dụng trực tiếp tại vườn và cổng thông tin web phục vụ ban quản lý HTX, chuyên gia nông nghiệp và bộ phận vận hành. Nhờ gắn thông tin nông hộ, lô trồng và mùa vụ với nhật ký chăm sóc cùng ảnh chụp thực địa, nền tảng hình thành một hồ sơ theo dõi liên tục cho từng vườn cây và kết nối xuyên suốt từ khâu canh tác hằng ngày đến sàng lọc bệnh cây và tư vấn chuyên môn (Hình~\ref{fig:sys_overview}).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.92\linewidth,height=0.68\textheight,keepaspectratio]{images/chuong4/mo_ta_he_thong.png}
-\caption{Mô tả hệ thống CoffeeFed Care}
+\caption{Mô tả hệ thống CoffeeFed Care}\label{fig:sys_overview}
 \end{figure}
 
-Như thể hiện ở Hình 4.1, các chức năng phục vụ người dùng cuối xoay quanh tám nhóm chính:
+Như thể hiện ở Hình~\ref{fig:sys_overview}, các chức năng tương tác phục vụ người dùng cuối xoay quanh tám nhóm nghiệp vụ chính:
 
 \begin{itemize}
 
-\item \textbf{Quản lý HTX \& thành viên và Quản lý khu trồng, mùa vụ:} chuẩn hóa danh sách nông hộ, vùng trồng và chu kỳ canh tác của từng đơn vị.
+\item \textbf{Quản lý HTX \& thành viên và Quản lý khu trồng, mùa vụ:} chuẩn hóa danh sách nông hộ, vị trí ranh giới vùng trồng và chu kỳ canh tác của từng đơn vị.
 
-\item \textbf{Theo dõi nhật ký chăm sóc:} ghi nhận lịch sử tưới, bón phân, phun thuốc, tỉa cành theo từng mùa vụ.
+\item \textbf{Theo dõi nhật ký chăm sóc:} ghi nhận lịch sử tưới, bón phân, phun thuốc, tỉa cành theo từng mùa vụ để theo dõi quá trình sinh trưởng và làm cơ sở đối chiếu khi cây gặp vấn đề.
 
-\item \textbf{Kiểm tra cây \& sàng lọc AI:} tiếp nhận ảnh lá từ ứng dụng di động để nhận diện sớm bất thường và lưu lịch sử kiểm tra.
+\item \textbf{Kiểm tra cây \& sàng lọc AI:} tiếp nhận ảnh lá từ nông dân để kiểm tra nhanh các dấu hiệu bất thường về sâu bệnh, dinh dưỡng và lưu lại lịch sử kiểm tra.
 
-\item \textbf{Tư vấn \& đánh giá chuyên môn, AI Chatbot và Thư viện kiến thức:} kết nối nông dân với chuyên gia ở các ca phức tạp, đồng thời hỗ trợ tra cứu tài liệu kỹ thuật đã kiểm duyệt.
+\item \textbf{Tư vấn \& đánh giá chuyên môn, AI Chatbot và Thư viện kiến thức:} kết nối nông dân với chuyên gia nông nghiệp ở các ca phức tạp, đồng thời hỗ trợ tra cứu tài liệu kỹ thuật đã kiểm duyệt qua thư viện kiến thức và trợ lý hỏi đáp.
 
-\item \textbf{Cảnh báo thời tiết, dịch bệnh theo khu vực:} tổng hợp tình hình thời tiết và các ca bệnh ghi nhận theo tọa độ lô trồng để ban quản lý HTX khoanh vùng sớm.
+\item \textbf{Cảnh báo thời tiết, dịch bệnh theo khu vực:} tổng hợp tình hình thời tiết và các ca bệnh ghi nhận theo vị trí vườn trồng để nông dân chủ động phòng ngừa.
 
 \end{itemize}
-
-Ngoài tám nhóm chức năng tương tác trên giao diện, ở tầng vận hành kỹ thuật, nền tảng còn tích hợp cơ chế học liên kết (Federated Learning) để nhiều HTX cùng cập nhật mô hình AI theo đặc thù vùng trồng mà không cần chia sẻ ảnh gốc ra ngoài phạm vi HTX.
 
 \subsection{Tổng quan về người dùng}
 
 Hệ thống phân quyền theo từng nhóm người dùng và tác nhân hệ thống (system actor) để tách bạch thao tác nghiệp vụ, quản trị kỹ thuật và vận hành mô hình AI.
 
-\begingroup\normalsize
+\begingroup\small
 \setlength{\tabcolsep}{4.5pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}X|}
-\caption{Tổng quan các loại người dùng và tác nhân của hệ thống}\\
+\caption{Tổng quan các loại người dùng và tác nhân của hệ thống}\label{tab:actors}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Mã} & \hd \textbf{Loại người dùng / Tác nhân} & \hd \textbf{Mô tả ngắn gọn} \\ \hline
 \endfirsthead
@@ -45,7 +43,7 @@ Hệ thống phân quyền theo từng nhóm người dùng và tác nhân hệ 
 \rowcolor{headbg} \hd \textbf{Mã} & \hd \textbf{Loại người dùng / Tác nhân} & \hd \textbf{Mô tả ngắn gọn} \\ \hline
 \endhead
 US-00 & Người dùng có tài khoản & Nhóm người dùng đã có tài khoản trên hệ thống, dùng chung các thao tác xác thực, quản lý hồ sơ cá nhân và nhận thông báo. \\ \hline
-US-01 & Khách (Guest) & Người dùng chưa có tài khoản, truy cập hệ thống để đăng ký tài khoản mới hoặc đăng nhập. \\ \hline
+US-01 & Khách (Guest) & Người dùng chưa đăng nhập vào hệ thống, truy cập để đăng ký tài khoản mới, đăng nhập hoặc yêu cầu cấp lại mật khẩu. \\ \hline
 US-02 & Nông dân & Người sử dụng CoffeeFed Care trực tiếp tại nông trại: quản lý khu trồng, ghi nhật ký canh tác, gửi ảnh sàng lọc bệnh cây, trao đổi với chuyên gia và ký xác nhận đồng ý trên thiết bị. \\ \hline
 US-03 & Quản lý hợp tác xã (HTX) & Người đại diện điều hành nghiệp vụ trong phạm vi một HTX: duyệt thành viên, giám sát sản xuất liên nông trại, quản lý chuyên gia và theo dõi node biên của HTX. \\ \hline
 US-04 & Chuyên gia nông nghiệp & Người có chuyên môn cây trồng, tiếp nhận các ca cần đánh giá thêm, phản hồi cho nông dân, tái gán nhãn dữ liệu và biên tập thư viện tri thức. \\ \hline
@@ -81,7 +79,23 @@ SA-02 & Bộ định thời «system» & Tác nhân hệ thống xử lý các t
 
 \end{itemize}
 
-\noindent\textit{b) Chuyên gia nông nghiệp (US-04)}
+\noindent\textit{b) Quản lý HTX (US-03)}
+
+\begin{itemize}
+
+\item Là Quản lý HTX, tôi muốn xem, cập nhật thông tin HTX và duyệt hoặc từ chối đơn xin gia nhập của nông dân để kiểm soát danh sách thành viên.
+
+\item Là Quản lý HTX, tôi muốn theo dõi danh sách khu trồng, nhật ký canh tác, lịch sử kiểm tra cây trồng và số liệu tổng quan trên nhiều nông trại thuộc HTX.
+
+\item Là Quản lý HTX, tôi muốn quản lý đội ngũ chuyên gia của HTX (thêm, gỡ hoặc yêu cầu dùng chuyên gia của hệ thống CoffeeFed).
+
+\item Là Quản lý HTX, tôi muốn ghi danh node của HTX, xem trạng thái, sức khỏe, nhật ký hoạt động node và hủy yêu cầu đăng ký lại khóa ký khi cần.
+
+\item Là Quản lý HTX, tôi muốn gửi bản cập nhật mô hình cục bộ (Local Model Update) lên hệ thống trung tâm và áp dụng mô hình toàn cục mới về cho HTX.
+
+\end{itemize}
+
+\noindent\textit{c) Chuyên gia nông nghiệp (US-04)}
 
 \begin{itemize}
 
@@ -96,22 +110,6 @@ SA-02 & Bộ định thời «system» & Tác nhân hệ thống xử lý các t
 \item Là Chuyên gia nông nghiệp, tôi muốn tái gán nhãn dữ liệu cho các ca đã xử lý và tham gia kiểm thử mô hình toàn cục để cải thiện độ chính xác của AI.
 
 \item Là Chuyên gia nông nghiệp, tôi muốn thêm, sửa, xóa bài viết trong thư viện tri thức để giữ nguồn tài liệu chuyên môn luôn đúng và cập nhật.
-
-\end{itemize}
-
-\noindent\textit{c) Quản lý HTX (US-03)}
-
-\begin{itemize}
-
-\item Là Quản lý HTX, tôi muốn xem, cập nhật thông tin HTX và duyệt hoặc từ chối đơn xin gia nhập của nông dân để kiểm soát danh sách thành viên.
-
-\item Là Quản lý HTX, tôi muốn theo dõi danh sách khu trồng, nhật ký canh tác, lịch sử kiểm tra cây trồng và số liệu tổng quan trên nhiều nông trại thuộc HTX.
-
-\item Là Quản lý HTX, tôi muốn quản lý đội ngũ chuyên gia của HTX (thêm, gỡ hoặc yêu cầu dùng chuyên gia của hệ thống CoffeeFed).
-
-\item Là Quản lý HTX, tôi muốn ghi danh node của HTX, xem trạng thái, sức khỏe, nhật ký hoạt động node và hủy yêu cầu đăng ký lại khóa ký khi cần.
-
-\item Là Quản lý HTX, tôi muốn gửi bản cập nhật mô hình cục bộ (Local Model Update) lên hệ thống trung tâm và áp dụng mô hình toàn cục mới về cho HTX.
 
 \end{itemize}
 
@@ -160,7 +158,7 @@ SA-02 & Bộ định thời «system» & Tác nhân hệ thống xử lý các t
 \begingroup\small
 \setlength{\tabcolsep}{4pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
-\caption{Quy ước đánh giá độ ưu tiên, độ khả thi và độ khả kiểm tra}\\
+\caption{Quy ước đánh giá độ ưu tiên, độ khả thi và độ khả kiểm tra}\label{tab:fr_criteria}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{Cao} & \hd \textbf{Trung bình} & \hd \textbf{Thấp} \\ \hline
 \endfirsthead
@@ -178,7 +176,7 @@ SA-02 & Bộ định thời «system» & Tác nhân hệ thống xử lý các t
 \begingroup\small
 \setlength{\tabcolsep}{4pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{1.45cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}X|}
-\caption{Danh sách chức năng của Người dùng khách (US-01)}\\
+\caption{Danh sách chức năng của Người dùng khách (US-01)}\label{tab:fr_us01}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Module} & \hd \textbf{Tên chức năng} & \hd \textbf{Mô tả} \\ \hline
 \endfirsthead
@@ -197,7 +195,7 @@ FR-MD01-06 & MD01 & Yêu cầu cấp lại mật khẩu & Gửi yêu cầu khôi
 \begingroup\small
 \setlength{\tabcolsep}{4pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{1.45cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}X|}
-\caption{Danh sách chức năng của Nông dân (US-02)}\\
+\caption{Danh sách chức năng của Nông dân (US-02)}\label{tab:fr_us02}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Module} & \hd \textbf{Tên chức năng} & \hd \textbf{Mô tả} \\ \hline
 \endfirsthead
@@ -254,12 +252,11 @@ FR-MD04-08 & MD04 & Theo dõi tiến độ yêu cầu chuyên gia & Xem trạng 
 FR-MD04-09 & MD04 & Xem yêu cầu bổ sung thông tin & Xem nội dung chuyên gia yêu cầu cung cấp thêm cho ca đang xét. \\ \hline
 FR-MD04-10 & MD04 & Bổ sung thông tin & Gửi thêm ảnh hoặc mô tả triệu chứng theo yêu cầu của chuyên gia. \\ \hline
 FR-MD04-11 & MD04 & Xem phản hồi xử lý chuyên gia & Đọc kết luận và hướng xử lý do chuyên gia gửi lại. \\ \hline
-FR-MD04-33 & MD04 & Trao đổi trực tiếp nông dân - chuyên gia về ca (chat) & Trao đổi trực tiếp qua tin nhắn với chuyên gia phụ trách ca. \\ \hline
-FR-MD04-35 & MD04 & Tư vấn và hỏi đáp chatbot AI & Đặt câu hỏi và nhận giải đáp nhanh từ chatbot AI. \\ \hline
-FR-MD05-1 & MD05 & Truy cập thư viện tri thức & Mở kho bài viết, tài liệu kỹ thuật canh tác và phòng trừ sâu bệnh. \\ \hline
 FR-MD04-12 & MD04 & Đồng ý chia sẻ dữ liệu cho chuyên gia hệ thống & Cho phép chia sẻ dữ liệu ca bệnh ra ngoài HTX. \\ \hline
 FR-MD04-13 & MD04 & Xem nhật ký dữ liệu đã chia sẻ ra ngoài HTX & Tra cứu lịch sử chia sẻ dữ liệu của mình. \\ \hline
+FR-MD04-33 & MD04 & Trao đổi trực tiếp nông dân - chuyên gia về ca (chat) & Trao đổi trực tiếp qua tin nhắn với chuyên gia phụ trách ca. \\ \hline
 FR-MD04-34 & MD04 & Nghe đọc nội dung bằng giọng nói (Text-to-Speech) & Nghe đọc khuyến nghị và nội dung tư vấn. \\ \hline
+FR-MD04-35 & MD04 & Tư vấn và hỏi đáp chatbot AI & Đặt câu hỏi và nhận giải đáp nhanh từ chatbot AI. \\ \hline
 FR-MD05-01 & MD05 & Truy cập thư viện tri thức & Mở thư viện tri thức chung của hệ thống. \\ \hline
 FR-MD05-02 & MD05 & Tìm kiếm trên thư viện tri thức & Tìm bài viết trong thư viện theo từ khóa hoặc chủ đề. \\ \hline
 \end{xltabular}
@@ -268,7 +265,7 @@ FR-MD05-02 & MD05 & Tìm kiếm trên thư viện tri thức & Tìm bài viết 
 \begingroup\small
 \setlength{\tabcolsep}{4pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{1.45cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}X|}
-\caption{Danh sách chức năng của \noindent\textit{c) Quản lý HTX (US-03)}}\\
+\caption{Danh sách chức năng của Quản lý HTX (US-03)}\label{tab:fr_us03}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Module} & \hd \textbf{Tên chức năng} & \hd \textbf{Mô tả} \\ \hline
 \endfirsthead
@@ -296,6 +293,7 @@ FR-MD02-15 & MD02 & Cập nhật thông tin HTX & Chỉnh sửa thông tin liên
 FR-MD02-16 & MD02 & Xem danh sách thành viên & Xem toàn bộ thành viên thuộc HTX. \\ \hline
 FR-MD02-17 & MD02 & Xem chi tiết thành viên & Xem hồ sơ chi tiết của một thành viên cụ thể. \\ \hline
 FR-MD02-18 & MD02 & Cập nhật trạng thái thành viên & Chuyển trạng thái hoạt động của thành viên theo quy định HTX. \\ \hline
+FR-MD02-19 & MD02 & Đăng ký hợp tác xã & Nộp hồ sơ đăng ký tham gia nền tảng cho HTX. \\ \hline
 FR-MD02-28 & MD02 & Ghi danh node HTX & Đăng ký node biên của HTX vào hệ thống (phối hợp với Node Agent). \\ \hline
 FR-MD02-29 & MD02 & Xem trạng thái và sức khỏe node & Theo dõi tình trạng kết nối và tài nguyên của node HTX. \\ \hline
 FR-MD02-30 & MD02 & Xem nhật ký hoạt động node & Kiểm tra logs vận hành phát sinh tại node của HTX. \\ \hline
@@ -311,8 +309,6 @@ FR-MD03-10 & MD03 & Xem nhật ký canh tác & Xem lại lịch sử các hoạt
 FR-MD03-16 & MD03 & Giám sát canh tác liên nông trại & Theo dõi hoạt động sản xuất đồng thời trên nhiều nông trại thành viên. \\ \hline
 FR-MD03-17 & MD03 & Theo dõi dữ liệu tổng quan của HTX & Xem số liệu thống kê tổng hợp về diện tích, mùa vụ và chăm sóc. \\ \hline
 FR-MD04-06 & MD04 & Xem lịch sử kết quả kiểm tra & Theo dõi lịch sử các ca kiểm tra sức khỏe cây trong phạm vi HTX. \\ \hline
-FR-MD05-1 & MD05 & Truy cập thư viện tri thức & Mở kho tài liệu chuyên môn của hệ thống. \\ \hline
-FR-MD02-19 & MD02 & Đăng ký hợp tác xã & Nộp hồ sơ đăng ký tham gia nền tảng cho HTX. \\ \hline
 FR-MD04-30 & MD04 & Duyệt yêu cầu tham vấn khác cấp & Phê duyệt yêu cầu tham vấn vượt cấp của chuyên gia. \\ \hline
 FR-MD04-32 & MD04 & Chuyển ca lên cấp hệ thống & Đẩy ca vượt năng lực chuyên gia HTX lên cấp hệ thống. \\ \hline
 FR-MD04-36 & MD04 & Xem kết quả sàng lọc của thành viên & Theo dõi kết quả sàng lọc của các thành viên trong HTX. \\ \hline
@@ -328,7 +324,7 @@ FR-MD05-24 & MD05 & Duyệt yêu cầu xem ảnh phục vụ kiểm tra nhãn & 
 \begingroup\small
 \setlength{\tabcolsep}{4pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{1.45cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}X|}
-\caption{Danh sách chức năng của \noindent\textit{b) Chuyên gia nông nghiệp (US-04)}}\\
+\caption{Danh sách chức năng của Chuyên gia nông nghiệp (US-04)}\label{tab:fr_us04}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Module} & \hd \textbf{Tên chức năng} & \hd \textbf{Mô tả} \\ \hline
 \endfirsthead
@@ -356,15 +352,14 @@ FR-MD04-20 & MD04 & Tạo khuyến nghị chuyên môn & Viết nhận định v
 FR-MD04-21 & MD04 & Xác nhận hoặc điều chỉnh nhận định & Chốt lại kết quả chẩn đoán của AI (đúng hoặc sửa lại nhãn bệnh). \\ \hline
 FR-MD04-22 & MD04 & Xem lịch sử trường hợp đã xử lý & Tra cứu lại các ca đã hoàn thành trước đây. \\ \hline
 FR-MD04-23 & MD04 & Tái gán nhãn dữ liệu cho trường hợp & Sửa lại nhãn bệnh chuẩn cho dữ liệu ảnh của ca để phục vụ huấn luyện. \\ \hline
-FR-MD04-25 & MD04 & Tham vấn ý kiến chuyên gia khác & Gửi ca khó sang chuyên gia cùng cấp để xin thêm ý kiến chuyên môn. \\ \hline
-FR-MD04-31 & MD04 & Xem và trả lời yêu cầu tham vấn & Tiếp nhận và phản hồi các ca do chuyên gia khác gửi sang tham vấn. \\ \hline
-FR-MD04-33 & MD04 & Trao đổi trực tiếp nông dân - chuyên gia về ca (chat) & Nhắn tin trao đổi trực tiếp với nông dân về ca đang xử lý. \\ \hline
-FR-MD05-1 & MD05 & Truy cập thư viện tri thức & Mở kho tài liệu chuyên môn của hệ thống. \\ \hline
 FR-MD04-24 & MD04 & Nhận ca từ hàng chờ hệ thống & Nhận ca cần xử lý từ hàng chờ chung của nền tảng. \\ \hline
+FR-MD04-25 & MD04 & Tham vấn ý kiến chuyên gia khác & Gửi ca khó sang chuyên gia cùng cấp để xin thêm ý kiến chuyên môn. \\ \hline
 FR-MD04-26 & MD04 & Tham vấn trong phạm vi cấp của mình & Gửi yêu cầu tham vấn tới chuyên gia cùng cấp. \\ \hline
 FR-MD04-27 & MD04 & Tham vấn chuyên gia cụ thể & Gửi yêu cầu tham vấn tới một chuyên gia được chỉ định. \\ \hline
 FR-MD04-28 & MD04 & Chọn chuyên gia & Chọn chuyên gia sẽ nhận yêu cầu tham vấn. \\ \hline
 FR-MD04-29 & MD04 & Tham vấn chuyên gia khác cấp & Gửi yêu cầu tham vấn tới chuyên gia ở cấp khác. \\ \hline
+FR-MD04-31 & MD04 & Xem và trả lời yêu cầu tham vấn & Tiếp nhận và phản hồi các ca do chuyên gia khác gửi sang tham vấn. \\ \hline
+FR-MD04-33 & MD04 & Trao đổi trực tiếp nông dân - chuyên gia về ca (chat) & Nhắn tin trao đổi trực tiếp với nông dân về ca đang xử lý. \\ \hline
 FR-MD05-01 & MD05 & Truy cập thư viện tri thức & Mở thư viện tri thức chung của hệ thống. \\ \hline
 FR-MD05-02 & MD05 & Tìm kiếm trên thư viện tri thức & Tìm kiếm nội dung trong thư viện theo từ khóa. \\ \hline
 FR-MD05-03 & MD05 & Thêm nội dung chuyên môn & Tạo mới bài viết, hướng dẫn kỹ thuật đưa vào kho tri thức. \\ \hline
@@ -377,7 +372,7 @@ FR-MD05-18 & MD05 & Kiểm thử mô hình toàn cục & Chạy thử và đánh
 \begingroup\small
 \setlength{\tabcolsep}{4pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{1.45cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}X|}
-\caption{Danh sách chức năng của \noindent\textit{d) Quản lý vận hành nghiệp vụ (US-05)}}\\
+\caption{Danh sách chức năng của Quản lý vận hành nghiệp vụ (US-05)}\label{tab:fr_us05}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Module} & \hd \textbf{Tên chức năng} & \hd \textbf{Mô tả} \\ \hline
 \endfirsthead
@@ -412,7 +407,7 @@ FR-MD02-33 & MD02 & Xem danh sách node toàn hệ thống & Theo dõi danh sác
 \begingroup\small
 \setlength{\tabcolsep}{4pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{1.45cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}X|}
-\caption{Danh sách chức năng của \noindent\textit{e) Quản trị hệ thống (US-06)}}\\
+\caption{Danh sách chức năng của Quản trị hệ thống (US-06)}\label{tab:fr_us06}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Module} & \hd \textbf{Tên chức năng} & \hd \textbf{Mô tả} \\ \hline
 \endfirsthead
@@ -452,7 +447,7 @@ FR-MD02-33 & MD02 & Xem danh sách node toàn hệ thống & Quản lý danh sá
 \begingroup\small
 \setlength{\tabcolsep}{4pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{1.45cm}|>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}X|}
-\caption{Danh sách chức năng của \noindent\textit{f) Kỹ sư AI (US-07)}}\\
+\caption{Danh sách chức năng của Kỹ sư AI (US-07)}\label{tab:fr_us07}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Module} & \hd \textbf{Tên chức năng} & \hd \textbf{Mô tả} \\ \hline
 \endfirsthead
@@ -490,22 +485,22 @@ FR-MD05-23 & MD05 & Yêu cầu xem ảnh phục vụ kiểm tra nhãn & Gửi y�
 
 \subsubsection{Phân công chức năng theo module}
 
-\begingroup\footnotesize
+\begingroup\small
 \setlength{\tabcolsep}{2.5pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{1.85cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.25cm}|>{\centering\arraybackslash}p{1.25cm}|}
-\caption{Chức năng Module 1 - Tài khoản và hồ sơ người dùng}\\
+\caption{Chức năng Module 1 -- Tài khoản và hồ sơ người dùng}\label{tab:fr_md01}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Tên chức năng} & \hd \textbf{Actor chính} & \hd \textbf{Mô tả} & \hd \textbf{Độ ưu tiên} & \hd \textbf{Độ khả thi} & \hd \textbf{Độ khả kiểm tra} \\ \hline
 \endfirsthead
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Tên chức năng} & \hd \textbf{Actor chính} & \hd \textbf{Mô tả} & \hd \textbf{Độ ưu tiên} & \hd \textbf{Độ khả thi} & \hd \textbf{Độ khả kiểm tra} \\ \hline
 \endhead
-FR-MD01-01 & Đăng nhập hệ thống & Người dùng có tài khoản & Luồng đăng nhập tổng quát, điều hướng sang đăng nhập mật khẩu hoặc Google. & Cao & Cao & Cao \\ \hline
+FR-MD01-01 & Đăng nhập hệ thống & Khách, Người dùng có tài khoản & Luồng đăng nhập tổng quát, điều hướng sang đăng nhập mật khẩu hoặc Google. & Cao & Cao & Cao \\ \hline
 FR-MD01-02 & Đăng ký tài khoản & Khách & Tạo tài khoản mới kèm thông tin cơ bản và bước xác minh OTP. & Cao & Cao & Cao \\ \hline
 FR-MD01-03 & Đăng nhập bằng tài khoản và mật khẩu & Khách, Người dùng có tài khoản & Xác thực bằng tên đăng nhập và mật khẩu đã đăng ký. & Cao & Cao & Cao \\ \hline
 FR-MD01-04 & Đăng nhập bằng tài khoản Google & Khách, Người dùng có tài khoản & Xác thực qua Google OAuth; lần đầu đăng nhập phải xác minh số điện thoại bằng OTP. & Trung bình & Trung bình & Cao \\ \hline
 FR-MD01-05 & Xác minh số điện thoại bằng OTP & Khách, Người dùng có tài khoản & Xác thực số điện thoại qua mã OTP khi đăng ký, quên mật khẩu hoặc đăng nhập Google lần đầu. & Cao & Cao & Cao \\ \hline
-FR-MD01-06 & Yêu cầu cấp lại mật khẩu & Người dùng có tài khoản & Đặt lại mật khẩu khi quên thông qua xác minh OTP. & Cao & Trung bình & Cao \\ \hline
+FR-MD01-06 & Yêu cầu cấp lại mật khẩu & Khách, Người dùng có tài khoản & Đặt lại mật khẩu khi quên thông qua xác minh OTP. & Cao & Trung bình & Cao \\ \hline
 FR-MD01-07 & Đăng xuất khỏi hệ thống & Người dùng có tài khoản & Kết thúc phiên đăng nhập hiện tại. & Cao & Cao & Cao \\ \hline
 FR-MD01-08 & Xem thông tin cá nhân & Người dùng có tài khoản & Hiển thị thông tin hồ sơ hiện tại của tài khoản. & Trung bình & Cao & Cao \\ \hline
 FR-MD01-09 & Cập nhật thông tin cá nhân & Người dùng có tài khoản & Chỉnh sửa thông tin cá nhân lưu trong hệ thống. & Trung bình & Cao & Cao \\ \hline
@@ -517,8 +512,8 @@ FR-MD01-14 & Ký xác nhận bằng khóa trên thiết bị & Nông dân & Dùn
 FR-MD01-15 & Đăng ký lại khóa ký đồng ý & Nông dân, Node Agent, Bộ định thời & Yêu cầu cấp lại khóa ký khi đổi thiết bị, có kiểm soát thời gian chờ. & Trung bình & Trung bình & Cao \\ \hline
 FR-MD01-16 & Hủy yêu cầu đăng ký lại khóa & Nông dân, Quản lý HTX & Hủy yêu cầu cấp lại khóa đang ở trạng thái chờ. & Trung bình & Cao & Cao \\ \hline
 FR-MD01-17 & Tạo mới tài khoản người dùng & Quản trị hệ thống & Tạo tài khoản trực tiếp cho người dùng mới và gán vai trò ban đầu. & Cao & Cao & Cao \\ \hline
-FR-MD01-18 & Xem danh sách người dùng & Quản trị hệ thống, Quản lý vận hành & Xem toàn bộ danh sách tài khoản trong hệ thống. & Cao & Cao & Cao \\ \hline
-FR-MD01-19 & Xem chi tiết tài khoản & Quản trị hệ thống, Quản lý vận hành & Xem đầy đủ hồ sơ, vai trò và trạng thái của một tài khoản. & Trung bình & Cao & Cao \\ \hline
+FR-MD01-18 & Xem danh sách người dùng & Quản trị hệ thống, Quản lý vận hành nghiệp vụ & Xem toàn bộ danh sách tài khoản trong hệ thống. & Cao & Cao & Cao \\ \hline
+FR-MD01-19 & Xem chi tiết tài khoản & Quản trị hệ thống, Quản lý vận hành nghiệp vụ & Xem đầy đủ hồ sơ, vai trò và trạng thái của một tài khoản. & Trung bình & Cao & Cao \\ \hline
 FR-MD01-20 & Thiết lập vai trò & Quản trị hệ thống & Gán hoặc thay đổi vai trò phân quyền cho tài khoản. & Cao & Cao & Cao \\ \hline
 FR-MD01-21 & Khóa / Mở tài khoản đã có & Quản trị hệ thống & Chuyển trạng thái khóa hoặc mở khóa truy cập của tài khoản. & Cao & Cao & Cao \\ \hline
 FR-MD01-22 & Đặt lại mật khẩu & Quản trị hệ thống & Cấp lại mật khẩu cho người dùng khi có yêu cầu kỹ thuật. & Cao & Cao & Cao \\ \hline
@@ -530,10 +525,10 @@ FR-MD01-27 & Thực hiện sao lưu và khôi phục hệ thống & Quản trị
 \end{xltabular}
 \endgroup
 
-\begingroup\footnotesize
+\begingroup\small
 \setlength{\tabcolsep}{2.5pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{1.85cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.25cm}|>{\centering\arraybackslash}p{1.25cm}|}
-\caption{Chức năng Module 2 - Quản lý hợp tác xã và thành viên}\\
+\caption{Chức năng Module 2 -- Quản lý hợp tác xã và thành viên}\label{tab:fr_md02}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Tên chức năng} & \hd \textbf{Actor chính} & \hd \textbf{Mô tả} & \hd \textbf{Độ ưu tiên} & \hd \textbf{Độ khả thi} & \hd \textbf{Độ khả kiểm tra} \\ \hline
 \endfirsthead
@@ -559,20 +554,20 @@ FR-MD02-16 & Xem danh sách thành viên & Quản lý HTX & Xem toàn bộ thàn
 FR-MD02-17 & Xem chi tiết thành viên & Quản lý HTX & Xem thông tin chi tiết của một thành viên cụ thể. & Trung bình & Cao & Cao \\ \hline
 FR-MD02-18 & Cập nhật trạng thái thành viên & Quản lý HTX & Điều chỉnh trạng thái thành viên theo tình hình thực tế. & Cao & Cao & Cao \\ \hline
 FR-MD02-19 & Đăng ký hợp tác xã & Quản lý HTX & Nộp hồ sơ đăng ký tham gia nền tảng cho HTX, có thể khai báo chuyên gia ban đầu. & Cao & Cao & Cao \\ \hline
-FR-MD02-20 & Xem danh sách hồ sơ đăng ký HTX & Quản lý vận hành & Xem các hồ sơ đăng ký tham gia nền tảng của các HTX. & Cao & Cao & Cao \\ \hline
-FR-MD02-21 & Xem chi tiết hồ sơ đăng ký HTX & Quản lý vận hành & Kiểm tra thông tin và tài liệu đính kèm trong hồ sơ đăng ký HTX. & Cao & Trung bình & Cao \\ \hline
-FR-MD02-22 & Phê duyệt hồ sơ đăng ký & Quản lý vận hành & Duyệt hồ sơ hợp lệ, kích hoạt HTX và mở quy trình ghi danh node. & Cao & Cao & Cao \\ \hline
-FR-MD02-23 & Từ chối hồ sơ đăng ký & Quản lý vận hành & Từ chối hồ sơ đăng ký HTX không đạt điều kiện. & Cao & Cao & Cao \\ \hline
-FR-MD02-24 & Xem danh sách HTX & Quản lý vận hành & Xem các HTX đang hoạt động hoặc tạm ngưng trên hệ thống. & Cao & Cao & Cao \\ \hline
-FR-MD02-25 & Xem chi tiết HTX & Quản lý vận hành & Xem thông tin cơ bản và trạng thái của một HTX. & Cao & Cao & Cao \\ \hline
-FR-MD02-26 & Xem chi tiết hoạt động HTX & Quản lý vận hành & Theo dõi dữ liệu vận hành của một HTX cụ thể. & Trung bình & Trung bình & Cao \\ \hline
-FR-MD02-27 & Kích hoạt / Tạm ngưng HTX & Quản lý vận hành & Bật hoặc tạm dừng quyền hoạt động của HTX trên nền tảng. & Cao & Cao & Cao \\ \hline
+FR-MD02-20 & Xem danh sách hồ sơ đăng ký HTX & Quản lý vận hành nghiệp vụ & Xem các hồ sơ đăng ký tham gia nền tảng của các HTX. & Cao & Cao & Cao \\ \hline
+FR-MD02-21 & Xem chi tiết hồ sơ đăng ký HTX & Quản lý vận hành nghiệp vụ & Kiểm tra thông tin và tài liệu đính kèm trong hồ sơ đăng ký HTX. & Cao & Trung bình & Cao \\ \hline
+FR-MD02-22 & Phê duyệt hồ sơ đăng ký & Quản lý vận hành nghiệp vụ & Duyệt hồ sơ hợp lệ, kích hoạt HTX và mở quy trình ghi danh node. & Cao & Cao & Cao \\ \hline
+FR-MD02-23 & Từ chối hồ sơ đăng ký & Quản lý vận hành nghiệp vụ & Từ chối hồ sơ đăng ký HTX không đạt điều kiện. & Cao & Cao & Cao \\ \hline
+FR-MD02-24 & Xem danh sách HTX & Quản lý vận hành nghiệp vụ & Xem các HTX đang hoạt động hoặc tạm ngưng trên hệ thống. & Cao & Cao & Cao \\ \hline
+FR-MD02-25 & Xem chi tiết HTX & Quản lý vận hành nghiệp vụ & Xem thông tin cơ bản và trạng thái của một HTX. & Cao & Cao & Cao \\ \hline
+FR-MD02-26 & Xem chi tiết hoạt động HTX & Quản lý vận hành nghiệp vụ & Theo dõi dữ liệu vận hành của một HTX cụ thể. & Trung bình & Trung bình & Cao \\ \hline
+FR-MD02-27 & Kích hoạt / Tạm ngưng HTX & Quản lý vận hành nghiệp vụ & Bật hoặc tạm dừng quyền hoạt động của HTX trên nền tảng. & Cao & Cao & Cao \\ \hline
 FR-MD02-28 & Ghi danh node HTX & Quản lý HTX, Node Agent & Đăng ký node biên của HTX vào hệ thống sau khi HTX được duyệt. & Cao & Trung bình & Cao \\ \hline
 FR-MD02-29 & Xem trạng thái và sức khỏe node & Quản lý HTX, Quản trị hệ thống & Theo dõi tình trạng kết nối, tài nguyên và hoạt động của node. & Cao & Trung bình & Cao \\ \hline
 FR-MD02-30 & Xem nhật ký hoạt động node & Quản lý HTX, Quản trị hệ thống & Đọc logs vận hành chi tiết từ node. & Trung bình & Cao & Cao \\ \hline
 FR-MD02-31 & Duyệt bản cập nhật phần mềm node & Quản lý HTX, Quản trị hệ thống, Node Agent & Phê duyệt cài đặt phiên bản phần mềm mới cho node biên. & Trung bình & Trung bình & Cao \\ \hline
 FR-MD02-32 & Thu hồi / cấp lại chứng chỉ node & Quản trị hệ thống & Thu hồi chứng chỉ cũ hoặc cấp lại chứng chỉ xác thực cho node. & Cao & Trung bình & Cao \\ \hline
-FR-MD02-33 & Xem danh sách node toàn hệ thống & Quản lý vận hành, Quản trị hệ thống & Xem tổng hợp các node đang kết nối trên toàn nền tảng. & Cao & Cao & Cao \\ \hline
+FR-MD02-33 & Xem danh sách node toàn hệ thống & Quản lý vận hành nghiệp vụ, Quản trị hệ thống & Xem tổng hợp các node đang kết nối trên toàn nền tảng. & Cao & Cao & Cao \\ \hline
 FR-MD02-34 & Khai báo chuyên gia ban đầu khi đăng ký HTX & Quản lý HTX & Khai báo thông tin chuyên gia phụ trách ngay khi đăng ký HTX. & Trung bình & Cao & Cao \\ \hline
 FR-MD02-35 & Xem danh sách chuyên gia của HTX & Quản lý HTX & Xem danh sách chuyên gia đang hỗ trợ HTX. & Trung bình & Cao & Cao \\ \hline
 FR-MD02-36 & Thêm chuyên gia cho HTX & Quản lý HTX & Gắn thêm chuyên gia nông nghiệp vào danh sách hỗ trợ HTX. & Trung bình & Cao & Cao \\ \hline
@@ -581,10 +576,10 @@ FR-MD02-38 & Yêu cầu dùng chuyên gia hệ thống CoffeeFed & Quản lý HT
 \end{xltabular}
 \endgroup
 
-\begingroup\footnotesize
+\begingroup\small
 \setlength{\tabcolsep}{2.5pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{1.85cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.25cm}|>{\centering\arraybackslash}p{1.25cm}|}
-\caption{Chức năng Module 3 - Quản lý canh tác và sản xuất}\\
+\caption{Chức năng Module 3 -- Quản lý canh tác và sản xuất}\label{tab:fr_md03}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Tên chức năng} & \hd \textbf{Actor chính} & \hd \textbf{Mô tả} & \hd \textbf{Độ ưu tiên} & \hd \textbf{Độ khả thi} & \hd \textbf{Độ khả kiểm tra} \\ \hline
 \endfirsthead
@@ -611,10 +606,10 @@ FR-MD03-17 & Theo dõi dữ liệu tổng quan của HTX & Quản lý HTX & Xem 
 \end{xltabular}
 \endgroup
 
-\begingroup\footnotesize
+\begingroup\small
 \setlength{\tabcolsep}{2.5pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{1.85cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.25cm}|>{\centering\arraybackslash}p{1.25cm}|}
-\caption{Chức năng Module 4 - Sàng lọc sức khỏe và tư vấn chuyên gia}\\
+\caption{Chức năng Module 4 -- Sàng lọc sức khỏe và tư vấn chuyên gia}\label{tab:fr_md04}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Tên chức năng} & \hd \textbf{Actor chính} & \hd \textbf{Mô tả} & \hd \textbf{Độ ưu tiên} & \hd \textbf{Độ khả thi} & \hd \textbf{Độ khả kiểm tra} \\ \hline
 \endfirsthead
@@ -644,7 +639,7 @@ FR-MD04-20 & Tạo khuyến nghị chuyên môn & Chuyên gia nông nghiệp & V
 FR-MD04-21 & Xác nhận hoặc điều chỉnh nhận định & Chuyên gia nông nghiệp & Chấp nhận kết luận của AI hoặc sửa lại nhận định bệnh trước khi khuyến nghị. & Cao & Trung bình & Cao \\ \hline
 FR-MD04-22 & Xem lịch sử trường hợp đã xử lý & Chuyên gia nông nghiệp & Tra cứu lại các ca chuyên gia đã hoàn thành trước đây. & Trung bình & Cao & Cao \\ \hline
 FR-MD04-23 & Tái gán nhãn dữ liệu cho trường hợp & Chuyên gia nông nghiệp & Gán lại nhãn bệnh chuẩn cho dữ liệu ảnh của ca để phục vụ huấn luyện lại. & Trung bình & Trung bình & Trung bình \\ \hline
-FR-MD04-24 & Nhận ca từ hàng chờ hệ thống & Chuyên gia hệ thống & Nhận ca cần xử lý từ hàng chờ chung của nền tảng. & Cao & Trung bình & Cao \\ \hline
+FR-MD04-24 & Nhận ca từ hàng chờ hệ thống & Chuyên gia nông nghiệp & Nhận ca cần xử lý từ hàng chờ chung của nền tảng. & Cao & Trung bình & Cao \\ \hline
 FR-MD04-25 & Tham vấn ý kiến chuyên gia khác & Chuyên gia nông nghiệp & Chuyển hoặc chia sẻ ca phức tạp để hỏi ý kiến chuyên gia đồng cấp. & Thấp & Thấp & Thấp \\ \hline
 FR-MD04-26 & Tham vấn trong phạm vi cấp của mình & Chuyên gia nông nghiệp & Gửi yêu cầu tham vấn tới các chuyên gia cùng cấp. & Trung bình & Cao & Cao \\ \hline
 FR-MD04-27 & Tham vấn chuyên gia cụ thể & Chuyên gia nông nghiệp & Gửi yêu cầu tham vấn tới một chuyên gia được chỉ định. & Trung bình & Cao & Cao \\ \hline
@@ -660,17 +655,16 @@ FR-MD04-36 & Xem kết quả sàng lọc của thành viên & Quản lý HTX & T
 \end{xltabular}
 \endgroup
 
-\begingroup\footnotesize
+\begingroup\small
 \setlength{\tabcolsep}{2.5pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{1.85cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.25cm}|>{\centering\arraybackslash}p{1.25cm}|}
-\caption{Chức năng Module 5 - Tri thức hệ thống và model AI}\\
+\caption{Chức năng Module 5 -- Tri thức hệ thống và mô hình AI}\label{tab:fr_md05}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Tên chức năng} & \hd \textbf{Actor chính} & \hd \textbf{Mô tả} & \hd \textbf{Độ ưu tiên} & \hd \textbf{Độ khả thi} & \hd \textbf{Độ khả kiểm tra} \\ \hline
 \endfirsthead
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Tên chức năng} & \hd \textbf{Actor chính} & \hd \textbf{Mô tả} & \hd \textbf{Độ ưu tiên} & \hd \textbf{Độ khả thi} & \hd \textbf{Độ khả kiểm tra} \\ \hline
 \endhead
-FR-MD05-1 & Truy cập thư viện tri thức & Nông dân, Quản lý HTX, Chuyên gia nông nghiệp & Mở kho tài liệu kỹ thuật về cây trồng, sâu bệnh và quy trình chăm sóc. & Trung bình & Cao & Cao \\ \hline
 FR-MD05-01 & Truy cập thư viện tri thức & Nông dân, Quản lý HTX, Chuyên gia nông nghiệp & Mở thư viện tri thức chung của hệ thống; là điểm vào cho tìm kiếm và biên tập nội dung. & Cao & Cao & Cao \\ \hline
 FR-MD05-02 & Tìm kiếm trên thư viện tri thức & Nông dân, Quản lý HTX, Chuyên gia nông nghiệp & Tìm bài viết trong thư viện theo từ khóa hoặc chủ đề. & Trung bình & Cao & Cao \\ \hline
 FR-MD05-03 & Thêm nội dung chuyên môn & Chuyên gia nông nghiệp & Đăng tải bài viết, tài liệu kỹ thuật mới vào thư viện. & Trung bình & Cao & Cao \\ \hline
@@ -704,7 +698,7 @@ FR-MD05-24 & Duyệt yêu cầu xem ảnh phục vụ kiểm tra nhãn & Quản 
 
 \begin{itemize}
 
-\item Hệ thống phải phản hồi nhanh đối với các thao tác nghiệp vụ thông thường (xem danh sách, xem chi tiết, lưu dữ liệu chăm sóc,..)\\ \textit{Thang đo:} 95\% request thông thường có thời gian phản hồi $\le$ 2 giây trong điều kiện bình thường.
+\item Hệ thống phải phản hồi nhanh đối với các thao tác nghiệp vụ thông thường (xem danh sách, xem chi tiết, lưu dữ liệu chăm sóc...)\\ \textit{Thang đo:} 95\% request thông thường có thời gian phản hồi $\le$ 2 giây trong điều kiện bình thường.
 
 \item Việc gửi ảnh và nhận kết quả sàng lọc không quá lâu.\\ \textit{Thang đo:} 95\% yêu cầu sàng lọc AI hoàn thành trong $\le$ 10 giây, không tính thời gian truyền ảnh từ thiết bị người dùng.
 
@@ -728,7 +722,7 @@ FR-MD05-24 & Duyệt yêu cầu xem ảnh phục vụ kiểm tra nhãn & Quản 
 
 \begin{itemize}
 
-\item Hệ thống phải duy trì hoạt động ổn định trong quá trình sử dụng và hạn chế các lỗi làm gián đoạn nghiệp vụ.\\ \textit{Thang đo:} Tỷ lệ yêu cầu nghiệp vụ thất bại do lỗi hệ thống phải < 1\% trong các bài kiểm thử tải và kiểm thử vận hành.
+\item Hệ thống phải duy trì hoạt động ổn định trong quá trình sử dụng và hạn chế các lỗi làm gián đoạn nghiệp vụ.\\ \textit{Thang đo:} Tỷ lệ yêu cầu nghiệp vụ thất bại do lỗi hệ thống phải $< 1\%$ trong các bài kiểm thử tải và kiểm thử vận hành.
 
 \item Dữ liệu đã được hệ thống xác nhận lưu thành công phải được duy trì đầy đủ và nhất quán.\\ \textit{Thang đo:} 100\% giao dịch đã commit phải bảo đảm tính toàn vẹn dữ liệu và không phát sinh bản ghi trùng do lỗi xử lý của hệ thống.
 
@@ -744,7 +738,7 @@ FR-MD05-24 & Duyệt yêu cầu xem ảnh phục vụ kiểm tra nhãn & Quản 
 
 \item Dữ liệu truyền giữa người dùng, HTX và hệ thống trung tâm phải được bảo vệ trong quá trình truyền tải.\\ \textit{Thang đo:} 100\% kết nối qua mạng của hệ thống phải sử dụng HTTPS với TLS 1.2 trở lên.
 
-\item Thông tin xác thực của người dùng phải được lưu trữ an toàn.\\ \textit{Thang đo:} 100\% mật khẩu phải được lưu dưới dạng giá trị băm bằng thuật toán phù hợp như BCrypt hoặc Argon2
+\item Thông tin xác thực của người dùng phải được lưu trữ an toàn.\\ \textit{Thang đo:} 100\% mật khẩu phải được lưu dưới dạng giá trị băm bằng thuật toán phù hợp như BCrypt hoặc Argon2.
 
 \end{itemize}
 
@@ -784,27 +778,27 @@ FR-MD05-24 & Duyệt yêu cầu xem ảnh phục vụ kiểm tra nhãn & Quản 
 
 \item Các bản sao lưu phải được kiểm chứng để bảo đảm thực sự có thể sử dụng khi cần.\\ \textit{Thang đo:} 100\% bản sao lưu được chọn để kiểm thử phục hồi phải restore thành công.
 
-\item Khi phiên bản model mới gặp vấn đề, hệ thống phải có khả năng quay lại phiên bản trước mà không làm mất lịch sử model.\\ \textit{Thang đo:} Việc rollback về phiên bản model trước phải hoàn thành trong $\le$ 15 phút và bảo toàn đầy đủ lịch sử phiên bản.
+\item Khi phiên bản mô hình mới gặp vấn đề, hệ thống phải có khả năng quay lại phiên bản trước mà không làm mất lịch sử mô hình.\\ \textit{Thang đo:} Việc rollback về phiên bản mô hình trước phải hoàn thành trong $\le$ 15 phút và bảo toàn đầy đủ lịch sử phiên bản.
 
 \end{itemize}
 
 \begingroup\small
 \setlength{\tabcolsep}{3.5pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.6cm}|>{\centering\arraybackslash}p{1.7cm}|}
-\caption{Tổng hợp yêu cầu phi chức năng}\\
+\caption{Tổng hợp yêu cầu phi chức năng}\label{tab:nfr_summary}\\
 \hline
-\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{Mô tả} & \hd \textbf{Ưu tiên (Priority)} & \hd \textbf{Khả thi (Doable)} & \hd \textbf{Có thể kiểm thử (Testable)} \\ \hline
+\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{Mô tả} & \hd \textbf{Độ ưu tiên (Priority)} & \hd \textbf{Độ khả thi (Feasibility)} & \hd \textbf{Độ khả kiểm tra (Testability)} \\ \hline
 \endfirsthead
 \hline
-\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{Mô tả} & \hd \textbf{Ưu tiên (Priority)} & \hd \textbf{Khả thi (Doable)} & \hd \textbf{Có thể kiểm thử (Testable)} \\ \hline
+\rowcolor{headbg} \hd \textbf{Tiêu chí} & \hd \textbf{Mô tả} & \hd \textbf{Độ ưu tiên (Priority)} & \hd \textbf{Độ khả thi (Feasibility)} & \hd \textbf{Độ khả kiểm tra (Testability)} \\ \hline
 \endhead
 Hiệu suất & 95\% request nghiệp vụ thông thường phản hồi $\le$ 2 giây; 95\% yêu cầu sàng lọc AI hoàn thành $\le$ 10 giây; tác vụ FL được xử lý bất đồng bộ. & Cao & Trung bình & Cao \\ \hline
 Khả năng mở rộng & Hỗ trợ tối thiểu 100 người dùng đồng thời; một đợt FL có thể quản lý khoảng 20 HTX; khi tải hoặc dữ liệu tăng, hiệu suất suy giảm có kiểm soát. & Trung bình & Trung bình & Trung bình \\ \hline
-Độ tin cậy & Tỷ lệ request lỗi do hệ thống < 1\%; dữ liệu đã commit phải được bảo toàn; các trạng thái quan trọng của quá trình FL phải được ghi log để truy vết. & Cao & Cao & Cao \\ \hline
-Bảo mật & Kiểm soát truy cập theo vai trò và HTX; mật khẩu được băm; dữ liệu truyền qua HTTPS/TLS; ngăn truy cập trái phép giữa các HTX & Cao & Trung bình & Trung bình \\ \hline
+Độ tin cậy & Tỷ lệ request lỗi do hệ thống $< 1\%$; dữ liệu đã commit phải được bảo toàn; các trạng thái quan trọng của quá trình FL phải được ghi log để truy vết. & Cao & Cao & Cao \\ \hline
+Bảo mật & Kiểm soát truy cập theo vai trò và HTX; mật khẩu được băm; dữ liệu truyền qua HTTPS/TLS; ngăn truy cập trái phép giữa các HTX. & Cao & Trung bình & Trung bình \\ \hline
 Khả năng sử dụng & Tối thiểu 90\% người thử nghiệm hoàn thành tác vụ chính; luồng tạo kiểm tra và gửi ảnh hoàn thành trong $\le$ 3 phút. & Cao & Cao & Trung bình \\ \hline
 Khả năng bảo trì & Business logic có test coverage mục tiêu $\ge$ 70\%; các luồng chính có regression test; API chính được tài liệu hóa và hệ thống được tổ chức theo module rõ ràng. & Trung bình & Cao & Cao \\ \hline
-Khả năng phục hồi & Sao lưu dữ liệu định kỳ; mục tiêu RPO $\le$ 24 giờ, RTO $\le$ 4 giờ; hỗ trợ restore dữ liệu và rollback model khi phiên bản mới gặp vấn đề & Trung bình & Trung bình & Trung bình \\ \hline
+Khả năng phục hồi & Sao lưu dữ liệu định kỳ; mục tiêu RPO $\le$ 24 giờ, RTO $\le$ 4 giờ; hỗ trợ restore dữ liệu và rollback mô hình khi phiên bản mới gặp vấn đề. & Trung bình & Trung bình & Trung bình \\ \hline
 \end{xltabular}
 \endgroup
 
@@ -817,7 +811,7 @@ Khả năng phục hồi & Sao lưu dữ liệu định kỳ; mục tiêu RPO $\
 \begingroup\small
 \setlength{\tabcolsep}{4.5pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}X|}
-\caption{Tổng hợp dữ liệu thu thập theo từng nhóm người dùng}\\
+\caption{Tổng hợp dữ liệu thu thập theo từng nhóm người dùng}\label{tab:data_req}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Nhóm người dùng} & \hd \textbf{Nhóm dữ liệu} & \hd \textbf{Thông tin cụ thể cần thu thập} \\ \hline
 \endfirsthead
@@ -829,7 +823,7 @@ Nông dân \newline (US-02) & Canh tác \& HTX & Đơn, hồ sơ xin gia nhập 
 Nông dân \newline (US-02) & Sàng lọc \& tư vấn & Ảnh lá cây, thời điểm chụp, ghi chú triệu chứng, ảnh/thông tin bổ sung gửi chuyên gia, nội dung trao đổi tư vấn và câu hỏi gửi Chatbot AI. \\ \hline
 Quản lý HTX \newline (US-03) & Quản lý HTX & Hồ sơ pháp lý và liên hệ của HTX (tên, mã số đăng ký, địa chỉ, logo); quyết định duyệt hoặc từ chối nông dân, trạng thái thành viên và danh sách chuyên gia phụ trách HTX. \\ \hline
 Chuyên gia nông nghiệp \newline (US-04) & Chuyên môn \& xử lý ca & Đơn vị công tác, trình độ, chứng chỉ hành nghề, lĩnh vực chuyên sâu; kết luận bệnh và dinh dưỡng, mức độ nghiêm trọng, khuyến nghị xử lý, nhãn hiệu chỉnh, trao đổi tham vấn và bài viết thư viện tri thức. \\ \hline
-Quản lý vận hành \newline (US-05) & Thẩm định HTX & Kết quả phê duyệt hoặc từ chối hồ sơ đăng ký HTX (kèm lý do) và trạng thái hoạt động của từng HTX. \\ \hline
+Quản lý vận hành nghiệp vụ \newline (US-05) & Thẩm định HTX & Kết quả phê duyệt hoặc từ chối hồ sơ đăng ký HTX (kèm lý do) và trạng thái hoạt động của từng HTX. \\ \hline
 Quản trị hệ thống \newline (US-06) & Quản trị chung & Thông tin tạo tài khoản, phân quyền vai trò, trạng thái khóa/mở tài khoản và các cấu hình vận hành hệ thống. \\ \hline
 Kỹ sư AI \newline (US-07) & Quản lý mô hình & Danh mục nhãn bệnh, đánh giá kết quả kiểm thử và quyết định phát hành phiên bản mô hình AI. \\ \hline
 \end{xltabular}

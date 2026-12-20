@@ -13,7 +13,7 @@ Các công trình được đánh giá thống nhất trên tám tiêu chí ph�
 \item \textbf{Thiết kế thực nghiệm và phương pháp chia dữ liệu:} Xem xét tính chặt chẽ trong phân tách tập huấn luyện, kiểm định và kiểm thử nhằm kiểm soát rủi ro rò rỉ dữ liệu (data leakage) và đánh giá năng lực khái quát hóa.
 \item \textbf{Quy mô nguồn dữ liệu (silos):} Phân biệt nghiên cứu sử dụng tập dữ liệu tập trung tại một nguồn đơn lẻ với bối cảnh đa tổ chức, đa vùng trồng phân tán.
 \item \textbf{Kiến trúc mô hình và thuật toán:} Đối sánh họ mô hình học sâu (CNN gọn nhẹ, Vision Transformer, họ YOLO) và các chiến lược tối ưu hóa, tổng hợp trong học liên kết (FedAvg, FedProx, SCAFFOLD, tỉa thưa mô hình).
-\item \textbf{Thước đo đánh giá và kết quả chính:} Tổng hợp các chỉ số định lượng phản ánh hiệu năng dự đoán và chi phí tính toán (Accuracy, Macro-F1, mAP@0.5, RMSE, độ trễ suy luận, băng thông truyền thông).
+\item \textbf{Thước đo đánh giá và kết quả chính:} Tổng hợp các chỉ số định lượng phản ánh hiệu năng dự đoán và chi phí tính toán (Accuracy, Macro-F1, mAP@0,5, RMSE, độ trễ suy luận, băng thông truyền thông).
 \item \textbf{Xử lý dị biệt nguồn (Non-IID và trôi dạt miền):} Đánh giá cơ chế ứng phó với sự lệch phân bố nhãn, khác biệt thiết bị chụp, giống cây và điều kiện sinh thái giữa các đơn vị canh tác.
 \item \textbf{Bảo mật và quyền kiểm soát dữ liệu:} Xem xét mức độ bảo toàn ảnh gốc tại đơn vị sở hữu và khả năng đáp ứng yêu cầu quản trị dữ liệu giữa các nông trại, hợp tác xã.
 \item \textbf{Giới hạn cốt lõi:} Ghi nhận các hạn chế về dữ liệu, phương pháp hoặc phạm vi triển khai thực tế của từng công trình.
@@ -21,35 +21,35 @@ Các công trình được đánh giá thống nhất trên tám tiêu chí ph�
 
 \subsection{So sánh về bài toán, dữ liệu và thuật toán}
 
-Bảng 3.1 tổng hợp bốn tiêu chí đầu tiên nhằm đối chiếu đặc điểm tập dữ liệu, phương pháp tổ chức thực nghiệm và lựa chọn thuật toán của sáu công trình khảo sát.
+Bảng~\ref{tab:rel_work_1} tổng hợp bốn tiêu chí đầu tiên nhằm đối chiếu đặc điểm tập dữ liệu, phương pháp tổ chức thực nghiệm và lựa chọn thuật toán của sáu công trình khảo sát.
 
 \begingroup\small
 \setlength{\tabcolsep}{3.5pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}X|}
-\caption{So sánh các công trình liên quan về bài toán, dữ liệu và thuật toán}\\
+\caption{So sánh các công trình liên quan về bài toán, dữ liệu và thuật toán}\label{tab:rel_work_1}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Công trình} & \hd \textbf{Cây trồng \& dữ liệu} & \hd \textbf{Chia dữ liệu} & \hd \textbf{Số nguồn (silos)} & \hd \textbf{Kiến trúc \& thuật toán} \\ \hline
 \endfirsthead
 \hline
 \rowcolor{headbg} \hd \textbf{Công trình} & \hd \textbf{Cây trồng \& dữ liệu} & \hd \textbf{Chia dữ liệu} & \hd \textbf{Số nguồn (silos)} & \hd \textbf{Kiến trúc \& thuật toán} \\ \hline
 \endhead
-RoCoLe (2019) \cite{ref1} & Robusta (Ecuador); 1.560 ảnh lá thực địa, 6 lớp (khỏe, gỉ sắt 4 mức, rệp đỏ). & Bộ dữ liệu chuẩn COCO/CSV do chuyên gia gán nhãn; không cố định tỉ lệ chia. & 1 nguồn tập trung (1 nông trại). & Bài báo dữ liệu; khuyến nghị CNN/SVM và U-Net/Mask R-CNN. \\ \hline
-YOLO Coffee-Leaf (2025) \cite{ref96} & Arabica (Brazil, BRACOL); 1.747 ảnh lá, 8.226 hộp giới hạn, 4 tác nhân hại. & Chia 70\% huấn luyện, 20\% kiểm định, 10\% kiểm thử. & 1 nguồn tập trung. & Đối sánh 16 biến thể phát hiện đối tượng thuộc họ YOLOv8-YOLOv11. \\ \hline
+RoCoLe (2019) \cite{ref1} & Robusta (Ecuador); 1.560 ảnh lá thực địa, 6 lớp (khỏe, gỉ sắt 4 mức, nhện đỏ). & Bộ dữ liệu chuẩn COCO/CSV do chuyên gia gán nhãn; không cố định tỷ lệ chia. & 1 nguồn tập trung (1 nông trại). & Bài báo dữ liệu; khuyến nghị CNN/SVM và U-Net/Mask R-CNN. \\ \hline
+YOLO Coffee-Leaf (2025) \cite{ref96} & Arabica (Brazil, BRACOL); 1.747 ảnh lá, 8.226 hộp giới hạn, 4 tác nhân hại. & Chia 70\% huấn luyện, 20\% kiểm định, 10\% kiểm thử. & 1 nguồn tập trung. & Đối sánh 16 biến thể phát hiện đối tượng thuộc họ YOLOv8--YOLOv11. \\ \hline
 EfficientNet-B0 vs ViT (2025) \cite{ref97} & Cà phê thực địa (Indonesia); 843 ảnh RGB, 3 lớp (đốm lá, gỉ sắt, muội đen). & Chia 80\% huấn luyện, 20\% kiểm thử; không dùng tăng cường dữ liệu. & 1 nguồn tập trung (1 vùng trồng). & So sánh EfficientNet-B0 và Vision Transformer (tiền huấn luyện). \\ \hline
 FL Crop Disease (2023) \cite{ref18} & Đa cây trồng (PlantVillage, ảnh nền đồng nhất), 38 lớp bệnh. & Chia cho 5 client (IID và Non-IID Dirichlet $\alpha \in \{1; 0,5; 0,1\}$), 30 vòng. & 5 client mô phỏng. & FedAvg kết hợp CNN (ResNet50, MobileNetV2) và ViT (ViT-B/16, B/32). \\ \hline
-FedPruning (2024) \cite{ref98} & Đậu nành (Mỹ); dữ liệu bảng năng suất và thời tiết (không phải ảnh). & Huấn luyện 1980-2015; kiểm thử độc lập giai đoạn 2016-2018. & 9 client (9 bang tại Mỹ). & FedPruning (tỉa thưa mô hình cục bộ, cá nhân hóa) và One-shot-LT. \\ \hline
+FedPruning (2024) \cite{ref98} & Đậu nành (Mỹ); dữ liệu bảng năng suất và thời tiết (không phải ảnh). & Huấn luyện 1980--2015; kiểm thử độc lập giai đoạn 2016--2018. & 9 client (9 bang tại Mỹ). & FedPruning (tỉa thưa mô hình cục bộ, cá nhân hóa) và One-shot-LT. \\ \hline
 AGRIFOLD (2025) \cite{ref99} & Đa cây trồng (16 loài, 12 tập ảnh bệnh lá công khai từ nhiều quốc gia). & Ánh xạ 12 tập dữ liệu công khai thành 12 client độc lập. & 12 client phân tán. & VGG16 kết hợp chú ý kênh (ECA) và tỉa mô hình; so sánh 5 thuật toán FL kèm XAI. \\ \hline
 \end{xltabular}
 \endgroup
 
 \subsection{So sánh về hiệu năng, xử lý dị biệt nguồn, bảo mật và giới hạn}
 
-Bảng 3.2 tiếp tục đối chiếu bốn tiêu chí còn lại về hiệu năng thực nghiệm, năng lực thích ứng dữ liệu dị đồng nhất, bảo mật dữ liệu và hạn chế cốt lõi.
+Bảng~\ref{tab:rel_work_2} tiếp tục đối chiếu bốn tiêu chí còn lại về hiệu năng thực nghiệm, năng lực thích ứng dữ liệu không đồng nhất, bảo mật dữ liệu và hạn chế cốt lõi.
 
 \begingroup\small
 \setlength{\tabcolsep}{3.5pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
-\caption{So sánh các công trình liên quan về hiệu năng, xử lý dị biệt nguồn, bảo mật và giới hạn}\\
+\caption{So sánh các công trình liên quan về hiệu năng, xử lý dị biệt nguồn, bảo mật và giới hạn}\label{tab:rel_work_2}\\
 \hline
 \rowcolor{headbg} \hd \textbf{Công trình} & \hd \textbf{Chỉ số \& kết quả chính} & \hd \textbf{Xử lý dị biệt nguồn} & \hd \textbf{Bảo mật \& quyền dữ liệu} & \hd \textbf{Giới hạn cốt lõi} \\ \hline
 \endfirsthead
@@ -57,23 +57,23 @@ Bảng 3.2 tiếp tục đối chiếu bốn tiêu chí còn lại về hiệu n
 \rowcolor{headbg} \hd \textbf{Công trình} & \hd \textbf{Chỉ số \& kết quả chính} & \hd \textbf{Xử lý dị biệt nguồn} & \hd \textbf{Bảo mật \& quyền dữ liệu} & \hd \textbf{Giới hạn cốt lõi} \\ \hline
 \endhead
 RoCoLe (2019) \cite{ref1} & Không huấn luyện; đề xuất F1, Macro-P/R và IoU/Dice. & Không xét (dữ liệu từ một nông trại duy nhất). & Dữ liệu công khai, không chia sẻ đa tổ chức. & Ảnh 5MP hạn chế nhận diện tổn thương nhỏ; thiếu đa vùng trồng. \\ \hline
-YOLO Coffee-Leaf (2025) \cite{ref96} & YOLOv8s đạt mAP@0.5 = 54,5\%, độ trễ 11,4 ms/ảnh. & Chưa kiểm chứng ngoài miền dữ liệu BRACOL. & Dữ liệu tập trung, không xét quyền riêng tư. & Còn mất cân bằng lớp; thiếu ngưỡng từ chối và vòng lặp chuyên gia. \\ \hline
+YOLO Coffee-Leaf (2025) \cite{ref96} & YOLOv8s đạt mAP@0,5 = 54,5\%, độ trễ 11,4~ms/ảnh. & Chưa kiểm chứng ngoài miền dữ liệu BRACOL. & Dữ liệu tập trung, không xét quyền riêng tư. & Còn mất cân bằng lớp; thiếu ngưỡng từ chối và vòng lặp chuyên gia. \\ \hline
 EfficientNet-B0 vs ViT (2025) \cite{ref97} & EfficientNet-B0 đạt 88,37\% (F1: 87,96\%), vượt ViT 85,12\% và nhẹ hơn nhiều. & Không có cơ chế thích ứng đa miền. & Không đề cập bảo mật hay quản trị dữ liệu. & Thiếu lớp lá khỏe; còn nhầm giữa gỉ sắt và nấm muội đen. \\ \hline
 FL Crop Disease (2023) \cite{ref18} & MobileNetV2 tập trung 99,38\%; FedAvg đạt 98,81\% (IID) và 97,78\% (Non-IID). & Đánh giá độ nhạy FedAvg theo Dirichlet, chưa dùng thuật toán thích ứng nâng cao. & Giữ ảnh cục bộ tại client, chỉ trao đổi trọng số. & Dựa trên ảnh phòng thí nghiệm PlantVillage; thiếu cà phê thực địa và chuyên gia. \\ \hline
-FedPruning (2024) \cite{ref98} & Tăng hiệu năng 15,5\%-20\% so với FedAvg; giảm 84\% kích thước và >50\% truyền thông. & Tỉa thưa cục bộ theo từng client giúp thích ứng Non-IID giữa các bang. & Chỉ truyền tham số thưa, không gom dữ liệu về máy chủ. & Áp dụng trên dữ liệu bảng năng suất đậu nành, không giải bài toán ảnh bệnh cây. \\ \hline
-AGRIFOLD (2025) \cite{ref99} & SCAFFOLD đạt >97\% sau 100 vòng; FedAvg và FedProx giảm mạnh khi Non-IID nặng. & Đối sánh nhiều chiến lược tổng hợp dưới phân bố Non-IID giữa 12 tập dữ liệu. & Giữ nguyên dữ liệu ảnh tại từng client. & Tỉa quá mức làm giảm độ chính xác ở client nhỏ; chưa chuyên sâu cà phê và bối cảnh. \\ \hline
+FedPruning (2024) \cite{ref98} & Tăng hiệu năng 15,5\%--20\% so với FedAvg; giảm 84\% kích thước và $>50\%$ truyền thông. & Tỉa thưa cục bộ theo từng client giúp thích ứng Non-IID giữa các bang. & Chỉ truyền tham số thưa, không gom dữ liệu về máy chủ. & Áp dụng trên dữ liệu bảng năng suất đậu nành, không giải bài toán ảnh bệnh cây. \\ \hline
+AGRIFOLD (2025) \cite{ref99} & SCAFFOLD đạt $>97\%$ sau 100 vòng; FedAvg và FedProx giảm mạnh khi Non-IID nặng. & Đối sánh nhiều chiến lược tổng hợp dưới phân bố Non-IID giữa 12 tập dữ liệu. & Giữ nguyên dữ liệu ảnh tại từng client. & Tỉa quá mức làm giảm độ chính xác ở client nhỏ; chưa chuyên sâu cà phê và bối cảnh. \\ \hline
 \end{xltabular}
 \endgroup
 
 \subsection{Nhận định và đánh giá}
 
-Từ kết quả đối sánh ở Bảng 3.1 và Bảng 3.2, có thể rút ra năm nhận định làm cơ sở cho thiết kế CoffeeFed Care:
+Từ kết quả đối sánh ở Bảng~\ref{tab:rel_work_1} và Bảng~\ref{tab:rel_work_2}, có thể rút ra năm nhận định làm cơ sở cho thiết kế CoffeeFed Care:
 
 \begin{itemize}
 
 \item \textbf{Thiếu dữ liệu thực địa cà phê Việt Nam và rủi ro trôi dạt miền:} Các nghiên cứu bệnh lá cà phê hiện có chủ yếu dùng dữ liệu quốc tế từ nguồn đơn lẻ (Ecuador, Brazil, Indonesia), chưa phản ánh đặc thù giống và điều kiện canh tác tại Tây Nguyên, nên dễ suy giảm hiệu năng khi triển khai khác miền.
 
-\item \textbf{Ưu thế của CNN gọn nhẹ trên dữ liệu thực địa:} Thực nghiệm cho thấy EfficientNet-B0 vượt Vision Transformer trên tập ảnh thực địa nhỏ (88,37\% so với 85,12\%) và gọn nhẹ hơn nhiều \cite{ref97}; mạng CNN cũng cân bằng tốt giữa độ chính xác và chi phí trong học liên kết \cite{ref18}. Đây là cơ sở để đề tài chọn EfficientNet-B0 làm mạng trục.
+\item \textbf{Lựa chọn backbone phù hợp đặc thù bài toán thực địa:} Thực nghiệm cho thấy họ CNN cân bằng tốt giữa độ chính xác và chi phí tính toán trên tập ảnh bệnh lá thực địa quy mô nhỏ cũng như trong học liên kết \cite{ref18,ref97}, tạo cơ sở để đề tài ưu tiên CNN hiện đại gọn nhẹ (như ConvNeXt-T \cite{ref101}) cho bài toán sàng lọc bệnh tại nút biên (M1), đồng thời dành các mô hình nền tảng thị giác (như DINOv2 \cite{ref102} kết hợp tách lá SAM~2.1 \cite{ref103}) cho bài toán tinh vi về sắc tố dinh dưỡng (M2).
 
 \item \textbf{Thiếu cơ chế từ chối dự đoán và truy vết nhãn:} Phần lớn mô hình phân loại theo tập đóng, dễ gán nhãn sai với ảnh mờ, lá khỏe \cite{ref97} hoặc triệu chứng chồng lấn, đồng thời chưa chuẩn hóa truy vết nguồn gốc dữ liệu \cite{ref4}. Do đó, CoffeeFed Care bổ sung cơ chế từ chối theo ngưỡng tin cậy MSP \cite{ref2} kết hợp vòng lặp chuyên gia.
 
@@ -85,16 +85,15 @@ Từ kết quả đối sánh ở Bảng 3.1 và Bảng 3.2, có thể rút ra n
 
 \section{Các hệ thống/phần mềm hiện có}
 
-Tổng quan và đối sánh các hệ thống tương tự đã có
-
 \subsection{Plantix}
 
-Plantix là ứng dụng hỗ trợ nhận diện các vấn đề sức khỏe cây trồng do PEAT GmbH, Đức phát triển từ năm 2015 \cite{ref21}. Theo công bố hiện tại của Plantix, ứng dụng có mặt tại 177 quốc gia, hỗ trợ 18 ngôn ngữ và có khoảng 134.000 người dùng hoạt động mỗi ngày.
+Plantix là ứng dụng hỗ trợ nhận diện các vấn đề sức khỏe cây trồng do PEAT GmbH, Đức phát triển từ năm 2015 (Hình~\ref{fig:sys_plantix}) \cite{ref21}. Theo công bố trên trang giới thiệu sản phẩm của Plantix \cite{ref21}, ứng dụng có mặt tại 177 quốc gia, hỗ trợ 18 ngôn ngữ và có khoảng 134.000 người dùng hoạt động mỗi ngày.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.62\linewidth,height=0.68\textheight,keepaspectratio]{images/chuong3/plantix.png}
-\caption{Giao diện ứng dụng Plantix}
+\caption{Giao diện ứng dụng Plantix}\label{fig:sys_plantix}
+\nguonhinh{\cite{ref21}}
 \end{figure}
 
 \noindent Các đặc điểm chính:
@@ -105,7 +104,7 @@ Plantix là ứng dụng hỗ trợ nhận diện các vấn đề sức khỏe 
 
 \item \textbf{Chức năng:} Nhận diện bệnh qua ảnh, thư viện sâu bệnh, cộng đồng chuyên gia, tính phân bón, hướng dẫn canh tác và cảnh báo phòng ngừa.
 
-\item \textbf{Quy trình phân tích và kết quả:} Phân tích ảnh bằng nhiều ConvNet, xếp hạng dự đoán theo Softmax và cung cấp thông tin triệu chứng, nguyên nhân, phòng ngừa, xử lý. Độ chính xác tự công bố đạt 73-74\% trên ảnh thực địa và khoảng 95\% trên tập kiểm thử chọn lọc.
+\item \textbf{Quy trình phân tích và kết quả:} Phân tích ảnh bằng nhiều ConvNet, xếp hạng dự đoán theo Softmax và cung cấp thông tin triệu chứng, nguyên nhân, phòng ngừa, xử lý. Độ chính xác tự công bố đạt 73--74\% trên ảnh thực địa và khoảng 95\% trên tập kiểm thử chọn lọc \cite{ref21}.
 
 \item \textbf{Vận hành:} Hỗ trợ tải ảnh trực tiếp lên máy chủ hoặc lưu tạm trên điện thoại để tải lên khi có Internet; AI thực hiện phân loại sau khi ảnh được tải lên máy chủ.
 
@@ -113,36 +112,38 @@ Plantix là ứng dụng hỗ trợ nhận diện các vấn đề sức khỏe 
 
 \subsection{Agrio}
 
-Agrio là nền tảng bảo vệ cây trồng và nông nghiệp do Saillog Ltd., Israel phát triển từ năm 2017 \cite{ref23}. Agrio hướng đến nông dân, cố vấn nông nghiệp và kỹ thuật viên; với các tổ chức như hợp tác xã hoặc đơn vị quản lý nhiều người trồng, Agrio cung cấp thêm mô hình Workgroup.
+Agrio là nền tảng bảo vệ cây trồng và nông nghiệp do Saillog Ltd., Israel phát triển từ năm 2017 (Hình~\ref{fig:sys_agrio}) \cite{ref23}. Agrio hướng đến nông dân, cố vấn nông nghiệp và kỹ thuật viên; với các tổ chức như hợp tác xã hoặc đơn vị quản lý nhiều người trồng, Agrio cung cấp thêm mô hình Workgroup.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.85\linewidth,height=0.68\textheight,keepaspectratio]{images/chuong3/agrio.png}
-\caption{Giao diện nền tảng Agrio}
+\caption{Giao diện nền tảng Agrio}\label{fig:sys_agrio}
+\nguonhinh{\cite{ref23}}
 \end{figure}
 
 \noindent Các đặc điểm chính:
 
 \begin{itemize}
 
-\item \textbf{Cây trồng hỗ trợ:} Hệ thống đa cây trồng, hỗ trợ nhận diện nhiều bệnh, sâu hại và thiếu dinh dưỡng; có hỗ trợ cà phê với các vấn đề như Anthracnose và Mealybugs.
+\item \textbf{Cây trồng hỗ trợ:} Hệ thống đa cây trồng, hỗ trợ nhận diện nhiều bệnh, sâu hại và thiếu dinh dưỡng; có hỗ trợ cà phê với các vấn đề như bệnh thán thư (\textit{Anthracnose}) và rệp sáp (\textit{Mealybugs}).
 
 \item \textbf{Chức năng:} Nhận diện bệnh, sâu hại, thiếu dinh dưỡng; đề xuất xử lý, cảnh báo nguy cơ, quản lý khu trồng, báo cáo thực địa, giám sát vệ tinh, dự báo thời tiết và làm việc nhóm.
 
 \item \textbf{Quy trình phân tích và kết quả:} Người dùng chụp hoặc tải ảnh lên; AI phân tích, nhận diện vấn đề và đề xuất hướng xử lý.
 
-\item \textbf{Vận hành:} Mô hình client-server, kết hợp ảnh hiện trường, vị trí, thời tiết và dữ liệu vệ tinh (NDVI, Sentinel/PlanetScope) để giám sát khu trồng, phát hiện bất thường và cảnh báo nguy cơ.
+\item \textbf{Vận hành:} Mô hình client-server, kết hợp ảnh hiện trường, vị trí, thời tiết và dữ liệu vệ tinh (NDVI, Sentinel/PlanetScope) để giám sát khu trồng, phát hiện bất thường và cảnh báo nguy cơ \cite{ref23}.
 
 \end{itemize}
 
 \subsection{2Nông}
 
-2Nông là nền tảng nông nghiệp số do Tổng công ty Phân bón Dầu khí Cà Mau (PVCFC) phát triển \cite{ref26}. Được đưa vào vận hành từ năm 2018, ứng dụng kết hợp chẩn đoán sâu bệnh bằng AI với các chức năng theo dõi và quản lý hoạt động canh tác.
+2Nông là nền tảng nông nghiệp số do Tổng công ty Phân bón Dầu khí Cà Mau (PVCFC) phát triển (Hình~\ref{fig:sys_2nong}) \cite{ref26}. Được đưa vào vận hành từ năm 2018, ứng dụng kết hợp chẩn đoán sâu bệnh bằng AI với các chức năng theo dõi và quản lý hoạt động canh tác.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.62\linewidth,height=0.68\textheight,keepaspectratio]{images/chuong3/2nong.png}
-\caption{Giao diện ứng dụng 2Nông}
+\caption{Giao diện ứng dụng 2Nông}\label{fig:sys_2nong}
+\nguonhinh{\cite{ref26}}
 \end{figure}
 
 \noindent Các đặc điểm chính:
@@ -153,7 +154,7 @@ Agrio là nền tảng bảo vệ cây trồng và nông nghiệp do Saillog Ltd
 
 \item \textbf{Chức năng:} Chẩn đoán sâu bệnh, thiếu dinh dưỡng bằng AI; dự báo thời tiết, tư vấn chuyên gia, hướng dẫn canh tác và quản lý sản xuất.
 
-\item \textbf{Quy trình phân tích và kết quả:} Người dùng gửi ảnh cây trồng để AI phân tích, nhận diện vấn đề và cung cấp thông tin về nguyên nhân, triệu chứng, biện pháp xử lý và phòng ngừa. Độ chính xác được công bố trên 96\% theo đánh giá của WASI năm 2024.
+\item \textbf{Quy trình phân tích và kết quả:} Người dùng gửi ảnh cây trồng để AI phân tích, nhận diện vấn đề và cung cấp thông tin về nguyên nhân, triệu chứng, biện pháp xử lý và phòng ngừa. Độ chính xác được công bố trên 96\% theo đánh giá của Viện Khoa học Kỹ thuật Nông Lâm nghiệp Tây Nguyên (WASI) năm 2024 \cite{ref26}.
 
 \item \textbf{Vận hành:} Ứng dụng trực tuyến, ảnh được gửi lên máy chủ để AI phân tích; hỗ trợ kết nối chuyên gia để tư vấn và xác định hướng xử lý phù hợp.
 
@@ -161,12 +162,13 @@ Agrio là nền tảng bảo vệ cây trồng và nông nghiệp do Saillog Ltd
 
 \subsection{mobiAgri}
 
-mobiAgri là nền tảng nông nghiệp số trong hệ sinh thái của MobiFone, được phát triển và vận hành cùng WeatherPlus \cite{ref27}. Tính năng nổi bật là “Bác sĩ cây trồng”, dùng AI để nhận diện cây và chẩn đoán khả năng sâu bệnh từ ảnh.
+mobiAgri là nền tảng nông nghiệp số trong hệ sinh thái của MobiFone, được phát triển và vận hành cùng WeatherPlus (Hình~\ref{fig:sys_mobiagri}) \cite{ref27}. Tính năng nổi bật là “Bác sĩ cây trồng”, dùng AI để nhận diện cây và chẩn đoán khả năng sâu bệnh từ ảnh.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.8\linewidth,height=0.68\textheight,keepaspectratio]{images/chuong3/mobiagri.png}
-\caption{Giao diện ứng dụng mobiAgri}
+\caption{Giao diện ứng dụng mobiAgri}\label{fig:sys_mobiagri}
+\nguonhinh{\cite{ref27}}
 \end{figure}
 
 \noindent Các đặc điểm chính:
@@ -193,7 +195,7 @@ mobiAgri là nền tảng nông nghiệp số trong hệ sinh thái của MobiFo
 
 \item \textbf{D1 - Phát hiện bất thường:} Hệ thống xác định mẫu quan sát thuộc trạng thái Normal/Healthy, Abnormal/Unhealthy hoặc tương đương.
 
-\item \textbf{D2 - Sàng lọc vấn đề nghi ngờ:} Xác định bất thường và nhận diện bệnh, sâu hại hoặc vấn đề bệnh lý nghi ngờ, có thể kèm confident/candidate.
+\item \textbf{D2 - Sàng lọc vấn đề nghi ngờ:} Xác định bất thường và nhận diện bệnh, sâu hại hoặc vấn đề bệnh lý nghi ngờ, có thể kèm điểm tin cậy (\textit{confidence}) và danh sách chẩn đoán ứng viên.
 
 \item \textbf{D3 - Định lượng mức độ:} Xác định bệnh và đánh giá mức độ tổn thương hoặc mức độ nghiêm trọng của bệnh.
 
@@ -207,7 +209,7 @@ mobiAgri là nền tảng nông nghiệp số trong hệ sinh thái của MobiFo
 
 \item \textbf{P2 - Cảnh báo theo nguy cơ:} Hệ thống sử dụng dữ liệu thời tiết, tình hình dịch hại khu vực để phát cảnh báo hoặc đề nghị kiểm tra cây.
 
-\item \textbf{P3 - Phát hiện chủ động ngoài thực địa:} Sử dụng thêm satellite, remote sensing, sensor, IoT hoặc dữ liệu giám sát tự động để phát hiện vùng bất thường hoặc vùng cần ưu tiên kiểm tra.
+\item \textbf{P3 - Phát hiện chủ động ngoài thực địa:} Sử dụng thêm ảnh vệ tinh, viễn thám, cảm biến, IoT hoặc dữ liệu giám sát tự động để phát hiện vùng bất thường hoặc vùng cần ưu tiên kiểm tra.
 
 \end{itemize}
 
@@ -249,35 +251,37 @@ mobiAgri là nền tảng nông nghiệp số trong hệ sinh thái của MobiFo
 
 \end{itemize}
 
-\noindent f) Mức độ đánh giá dinh dưỡng -- Nutritional Assessment (M)
+\noindent f) Mức độ đánh giá dinh dưỡng -- Nutritional Assessment (N)
 
 \begin{itemize}
 
-\item \textbf{M1 - Không đánh giá dinh dưỡng:} Hệ thống không có chức năng nhận diện hoặc đánh giá vấn đề dinh dưỡng của cây trồng.
+\item \textbf{N1 - Không đánh giá dinh dưỡng:} Hệ thống không có chức năng nhận diện hoặc đánh giá vấn đề dinh dưỡng của cây trồng.
 
-\item \textbf{M2 - Xác định vấn đề dinh dưỡng:} Hệ thống xác định loại hoặc nhóm vấn đề dinh dưỡng nghi ngờ, chẳng hạn thiếu N, P, K, Mg, Fe, Zn, B hoặc các biểu hiện thiếu dinh dưỡng tương đương.
+\item \textbf{N2 - Xác định vấn đề dinh dưỡng:} Hệ thống xác định loại hoặc nhóm vấn đề dinh dưỡng nghi ngờ, chẳng hạn thiếu N, P, K, Ca, Mg, Fe, Mn, B hoặc các biểu hiện thiếu dinh dưỡng tương đương.
 
-\item \textbf{M3 - Đánh giá mức độ dinh dưỡng:} Hệ thống xác định vấn đề dinh dưỡng và đánh giá mức độ thiếu hụt hoặc dư thừa, severity score hoặc giá trị định lượng tương đương.
+\item \textbf{N3 - Đánh giá mức độ dinh dưỡng:} Hệ thống xác định vấn đề dinh dưỡng và đánh giá mức độ thiếu hụt hoặc dư thừa, điểm mức độ nghiêm trọng (\textit{severity score}) hoặc giá trị định lượng tương đương.
 
 \end{itemize}
 
 \subsubsection{Bảng đối sánh}
 
+Bảng~\ref{tab:sys_cmp} tổng hợp kết quả đối sánh giữa CoffeeFed Care và bốn hệ thống nông nghiệp số tiêu biểu theo sáu tiêu chí trên.
+
 \begingroup\small
 \setlength{\tabcolsep}{3.5pt}
 \begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.65cm}|>{\centering\arraybackslash}p{1.65cm}|>{\centering\arraybackslash}p{1.65cm}|>{\centering\arraybackslash}p{1.85cm}|>{\centering\arraybackslash}p{1.55cm}|>{\centering\arraybackslash}p{1.75cm}|}
-\caption{Đối sánh CoffeeFed Care với các hệ thống hiện có}\\
+\caption{Đối sánh CoffeeFed Care với các hệ thống hiện có}\label{tab:sys_cmp}\\
 \hline
-\rowcolor{headbg} \hd \textbf{Hệ thống} & \hd \textbf{Độ sâu sàng lọc (D)} & \hd \textbf{Mức độ chủ động (P)} & \hd \textbf{Mức độ sử dụng bối cảnh (C)} & \hd \textbf{Cá thể hóa xử lý (R)} & \hd \textbf{Human in the loop (H)} & \hd \textbf{Đánh giá dinh dưỡng (M)} \\ \hline
+\rowcolor{headbg} \hd \textbf{Hệ thống} & \hd \textbf{Độ sâu sàng lọc (D)} & \hd \textbf{Mức độ chủ động (P)} & \hd \textbf{Mức độ sử dụng bối cảnh (C)} & \hd \textbf{Cá thể hóa xử lý (R)} & \hd \textbf{Human-in-the-loop (H)} & \hd \textbf{Đánh giá dinh dưỡng (N)} \\ \hline
 \endfirsthead
 \hline
-\rowcolor{headbg} \hd \textbf{Hệ thống} & \hd \textbf{Độ sâu sàng lọc (D)} & \hd \textbf{Mức độ chủ động (P)} & \hd \textbf{Mức độ sử dụng bối cảnh (C)} & \hd \textbf{Cá thể hóa xử lý (R)} & \hd \textbf{Human in the loop (H)} & \hd \textbf{Đánh giá dinh dưỡng (M)} \\ \hline
+\rowcolor{headbg} \hd \textbf{Hệ thống} & \hd \textbf{Độ sâu sàng lọc (D)} & \hd \textbf{Mức độ chủ động (P)} & \hd \textbf{Mức độ sử dụng bối cảnh (C)} & \hd \textbf{Cá thể hóa xử lý (R)} & \hd \textbf{Human-in-the-loop (H)} & \hd \textbf{Đánh giá dinh dưỡng (N)} \\ \hline
 \endhead
 Plantix & 2 & 2 & 1 & 1 & 2 & 1 \\ \hline
 Agrio & 2 & 3 & 2 & 2 & 2 & 1 \\ \hline
 2Nông & 2 & 1 & 1 & 2 & 2 & 2 \\ \hline
 mobiAgri & 2 & 1 & 1 & 1 & 2 & 1 \\ \hline
-CoffeeFed Care & 2 & 3 & 3 & 3 & 3 & 2 \\ \hline
+\textbf{CoffeeFed Care} & \textbf{2} & \textbf{3} & \textbf{3} & \textbf{3} & \textbf{3} & \textbf{2} \\ \hline
 \end{xltabular}
 \endgroup
 
@@ -299,6 +303,4 @@ Qua đối sánh Plantix, Agrio, 2Nông và mobiAgri có thể thấy các hệ 
 
 \section{Định vị đề tài}
 
-CoffeeFed Care được định vị là hệ thống quản lý và theo dõi sức khỏe cây cà phê theo từng ca kiểm tra tại quy mô hợp tác xã. Thay vì trả về một nhãn chẩn đoán rời rạc từ ảnh đơn lẻ, hệ thống gom ảnh lá, thông tin khu trồng, nhật ký chăm sóc, điều kiện thời tiết và kết luận của chuyên gia vào chung một hồ sơ sức khỏe theo thời gian.
-
-Trên hồ sơ đó, mô hình AI thực hiện sàng lọc bệnh và dấu hiệu dinh dưỡng kết hợp dữ liệu bối cảnh; các ca không đủ độ tin cậy sẽ được chuyển sang chuyên gia nông nghiệp để xác nhận hoặc chỉnh nhãn. Toàn bộ phản hồi của chuyên gia được lưu lại để truy vết và làm nguồn dữ liệu sạch cho các vòng huấn luyện Federated Learning giữa nhiều HTX mà không cần tập trung ảnh gốc về một máy chủ.
+\textbf{CoffeeFed Care} được định vị là nền tảng chuyên biệt cho quản lý và theo dõi sức khỏe cây cà phê ở quy mô hợp tác xã, tập trung vào chiều sâu quy trình thay vì chạy theo độ phủ đa cây trồng đại trà như các ứng dụng hiện có. Điểm khác biệt cốt lõi của đề tài là liên kết chặt chẽ chuỗi nghiệp vụ từ hồ sơ vùng trồng, nhật ký canh tác và điều kiện môi trường đến sàng lọc bệnh hại, dinh dưỡng có kiểm soát độ tin cậy, cảnh báo chủ động theo vùng kèm định hướng mở rộng cảm biến thực địa, điều phối theo bối cảnh và khuyến nghị cá thể hóa gắn với vòng lặp xác nhận của chuyên gia trên cùng một hồ sơ sức khỏe thống nhất theo thời gian. Đồng thời, ở góc độ quản trị dữ liệu, hệ thống kết nối nguồn nhãn sạch đã qua chuyên gia thẩm định vào quá trình học liên kết (Cross-Silo Federated Learning) giữa nhiều hợp tác xã, khắc phục hạn chế của các nền tảng tập trung hiện nay và giữ trọn quyền làm chủ dữ liệu gốc tại từng đơn vị.

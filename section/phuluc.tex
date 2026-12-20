@@ -2,7 +2,7 @@
 
 \section{Mô tả chi tiết các kiểu thực thể và mối liên kết trong lược đồ EERD}\label{app:eerd}
 
-Phụ lục này trình bày chi tiết các nhóm kiểu thực thể cốt lõi, thuộc tính nghiệp vụ, 93 mối liên kết, 16 kiểu thực thể yếu và 3 cây chuyên biệt hoá trong lược đồ thực thể liên kết mở rộng (EERD) gồm 67 kiểu thực thể và 474 thuộc tính của hệ thống CoffeeFed Care (Mục 5.3.4.1).
+Phụ lục này trình bày chi tiết các nhóm kiểu thực thể cốt lõi, thuộc tính nghiệp vụ, 93 mối liên kết, 16 kiểu thực thể yếu và 3 cây chuyên biệt hóa trong lược đồ thực thể liên kết mở rộng (EERD) gồm 67 kiểu thực thể và 474 thuộc tính của hệ thống CoffeeFed Care (Mục~\ref{sec:db_conceptual}).
 
 \subsection{Các nhóm kiểu thực thể tiêu biểu}
 
@@ -13,16 +13,16 @@ Phụ lục này trình bày chi tiết các nhóm kiểu thực thể cốt lõ
 \item \textbf{Expert:} Lớp con của Account, lưu tier (chuyên gia tuyến hợp tác xã hay tuyến nền tảng), is\_accepting\_cases, organization, qualification, license\_number, career\_start\_year và thuộc tính đa trị specialization (các lĩnh vực chuyên môn).
 \item \textbf{CooperativeManager:} Lớp con của Account, lưu position\_title và appointed\_at cho người quản lý hợp tác xã. Bốn lớp con còn lại (Farmer, SystemAdmin, BusinessOperator, AIEngineer) kế thừa toàn bộ thuộc tính định danh từ Account và phân tách vai trò tham gia các mối liên kết riêng.
 \item \textbf{AuditLog và SystemConfig:} AuditLog ghi log\_id, action, target\_type, target\_id, details và occurred\_at; SystemConfig lưu config\_key, value\_type, value, default\_value, constraints và updated\_at.
-\item \textbf{RefreshToken, DeviceToken, Notification, BackupJob, RestoreJob và IdempotencyKey:} Quản lý phiên đăng nhập, mã thiết bị nhận thông báo đẩy, thông báo theo người dùng (kiểu thực thể yếu với khoá bộ phận seq), tiến trình sao lưu/khôi phục và khoá chống trùng lặp thao tác ghi theo khoá hợp (idem\_key, operation\_id).
+\item \textbf{RefreshToken, DeviceToken, Notification, BackupJob, RestoreJob và IdempotencyKey:} Quản lý phiên đăng nhập, mã thiết bị nhận thông báo đẩy, thông báo theo người dùng (kiểu thực thể yếu với khóa bộ phận seq), tiến trình sao lưu/khôi phục và khóa chống trùng lặp thao tác ghi theo khóa hợp (idem\_key, operation\_id).
 \end{itemize}
 
 \noindent\textbf{b) Kiểu thực thể Hợp tác xã, Nút biên và Đồng thuận dữ liệu}
 
 \begin{itemize}
-\item \textbf{Cooperative:} Lưu cooperative\_id, name, registration\_number, description, location, các thành phần địa chỉ (house\_number, street, ward, province), email, phone\_number, logo\_object\_key, web\_link, uses\_platform\_experts, fl\_opt\_in, trạng thái duyệt/tạm ngưng và thông tin thoả thuận dữ liệu (data\_agreement\_version, data\_agreement\_key, data\_agreement\_signed\_at, data\_withdrawn\_at). Hồ sơ đính kèm và lịch sử thẩm định tách thành hai kiểu thực thể yếu CooperativeDocument và CoopRegistrationReview.
+\item \textbf{Cooperative:} Lưu cooperative\_id, name, registration\_number, description, location, các thành phần địa chỉ (house\_number, street, ward, province), email, phone\_number, logo\_object\_key, web\_link, uses\_platform\_experts, fl\_opt\_in, trạng thái duyệt/tạm ngưng và thông tin thỏa thuận dữ liệu (data\_agreement\_version, data\_agreement\_key, data\_agreement\_signed\_at, data\_withdrawn\_at). Hồ sơ đính kèm và lịch sử thẩm định tách thành hai kiểu thực thể yếu CooperativeDocument và CoopRegistrationReview.
 \item \textbf{Membership và JoinRequest:} JoinRequest lưu request\_id, message, status, reviewed\_at, reject\_reason, version cùng tệp đính kèm (JoinRequestAttachment); Membership lưu membership\_id, joined\_at, left\_at, status, status\_reason và status\_changed\_at.
 \item \textbf{Node:} Đại diện cho nút biên tại hợp tác xã, lưu node\_id, node\_type, node\_name, status, tunnel\_hostname, enrollment\_code\_hash, enrollment\_code\_expires\_at, agent\_version, pending\_agent\_version, last\_heartbeat\_at, last\_backup\_at, storage\_used\_bytes, storage\_quota\_bytes, enrolled\_at và created\_at, kèm hai kiểu thực thể yếu NodeCertificate và NodeEvent.
-\item \textbf{ConsentKey, ConsentGrant và DataRelease:} ConsentKey lưu consent\_key\_id, node\_type, key\_role, key\_seq, public\_key, status và các mốc kích hoạt/thu hồi; ConsentGrant lưu grant\_id, purpose, payload\_sha256, signature, signed\_at và valid\_until; DataRelease theo dõi đợt chia sẻ ảnh tạm thời kèm thời điểm hết hạn (expires\_at) và thời điểm xoá sạch (purged\_at).
+\item \textbf{ConsentKey, ConsentGrant và DataRelease:} ConsentKey lưu consent\_key\_id, node\_type, key\_role, key\_seq, public\_key, status và các mốc kích hoạt/thu hồi; ConsentGrant lưu grant\_id, purpose, payload\_sha256, signature, signed\_at và valid\_until; DataRelease theo dõi đợt chia sẻ ảnh tạm thời kèm thời điểm hết hạn (expires\_at) và thời điểm xóa sạch (purged\_at).
 \end{itemize}
 
 \noindent\textbf{c) Kiểu thực thể Canh tác và Cảnh báo}
@@ -31,7 +31,7 @@ Phụ lục này trình bày chi tiết các nhóm kiểu thực thể cốt lõ
 \item \textbf{Field và Planting:} Field lưu field\_id, name, address, location, boundary (không gian), total\_area\_ha, soil\_type, status và version. Planting lưu planting\_id, plant\_variety, planting\_date, number\_plant, removed\_at, created\_at và thuộc tính dẫn xuất density\_per\_ha.
 \item \textbf{Season và StageTaskTemplate:} Season lưu season\_id, year, name, start\_date, end\_date, expected\_yield\_kg, crop\_stage, crop\_stage\_updated\_at, status, closed\_at, version và thuộc tính dẫn xuất actual\_yield\_kg; StageTaskTemplate lưu mẫu công việc gợi ý theo từng giai đoạn sinh trưởng.
 \item \textbf{CultivationLog:} Lưu log\_id, activity\_type, log\_date, boundary (vùng thao tác), notes, entry\_source, created\_at, updated\_at và deleted\_at. Sáu lớp con lưu tham số riêng gồm Irrigation (irrigation\_method, water\_m3), Fertilization (fertilizer\_name, quantity, quantity\_unit, npk\_ratio), Spraying (product\_name, active\_ingredient, dosage), WeedControl (weed\_method), Pruning (pruning\_type) và Harvesting (quantity\_kg, ripeness\_pct).
-\item \textbf{DiseaseAlert và WeatherRecord:} DiseaseAlert lưu cảnh báo theo ward, province, severity, status, window\_start, window\_end và thuộc tính dẫn xuất case\_count; WeatherRecord lưu dữ liệu thời tiết theo khoá hợp (location\_key, kind, recorded\_at).
+\item \textbf{DiseaseAlert và WeatherRecord:} DiseaseAlert lưu cảnh báo theo ward, province, severity, status, window\_start, window\_end và thuộc tính dẫn xuất case\_count; WeatherRecord lưu dữ liệu thời tiết theo khóa hợp (location\_key, kind, recorded\_at).
 \end{itemize}
 
 \noindent\textbf{d) Kiểu thực thể Ảnh cục bộ, Sàng lọc và Ca chuyên gia}
@@ -47,7 +47,7 @@ Phụ lục này trình bày chi tiết các nhóm kiểu thực thể cốt lõ
 \noindent\textbf{e) Kiểu thực thể Học liên kết, Mô hình AI và Tri thức}
 
 \begin{itemize}
-\item \textbf{DiseaseLabel:} Chuẩn hoá danh mục nhãn bệnh (label\_code, label\_kind, name\_vi, description, status).
+\item \textbf{DiseaseLabel:} Chuẩn hóa danh mục nhãn bệnh (label\_code, label\_kind, name\_vi, description, status).
 \item \textbf{ModelVersion, ModelArtifact, ModelEvaluation và ModelDeployment:} ModelVersion lưu model\_version\_id, version\_tag, model\_type, origin, architecture, metrics, msp\_threshold, status, released\_at và created\_at; ModelArtifact (kiểu thực thể yếu) lưu tệp mô hình theo từng định dạng chạy (format, bucket, object\_key, sha256, size\_bytes); ModelEvaluation (kiểu thực thể yếu) lưu kết quả kiểm định theo seq; ModelDeployment ghi trạng thái triển khai, đồng bộ nút biên (node\_sync\_status) và rollback.
 \item \textbf{TrainingRound, TrainingRoundEvent và DatasetSnapshot:} TrainingRound lưu round\_id, model\_type, is\_simulation, simulation\_dataset, aggregation\_strategy, hyperparameters, selection\_criteria, participation\_deadline, min\_participants, submission\_deadline, status, progress và failure\_reason; TrainingRoundEvent ghi nhật ký chuyển trạng thái từng vòng; DatasetSnapshot lưu manifest dữ liệu cố định (snapshot\_id, manifest\_key, manifest\_sha256, num\_images, label\_distribution).
 \item \textbf{KnowledgeCategory, KnowledgeItem và KnowledgeItemChunk:} KnowledgeItem lưu item\_id, title, body, source, applies\_to, risk\_class, status, embedding\_status, reviewed\_at và thuộc tính dẫn xuất search\_tsv; KnowledgeItemChunk (kiểu thực thể yếu theo chunk\_seq) lưu từng đoạn văn bản cùng vector nhúng (embedding) cho truy hồi RAG.
@@ -84,16 +84,16 @@ Ngoài thuộc tính của từng kiểu thực thể, 93 mối liên kết tron
 \noindent\textbf{b) Mối liên kết đệ quy (3 mối liên kết)}
 
 \begin{itemize}
-\item \textbf{Account -- Account (locks, 1:N):} Ghi tài khoản quản trị đã thực hiện khoá một tài khoản khác.
+\item \textbf{Account -- Account (locks, 1:N):} Ghi tài khoản quản trị đã thực hiện khóa một tài khoản khác.
 \item \textbf{ExpertCase -- ExpertCase (supersedes, 1:1):} Nối ca chuyên gia mở lại với ca trước đó bị thay thế, giữ nguyên lịch sử xử lý cũ.
 \item \textbf{ModelVersion -- ModelVersion (derived\_from, 1:N):} Ghi mối liên kết phiên bản cha -- phiên bản con khi tinh chỉnh hoặc tổng hợp mô hình mới.
 \end{itemize}
 
-\subsection{Các kiểu thực thể yếu và cây chuyên biệt hoá}
+\subsection{Các kiểu thực thể yếu và cây chuyên biệt hóa}
 
 \noindent\textbf{a) Kiểu thực thể yếu (16 kiểu thực thể)}
 
-Lược đồ có 16 kiểu thực thể yếu không tồn tại độc lập; khoá chính của chúng gồm khoá chính kiểu thực thể chủ ghép với khoá bộ phận (seq, cert\_seq, reply\_seq, chunk\_seq hoặc format):
+Lược đồ có 16 kiểu thực thể yếu không tồn tại độc lập; khóa chính của chúng gồm khóa chính kiểu thực thể chủ ghép với khóa bộ phận (seq, cert\_seq, reply\_seq, chunk\_seq hoặc format):
 
 \begin{itemize}
 \item \textbf{Tài khoản và hợp tác xã:} Notification (theo Account), CooperativeDocument và CoopRegistrationReview (theo Cooperative), JoinRequestAttachment (theo JoinRequest).
@@ -103,21 +103,37 @@ Lược đồ có 16 kiểu thực thể yếu không tồn tại độc lập; 
 \item \textbf{Tri thức và chatbot:} KnowledgeItemChunk (theo KnowledgeItem) và AiChatMessage (theo AiChatSession).
 \end{itemize}
 
-\noindent\textbf{b) Chuyên biệt hoá (3 phân cấp ISA)}
+\noindent\textbf{b) Chuyên biệt hóa (3 phân cấp ISA)}
 
 \begin{itemize}
 \item \textbf{Account $\rightarrow$ \{Farmer, CooperativeManager, Expert, SystemAdmin, BusinessOperator, AIEngineer\}:} Rời nhau (\textit{disjoint}), tham gia toàn phần. Mỗi tài khoản thuộc đúng một vai trò.
 \item \textbf{CultivationLog $\rightarrow$ \{Irrigation, Fertilization, Spraying, WeedControl, Pruning, Harvesting\}:} Rời nhau (\textit{disjoint}), tham gia toàn phần. Mỗi nhật ký thuộc đúng một loại hoạt động canh tác.
-\item \textbf{NodeImage $\rightarrow$ \{LeafImage, FieldImage, LogImage\}:} Rời nhau (\textit{disjoint}), tham gia toàn phần. Mỗi ảnh tại nút biên thuộc đúng một loại: ảnh lá sàng lọc, ảnh khu trồng hoặc ảnh minh hoạ nhật ký.
+\item \textbf{NodeImage $\rightarrow$ \{LeafImage, FieldImage, LogImage\}:} Rời nhau (\textit{disjoint}), tham gia toàn phần. Mỗi ảnh tại nút biên thuộc đúng một loại: ảnh lá sàng lọc, ảnh khu trồng hoặc ảnh minh họa nhật ký.
 \end{itemize}
+
+\subsection{Sơ đồ tổng quan liên kết liên phân hệ}
+
+Các mối liên kết liên phân hệ giữa tám phân hệ nghiệp vụ được tổng hợp trên hai sơ đồ tổng quan ở Hình~\ref{fig:eerd_9a} (phân hệ 1--4 và đầu nối sang phân hệ 5--8) và Hình~\ref{fig:eerd_9b} (phân hệ 5--8 và đầu nối sang phân hệ 1--4). Để bảo đảm tính trực quan, hai sơ đồ tổng quan tập trung thể hiện các cây chuyên biệt hóa và cầu nối liên phân hệ; các mối liên kết nội bộ trong từng phân hệ được thể hiện đầy đủ ở Mục~\ref{sec:db_conceptual} (Hình~\ref{fig:eerd_1}--\ref{fig:eerd_8}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{images/chuong5/database/erd-9A.1.png}
+\caption{Lược đồ tổng quan EERD liên kết phân hệ 1--4}\label{fig:eerd_9a}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{images/chuong5/database/erd-9B.1.png}
+\caption{Lược đồ tổng quan EERD liên kết phân hệ 5--8}\label{fig:eerd_9b}
+\end{figure}
 
 \section{Bổ sung các lược đồ tuần tự chi tiết theo từng module}\label{app:seq}
 
-Trong Mục 5.3.3, báo cáo đã trình bày 7 lược đồ tuần tự tiêu biểu cho các luồng cốt lõi của hệ thống (1.1, 1.2, 3.1, 3.3, 3.4, 4.4 và 4.6). Phụ lục này bổ sung toàn bộ 65 lược đồ tuần tự còn lại của 5 module nghiệp vụ cùng mô tả tóm tắt tương ứng.
+Trong Mục~\ref{sec:seq}, báo cáo đã trình bày 7 lược đồ tuần tự tiêu biểu cho các luồng cốt lõi của hệ thống (1.1, 1.2, 3.1, 3.3, 3.4, 4.4 và 4.6). Phụ lục này bổ sung toàn bộ 65 lược đồ tuần tự còn lại của 5 module nghiệp vụ cùng mô tả tóm tắt tương ứng.
 
-\subsection{Module 1: Quản lý tài khoản, xác thực và chữ ký đồng thuận}
+\subsection{Module 1: Quản lý tài khoản, xác thực và chữ ký đồng thuận}\label{app:seq_m1}
 
-Hai lược đồ cốt lõi gồm đăng ký tài khoản (1.1) và đăng nhập bằng mật khẩu (1.2) đã được trình bày ở Mục 5.3.3; dưới đây là 16 lược đồ tuần tự còn lại của Module 1.
+Hai lược đồ cốt lõi gồm đăng ký tài khoản (1.1) và đăng nhập bằng mật khẩu (1.2) đã được trình bày ở Mục~\ref{sec:seq}; dưới đây là 16 lược đồ tuần tự còn lại của Module 1.
 
 \begin{figure}[H]
 \centering
@@ -232,7 +248,7 @@ Hai lược đồ cốt lõi gồm đăng ký tài khoản (1.1) và đăng nh�
 \noindent\textit{Mô tả:} Cho phép ứng dụng xin phiếu truy cập ngắn hạn từ máy chủ trung tâm sau khi kiểm tra quyền sở hữu/phạm vi truy cập \texttt{NodeImage}, sau đó dùng token này truy xuất trực tiếp tệp ảnh cục bộ trên \texttt{LocalStorage} tại Node HTX.
 
 \FloatBarrier
-\subsection{Module 2: Quản lý hợp tác xã, thành viên và nút biên}
+\subsection{Module 2: Quản lý hợp tác xã, thành viên và nút biên}\label{app:seq_m2}
 
 Trình bày đầy đủ 13 lược đồ tuần tự thuộc Module 2, bao quát vòng đời đăng ký hợp tác xã, quản lý thành viên, đội ngũ chuyên gia và vận hành nút biên (Node HTX).
 
@@ -248,7 +264,7 @@ Trình bày đầy đủ 13 lược đồ tuần tự thuộc Module 2, bao quá
 \includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m2-2.2-Review-cooperative-registration.png}
 \caption{Sơ đồ tuần tự xét duyệt hồ sơ đăng ký hợp tác xã (2.2)}
 \end{figure}
-\noindent\textit{Mô tả:} Nhân viên vận hành nghiệp vụ (\texttt{Business Operator}) tra cứu danh sách hồ sơ chờ duyệt, xem chi tiết tài liệu đính kèm, phê duyệt hoặc từ chối kèm lý do; khi duyệt thành công, hệ thống kích hoạt hợp tác xã, khởi tạo bản ghi nút biên, ghi \texttt{AuditLog} và gửi thông báo.
+\noindent\textit{Mô tả:} Quản lý vận hành nghiệp vụ (\texttt{Business Operator}) tra cứu danh sách hồ sơ chờ duyệt, xem chi tiết tài liệu đính kèm, phê duyệt hoặc từ chối kèm lý do; khi duyệt thành công, hệ thống kích hoạt hợp tác xã, khởi tạo bản ghi nút biên, ghi \texttt{AuditLog} và gửi thông báo.
 
 \begin{figure}[H]
 \centering
@@ -290,7 +306,7 @@ Trình bày đầy đủ 13 lược đồ tuần tự thuộc Module 2, bao quá
 \includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{images/phuluc/sequence/seq-m2-2.8-Supervise-cooperatives.png}
 \caption{Sơ đồ tuần tự giám sát và quản trị hợp tác xã (2.8)}
 \end{figure}
-\noindent\textit{Mô tả:} Nhân viên vận hành nghiệp vụ theo dõi danh sách toàn bộ hợp tác xã đang hoạt động hoặc bị tạm ngưng, kiểm tra trạng thái nút biên liên kết và thực hiện tạm ngưng hoặc khôi phục hoạt động hợp tác xã kèm thông báo tự động.
+\noindent\textit{Mô tả:} Quản lý vận hành nghiệp vụ theo dõi danh sách toàn bộ hợp tác xã đang hoạt động hoặc bị tạm ngưng, kiểm tra trạng thái nút biên liên kết và thực hiện tạm ngưng hoặc khôi phục hoạt động hợp tác xã kèm thông báo tự động.
 
 \begin{figure}[H]
 \centering
@@ -328,9 +344,9 @@ Trình bày đầy đủ 13 lược đồ tuần tự thuộc Module 2, bao quá
 \noindent\textit{Mô tả:} Sau khi rời hợp tác xã, nông dân có thể gửi yêu cầu xóa ảnh cục bộ còn lưu tại nút biên cũ; hệ thống xác minh tư cách thành viên đã kết thúc, lưu \texttt{ImageDeletionRequest}, chờ xác nhận và ra lệnh cho \texttt{NodeAgent} xóa vật lý tệp ảnh.
 
 \FloatBarrier
-\subsection{Module 3: Quản lý khu trồng, canh tác và cảnh báo dịch hại}
+\subsection{Module 3: Quản lý khu trồng, canh tác và cảnh báo dịch hại}\label{app:seq_m3}
 
-Ba lược đồ cốt lõi gồm xem/thêm khu trồng (3.1), quản lý mùa vụ (3.3) và ghi nhận nhật ký canh tác (3.4) đã được trình bày ở Mục 5.3.3; dưới đây là 8 lược đồ tuần tự bổ sung của Module 3.
+Ba lược đồ cốt lõi gồm xem/thêm khu trồng (3.1), quản lý mùa vụ (3.3) và ghi nhận nhật ký canh tác (3.4) đã được trình bày ở Mục~\ref{sec:seq}; dưới đây là 8 lược đồ tuần tự bổ sung của Module 3.
 
 \begin{figure}[H]
 \centering
@@ -389,9 +405,9 @@ Ba lược đồ cốt lõi gồm xem/thêm khu trồng (3.1), quản lý mùa v
 \noindent\textit{Mô tả:} Chuyên gia tuyến nền tảng tra cứu, sắp xếp thứ tự, thêm mới hoặc cập nhật bộ mẫu công việc chăm sóc \texttt{StageTaskTemplate} tương ứng từng giai đoạn sinh trưởng của cây cà phê kèm ghi nhận \texttt{AuditLog}.
 
 \FloatBarrier
-\subsection{Module 4: Sàng lọc sức khỏe cây và quy trình ca chuyên gia}
+\subsection{Module 4: Sàng lọc sức khỏe cây và quy trình ca chuyên gia}\label{app:seq_m4}
 
-Hai lược đồ cốt lõi gồm sàng lọc AI tại nút biên (4.4) và yêu cầu chuyên gia xem xét/theo dõi ca bệnh (4.6) đã được trình bày ở Mục 5.3.3; dưới đây là 14 lược đồ tuần tự còn lại của Module 4.
+Hai lược đồ cốt lõi gồm sàng lọc AI tại nút biên (4.4) và yêu cầu chuyên gia xem xét/theo dõi ca bệnh (4.6) đã được trình bày ở Mục~\ref{sec:seq}; dưới đây là 14 lược đồ tuần tự còn lại của Module 4.
 
 \begin{figure}[H]
 \centering
@@ -492,7 +508,7 @@ Hai lược đồ cốt lõi gồm sàng lọc AI tại nút biên (4.4) và yê
 \noindent\textit{Mô tả:} Quản lý hợp tác xã tra cứu danh sách phiên kiểm tra và kết quả sàng lọc AI của thành viên thuộc đơn vị mình sau khi hệ thống xác nhận nông dân vẫn là thành viên hiện tại, kèm tải ảnh thu nhỏ từ Node HTX.
 
 \FloatBarrier
-\subsection{Module 5: Kho tri thức, trợ lý RAG và học liên kết}
+\subsection{Module 5: Kho tri thức, trợ lý RAG và học liên kết}\label{app:seq_m5}
 
 Trình bày đầy đủ 14 lược đồ tuần tự thuộc Module 5, bao gồm kho tri thức nông học, trợ lý hỏi đáp RAG và toàn bộ vòng đời huấn luyện, đánh giá, triển khai mô hình học liên kết (Cross-Silo FL).
 
@@ -594,21 +610,124 @@ Trình bày đầy đủ 14 lược đồ tuần tự thuộc Module 5, bao gồ
 \end{figure}
 \noindent\textit{Mô tả:} Kỹ sư AI quản lý các bản chụp tập kiểm thử độc lập (\texttt{DatasetSnapshot} loại \texttt{TEST\_SET}), theo dõi số lượng ảnh, phân bố nhãn và lịch sử sử dụng trong các lần đánh giá \texttt{ModelEvaluation} kèm ghi nhật ký \texttt{AuditLog}.
 
+\section{Kết quả phân tích chuyên sâu và trực quan hóa của module M1}\label{app:m1_eval}
+
+Phụ lục này tổng hợp các biểu đồ phân tích thành phần, hiệu chuẩn xác suất \cite{ref108}, sơ đồ thiết lập kiểm thử ngoài miền và bản đồ trực quan hóa lỗi bằng Grad-CAM \cite{ref110} bổ trợ cho phần đánh giá module sàng lọc bệnh lá (M1) tại Mục~\ref{sec:eval_m1}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth,height=0.38\textheight,keepaspectratio]{images/phuluc/m1/m1_ablation.png}
+\caption{Chênh lệch Macro-F1 khi hoàn nguyên từng thành phần trong quy trình huấn luyện của module M1 (điểm tô đen thể hiện khác biệt có ý nghĩa thống kê)}
+\end{figure}
+\noindent\textit{Nhận xét:} Cấu hình siêu tham số tối ưu (tốc độ học, warmup, lịch cosine và weight decay) ảnh hưởng lớn nhất tới chất lượng mô hình; khi hoàn nguyên về cấu hình cũ, Macro-F1 giảm 0,046 điểm.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth,height=0.38\textheight,keepaspectratio]{images/phuluc/m1/m1_calibration_ece.png}
+\caption{Biểu đồ độ tin cậy xác suất trên tập DEV (OOF) trước và sau khi hiệu chuẩn nhiệt độ ($T = 0{,}6116$)}
+\end{figure}
+\noindent\textit{Nhận xét:} Đường cong hiệu chuẩn sau khi áp dụng nhiệt độ $T = 0{,}6116$ (làm tròn $0{,}61$) tiệm cận sát đường chéo lý tưởng, kéo sai số hiệu chuẩn kỳ vọng (ECE) giảm từ 0,112 xuống còn 0,020.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth,height=0.38\textheight,keepaspectratio]{images/phuluc/m1/m1_test_setup.png}
+\caption{Thiết lập (a) kiểm thử tích hợp API qua \texttt{/v1/diagnose} và (b) kiểm tra Cổng 2 với các tập ảnh âm ngoài phân phối}
+\end{figure}
+\noindent\textit{Nhận xét:} Hai kịch bản kiểm thử độc lập giúp đánh giá tách bạch hiệu năng vận hành toàn chuỗi của API trên CPU và khả năng từ chối ảnh ngoài miền (iBeans \cite{ref113}, Flowers102 \cite{ref112}) của bộ lọc Mahalanobis.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{images/phuluc/m1/m1_gradcam.png}
+\caption{Bản đồ Grad-CAM của mô hình M1 triển khai: 6 ảnh dự đoán đúng (2 ảnh mỗi lớp) và 4 ảnh nhện đỏ bị phân loại nhầm thành gỉ sắt}
+\end{figure}
+\noindent\textit{Nhận xét:} Trên các mẫu đúng, vùng chú ý tập trung chính xác vào phiến lá và tổn thương bệnh lý; ở các ca nhện đỏ nhầm sang gỉ sắt, mô hình phản ứng mạnh với các đốm vàng nâu có hình thái tương đồng bào tử gỉ sắt.
+
+\section{Kết quả phân tích chuyên sâu và cấu hình huấn luyện của module M2}\label{app:m2_eval}
+
+Phụ lục này tổng hợp cấu hình 7 mô hình đối sánh trên CoLeaf-DB \cite{ref104}, kết quả chi tiết từng fold và các biểu đồ phân tích bổ trợ cho phần hiện thực và đánh giá bước đầu module đánh giá dinh dưỡng (M2) tại Mục~\ref{sec:impl_m2} và Mục~\ref{sec:eval_m2}.
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.5cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{1.2cm}|>{\raggedright\arraybackslash}p{2.7cm}|}
+\caption{Cấu hình chi tiết của 7 mô hình đối sánh trên tập CoLeaf-DB}\label{tab:m2_7models_cfg}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Mô hình} & \hd \textbf{Họ} & \hd \textbf{Cỡ ảnh} & \hd \textbf{Tham số (triệu)} & \hd \textbf{LR Backbone} & \hd \textbf{LLRD} & \hd \textbf{Kiến trúc Head} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Mô hình} & \hd \textbf{Họ} & \hd \textbf{Cỡ ảnh} & \hd \textbf{Tham số (triệu)} & \hd \textbf{LR Backbone} & \hd \textbf{LLRD} & \hd \textbf{Kiến trúc Head} \\ \hline
+\endhead
+DINOv2-B & ViT-SSL & 448$\times$448 & 86,6 & $2\times10^{-5}$ & 0,8 & \texttt{[CLS || mean]} + Linear \\ \hline
+ResNet50 + CBAM & CNN & 224$\times$224 & 24,1 & $3\times10^{-5}$ & Không & CBAM + Linear \\ \hline
+ConvNeXt-T + CBAM & CNN & 224$\times$224 & 27,9 & $3\times10^{-5}$ & Không & CBAM + Linear \\ \hline
+EfficientNet-B0 + CBAM & CNN & 224$\times$224 & 4,2 & $3\times10^{-5}$ & Không & CBAM + Linear \\ \hline
+ViT-B/16 & ViT-Sup & 448$\times$448 & 86,3 & $2\times10^{-5}$ & 0,8 & \texttt{[CLS || mean]} + Linear \\ \hline
+EfficientNet-B3 + CBAM & CNN & 300$\times$300 & 11,0 & $3\times10^{-5}$ & Không & CBAM + Linear \\ \hline
+MobileNetV3-L + CBAM & CNN & 224$\times$224 & 3,1 & $3\times10^{-5}$ & Không & CBAM + Linear \\ \hline
+\end{xltabular}
+\endgroup
+
+\begingroup\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{1.7cm}|>{\centering\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{2.1cm}|>{\centering\arraybackslash}p{2.7cm}|>{\centering\arraybackslash}p{1.6cm}|>{\centering\arraybackslash}p{1.6cm}|}
+\caption{Kết quả chi tiết từng Fold của mô hình DINOv2-B}\label{tab:m2_5fold}\\
+\hline
+\rowcolor{headbg} \hd \textbf{Fold} & \hd \textbf{Accuracy} & \hd \textbf{Macro-F1 (9 lớp)} & \hd \textbf{F1 bỏ Healthy (EMA)} & \hd \textbf{F1 bỏ Healthy (Không EMA)} & \hd \textbf{ROC-AUC} & \hd \textbf{AUPRC} \\ \hline
+\endfirsthead
+\hline
+\rowcolor{headbg} \hd \textbf{Fold} & \hd \textbf{Accuracy} & \hd \textbf{Macro-F1 (9 lớp)} & \hd \textbf{F1 bỏ Healthy (EMA)} & \hd \textbf{F1 bỏ Healthy (Không EMA)} & \hd \textbf{ROC-AUC} & \hd \textbf{AUPRC} \\ \hline
+\endhead
+Fold 1 & 84,42\% & 0,7208 & 0,8109 & 0,7161 (+0,0948) & 0,9832 & 0,8765 \\ \hline
+Fold 2 & 85,06\% & 0,8275 & 0,8059 & 0,6390 (+0,1670) & 0,9702 & 0,8201 \\ \hline
+Fold 3 & 78,43\% & 0,7457 & 0,7139 & 0,6843 (+0,0296) & 0,9622 & 0,7850 \\ \hline
+Fold 4 & 82,35\% & 0,7129 & 0,8020 & 0,7510 (+0,0510) & 0,9715 & 0,8503 \\ \hline
+Fold 5 & 86,93\% & 0,7428 & 0,8357 & 0,8093 (+0,0263) & 0,9788 & 0,8889 \\ \hline
+Trung bình $\pm$ ĐLC & 83,44\% $\pm$ 3,24\% & 0,7499 $\pm$ 0,0456 & 0,7937 $\pm$ 0,0465 & -- & 0,9732 $\pm$ 0,0081 & 0,8441 $\pm$ 0,0423 \\ \hline
+OOF (767 ảnh) & 83,44\% & 0,7695 & 0,7943 & -- & 0,9729 & 0,8308 \\ \hline
+\end{xltabular}
+\endgroup
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.38\textheight,keepaspectratio]{images/phuluc/m2/m2_per_class_f1_heatmap.png}
+\caption{So sánh chỉ số F1 từng lớp của 7 mô hình trên 767 ảnh Out-of-Fold}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{images/phuluc/m2/m2_training_curves.png}
+\caption{Đồ thị quá trình huấn luyện mô hình DINOv2-B (trung bình 5 fold $\pm$ ĐLC) qua hai giai đoạn}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\linewidth,height=0.36\textheight,keepaspectratio]{images/phuluc/m2/m2_per_class_prf1.png}
+\caption{Biểu đồ Precision, Recall và F1-score trên từng lớp của mô hình DINOv2-B}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.36\textheight,keepaspectratio]{images/phuluc/m2/m2_roc_pr_curves.png}
+\caption{Đường cong ROC và Precision--Recall theo từng lớp thiếu dinh dưỡng của mô hình DINOv2-B}
+\end{figure}
+
 \section{Danh mục đường dẫn tài liệu và lược đồ thiết kế chi tiết}\label{app:links}
 
-Phụ lục này tổng hợp đường dẫn tới các tệp lược đồ độ phân giải gốc, đặc tả API và bản thiết kế giao diện được tham chiếu trong Chương 5. Các hạng mục chưa có liên kết lưu trữ được để trống để nhóm bổ sung sau.
+Phụ lục này tổng hợp đường dẫn tới các tệp lược đồ độ phân giải gốc, đặc tả API và bản thiết kế giao diện của hệ thống.
 
 \urldef\urlActivity\url{https://drive.google.com/file/d/1CkEgrffZV3gJKKE0k7CXnl2mp4p8bevo/view?usp=drivesdk}
 \urldef\urlUseCase\url{https://drive.google.com/file/d/18tUbSdDBMGPKMr58lLjPA0BtcJhrizT6/view?usp=sharing}
+\urldef\urlComp\url{https://drive.google.com/file/d/1PX9JLuNw08Y0eWxlyAHRNeI8_Gvq138M/view?usp=sharing}
 \urldef\urlSitemap\url{https://drive.google.com/file/d/1Zgm2yfKO5NQk2F1g6YAGesoxYlnZa5xj/view?usp=sharing}
 \urldef\urlSeqOne\url{https://drive.google.com/file/d/1rLGV4gcsUgVw7ftNWq67jcH_E53t5YNC/view?usp=drivesdk}
 \urldef\urlSeqTwo\url{https://drive.google.com/file/d/1S1P-FBRqiINDylt4eXHwKZ8X_HZeqOXo/view?usp=drivesdk}
 \urldef\urlSeqThree\url{https://drive.google.com/file/d/1bbiRrCCfuJF4W2ozMsPFD-VqgbX5GOP5/view?usp=drivesdk}
 \urldef\urlSeqFour\url{https://drive.google.com/file/d/1mHnP1iPngPZi3LGI3QH_aVQWzvSH942K/view?usp=drivesdk}
 \urldef\urlSeqFive\url{https://drive.google.com/file/d/1g7uC7DVUV5n5ZYLrYm5XG34OF8cZ08zK/view?usp=drivesdk}
+\urldef\urlEerd\url{https://drive.google.com/file/d/1rOT8IuVcmqk0guxKxUlT7362rdU5YmBL/view}
 \urldef\urlMapping\url{https://drive.google.com/file/d/1j_CpZj3bkMTKxpA0v5AK16GbcsSdrnBf/view?usp=sharing}
 \urldef\urlApi\url{https://app.swaggerhub.com/apis-docs/hcmut-26b/CoffeeFedCareAPI/1.0.0?view=uiDocs}
 \urldef\urlFigmaMobile\url{https://www.figma.com/design/Yl7jap1diRtfr5tinLbaaW/Mobile-App-CoffeeFed-Care?node-id=417-1057&p=f&t=vn9o8n77d3uXdanO-0}
+\urldef\urlFigmaWeb\url{https://www.figma.com/design/Yl7jap1diRtfr5tinLbaaW/Mobile-App-CoffeeFed-Care?node-id=395-1057&t=0Hp5NZqutv52IsrF-1}
 
 \begingroup\footnotesize
 \renewcommand{\arraystretch}{1.15}
@@ -621,52 +740,19 @@ Phụ lục này tổng hợp đường dẫn tới các tệp lược đồ đ�
 \hline
 \rowcolor{headbg} \hd \textbf{Hạng mục tài liệu / lược đồ} & \hd \textbf{Mục tham chiếu} & \hd \textbf{Đường dẫn chi tiết} \\ \hline
 \endhead
-Sơ đồ hoạt động (Activity Diagrams) & Mục 5.1.1 & \urlActivity \\ \hline
-Sơ đồ Use Case (5 module) & Mục 5.1.2 & \urlUseCase \\ \hline
-Sơ đồ kiến trúc hệ thống (Component Diagram) & Mục 5.3.1 &  \\ \hline
-Sơ đồ thiết kế Sitemap & Mục 5.3.2 & \urlSitemap \\ \hline
-Lược đồ tuần tự -- Module 1 (.drawio) & Mục 5.3.3, Phụ lục B.1 & \urlSeqOne \\ \hline
-Lược đồ tuần tự -- Module 2 (.drawio) & Mục 5.3.3, Phụ lục B.2 & \urlSeqTwo \\ \hline
-Lược đồ tuần tự -- Module 3 (.drawio) & Mục 5.3.3, Phụ lục B.3 & \urlSeqThree \\ \hline
-Lược đồ tuần tự -- Module 4 (.drawio) & Mục 5.3.3, Phụ lục B.4 & \urlSeqFour \\ \hline
-Lược đồ tuần tự -- Module 5 (.drawio) & Mục 5.3.3, Phụ lục B.5 & \urlSeqFive \\ \hline
-Lược đồ thực thể liên kết mở rộng (EERD) & Mục 5.3.4.1, Phụ lục A &  \\ \hline
-Lược đồ ánh xạ từ EERD (Mapping) & Mục 5.3.4.2 & \urlMapping \\ \hline
-Kiến trúc mô hình AI (M1, M2, M3) & Mục 5.3.5 &  \\ \hline
-Đặc tả RESTful API (OpenAPI 3.0.3 -- SwaggerHub) & Mục 5.3.6 & \urlApi \\ \hline
-Thiết kế giao diện Mobile App (Figma) & Mục 5.3.7.1 & \urlFigmaMobile \\ \hline
-Thiết kế giao diện Web Portal (Figma) & Mục 5.3.7.2 &  \\ \hline
+Sơ đồ hoạt động (Activity Diagrams) & Mục~\ref{sec:activity} & \urlActivity \\ \hline
+Sơ đồ Use Case (5 module) & Mục~\ref{sec:usecase} & \urlUseCase \\ \hline
+Sơ đồ kiến trúc hệ thống (Component Diagram) & Mục~\ref{sec:sys_arch} & \urlComp \\ \hline
+Sơ đồ thiết kế Sitemap & Mục~\ref{sec:sitemap} & \urlSitemap \\ \hline
+Lược đồ tuần tự -- Module 1 (.drawio) & Mục~\ref{sec:seq}, Phụ lục~\ref{app:seq_m1} & \urlSeqOne \\ \hline
+Lược đồ tuần tự -- Module 2 (.drawio) & Mục~\ref{sec:seq}, Phụ lục~\ref{app:seq_m2} & \urlSeqTwo \\ \hline
+Lược đồ tuần tự -- Module 3 (.drawio) & Mục~\ref{sec:seq}, Phụ lục~\ref{app:seq_m3} & \urlSeqThree \\ \hline
+Lược đồ tuần tự -- Module 4 (.drawio) & Mục~\ref{sec:seq}, Phụ lục~\ref{app:seq_m4} & \urlSeqFour \\ \hline
+Lược đồ tuần tự -- Module 5 (.drawio) & Mục~\ref{sec:seq}, Phụ lục~\ref{app:seq_m5} & \urlSeqFive \\ \hline
+Lược đồ thực thể liên kết mở rộng (EERD) & Mục~\ref{sec:db_conceptual}, Phụ lục~\ref{app:eerd} & \urlEerd \\ \hline
+Lược đồ ánh xạ từ EERD (Mapping) & Mục~\ref{sec:db_logical} & \urlMapping \\ \hline
+Đặc tả RESTful API (OpenAPI 3.0.3 -- SwaggerHub) & Mục~\ref{sec:api_design} & \urlApi \\ \hline
+Thiết kế giao diện Mobile App (Figma) & Mục~\ref{sec:ui_mobile} & \urlFigmaMobile \\ \hline
+Thiết kế giao diện Web Portal (Figma) & Mục~\ref{sec:ui_web} & \urlFigmaWeb \\ \hline
 \end{xltabular}
 \endgroup
-
-\section{Kết quả phân tích chuyên sâu và trực quan hóa của module M1}\label{app:m1_eval}
-
-Phụ lục này tổng hợp các biểu đồ phân tích thành phần, hiệu chuẩn xác suất, sơ đồ thiết lập kiểm thử ngoài miền và bản đồ trực quan hóa lỗi bằng Grad-CAM bổ trợ cho phần đánh giá module sàng lọc bệnh lá (M1) tại Mục 7.1.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.90\linewidth,height=0.38\textheight,keepaspectratio]{images/phuluc/m1/m1_ablation.png}
-\caption{Chênh lệch Macro-F1 khi hoàn nguyên từng thành phần trong quy trình huấn luyện của module M1 (điểm tô đen thể hiện khác biệt có ý nghĩa thống kê)}
-\end{figure}
-\noindent\textit{Nhận xét:} Cấu hình siêu tham số tối ưu (tốc độ học, warmup, lịch cosine và weight decay) ảnh hưởng lớn nhất tới chất lượng mô hình; khi hoàn nguyên về cấu hình cũ, Macro-F1 giảm 0,046 điểm.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.82\linewidth,height=0.38\textheight,keepaspectratio]{images/phuluc/m1/m1_calibration_ece.png}
-\caption{Biểu đồ độ tin cậy xác suất trên tập DEV (OOF) trước và sau khi hiệu chuẩn nhiệt độ ($T = 0{,}61$)}
-\end{figure}
-\noindent\textit{Nhận xét:} Đường cong hiệu chuẩn sau khi áp dụng nhiệt độ $T = 0{,}61$ tiệm cận sát đường chéo lý tưởng, kéo sai số hiệu chuẩn kỳ vọng (ECE) giảm từ 0,112 xuống còn 0,020.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.90\linewidth,height=0.38\textheight,keepaspectratio]{images/phuluc/m1/m1_test_setup.png}
-\caption{Thiết lập (a) kiểm thử tích hợp API qua \texttt{/v1/diagnose} và (b) kiểm tra Cổng 2 với các tập ảnh âm ngoài phân phối}
-\end{figure}
-\noindent\textit{Nhận xét:} Hai kịch bản kiểm thử độc lập giúp đánh giá tách bạch hiệu năng vận hành toàn chuỗi của API trên CPU và khả năng từ chối ảnh ngoài miền (iBeans, Flowers102) của bộ lọc Mahalanobis.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{images/phuluc/m1/m1_gradcam.png}
-\caption{Bản đồ Grad-CAM của mô hình M1 triển khai: 6 ảnh dự đoán đúng (2 ảnh mỗi lớp) và 4 ảnh nhện đỏ bị phân loại nhầm thành gỉ sắt}
-\end{figure}
-\noindent\textit{Nhận xét:} Trên các mẫu đúng, vùng chú ý tập trung chính xác vào phiến lá và tổn thương bệnh lý; ở các ca nhện đỏ nhầm sang gỉ sắt, mô hình phản ứng mạnh với các đốm vàng nâu có hình thái tương đồng bào tử gỉ sắt.
