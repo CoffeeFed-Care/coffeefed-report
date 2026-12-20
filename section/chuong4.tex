@@ -185,12 +185,12 @@ SA-02 & Bộ định thời «system» & Tác nhân hệ thống xử lý các t
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Module} & \hd \textbf{Tên chức năng} & \hd \textbf{Mô tả} \\ \hline
 \endhead
-FR-MD01-01 & MD01 & Đăng ký tài khoản & Tạo tài khoản mới với thông tin đăng ký và xác minh số điện thoại qua OTP. \\ \hline
-FR-MD01-02 & MD01 & Đăng nhập bằng tài khoản và mật khẩu & Truy cập hệ thống bằng tên đăng nhập và mật khẩu đã đăng ký. \\ \hline
-FR-MD01-03 & MD01 & Đăng nhập bằng tài khoản Google & Truy cập hệ thống qua tài khoản Google (lần đầu cần xác minh OTP). \\ \hline
-FR-MD01-05 & MD01 & Yêu cầu cấp lại mật khẩu & Gửi yêu cầu khôi phục mật khẩu khi quên, kèm bước xác minh OTP. \\ \hline
-FR-MD01-21 & MD01 & Đăng nhập hệ thống & Luồng đăng nhập chung, điều hướng sang đăng nhập mật khẩu hoặc Google. \\ \hline
-FR-MD01-22 & MD01 & Xác minh số điện thoại bằng OTP & Xác thực số điện thoại qua mã OTP khi đăng ký hoặc đăng nhập Google lần đầu. \\ \hline
+FR-MD01-01 & MD01 & Đăng nhập hệ thống & Luồng đăng nhập chung, điều hướng sang đăng nhập mật khẩu hoặc Google. \\ \hline
+FR-MD01-02 & MD01 & Đăng ký tài khoản & Tạo tài khoản mới với thông tin đăng ký và xác minh số điện thoại qua OTP. \\ \hline
+FR-MD01-03 & MD01 & Đăng nhập bằng tài khoản và mật khẩu & Truy cập hệ thống bằng tên đăng nhập và mật khẩu đã đăng ký. \\ \hline
+FR-MD01-04 & MD01 & Đăng nhập bằng tài khoản Google & Truy cập hệ thống qua tài khoản Google (lần đầu cần xác minh OTP). \\ \hline
+FR-MD01-05 & MD01 & Xác minh số điện thoại bằng OTP & Xác thực số điện thoại qua mã OTP khi đăng ký hoặc đăng nhập Google lần đầu. \\ \hline
+FR-MD01-06 & MD01 & Yêu cầu cấp lại mật khẩu & Gửi yêu cầu khôi phục mật khẩu khi quên, kèm bước xác minh OTP. \\ \hline
 \end{xltabular}
 \endgroup
 
@@ -204,60 +204,63 @@ FR-MD01-22 & MD01 & Xác minh số điện thoại bằng OTP & Xác thực số
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Module} & \hd \textbf{Tên chức năng} & \hd \textbf{Mô tả} \\ \hline
 \endhead
-FR-MD01-02 & MD01 & Đăng nhập bằng tài khoản và mật khẩu & Xác thực vào hệ thống bằng tài khoản và mật khẩu đã đăng ký. \\ \hline
-FR-MD01-03 & MD01 & Đăng nhập bằng tài khoản Google & Xác thực qua tài khoản Google (lần đầu cần xác minh OTP). \\ \hline
-FR-MD01-04 & MD01 & Đăng xuất khỏi hệ thống & Kết thúc phiên làm việc hiện tại. \\ \hline
-FR-MD01-05 & MD01 & Yêu cầu cấp lại mật khẩu & Khôi phục mật khẩu khi quên qua bước xác minh OTP. \\ \hline
-FR-MD01-06 & MD01 & Xem thông tin cá nhân & Xem thông tin hồ sơ đang lưu trong tài khoản. \\ \hline
-FR-MD01-07 & MD01 & Cập nhật thông tin cá nhân & Chỉnh sửa thông tin cá nhân khi có thay đổi. \\ \hline
-FR-MD01-08 & MD01 & Đổi mật khẩu & Thay mật khẩu hiện tại bằng mật khẩu mới. \\ \hline
-FR-MD01-21 & MD01 & Đăng nhập hệ thống & Luồng đăng nhập chung, điều hướng sang đăng nhập mật khẩu hoặc Google. \\ \hline
-FR-MD01-22 & MD01 & Xác minh số điện thoại bằng OTP & Nhập mã OTP để xác thực số điện thoại khi cần. \\ \hline
-FR-MD01-23 & MD01 & Xem thông báo & Xem danh sách thông báo gửi đến tài khoản. \\ \hline
-FR-MD01-24 & MD01 & Đánh dấu thông báo đã đọc & Chuyển trạng thái thông báo từ chưa đọc sang đã đọc. \\ \hline
-FR-MD01-25 & MD01 & Thiết lập khóa ký đồng ý trên thiết bị & Tạo và gắn khóa ký điện tử trên thiết bị cá nhân (phối hợp với Node Agent). \\ \hline
-FR-MD01-26 & MD01 & Đăng ký lại khóa ký đồng ý & Gửi yêu cầu cấp lại khóa ký khi đổi hoặc mất thiết bị cũ. \\ \hline
-FR-MD01-27 & MD01 & Hủy yêu cầu đăng ký lại khóa & Hủy yêu cầu đăng ký lại khóa ký đang chờ xử lý. \\ \hline
-FR-MD01-28 & MD01 & Ký xác nhận bằng khóa trên thiết bị & Dùng khóa trên thiết bị để ký xác nhận các thao tác cần đồng thuận. \\ \hline
+FR-MD01-01 & MD01 & Đăng nhập hệ thống & Luồng đăng nhập chung, điều hướng sang đăng nhập mật khẩu hoặc Google. \\ \hline
+FR-MD01-03 & MD01 & Đăng nhập bằng tài khoản và mật khẩu & Xác thực vào hệ thống bằng tài khoản và mật khẩu đã đăng ký. \\ \hline
+FR-MD01-04 & MD01 & Đăng nhập bằng tài khoản Google & Xác thực qua tài khoản Google (lần đầu cần xác minh OTP). \\ \hline
+FR-MD01-05 & MD01 & Xác minh số điện thoại bằng OTP & Nhập mã OTP để xác thực số điện thoại khi cần. \\ \hline
+FR-MD01-06 & MD01 & Yêu cầu cấp lại mật khẩu & Khôi phục mật khẩu khi quên qua bước xác minh OTP. \\ \hline
+FR-MD01-07 & MD01 & Đăng xuất khỏi hệ thống & Kết thúc phiên làm việc hiện tại. \\ \hline
+FR-MD01-08 & MD01 & Xem thông tin cá nhân & Xem thông tin hồ sơ đang lưu trong tài khoản. \\ \hline
+FR-MD01-09 & MD01 & Cập nhật thông tin cá nhân & Chỉnh sửa thông tin cá nhân khi có thay đổi. \\ \hline
+FR-MD01-10 & MD01 & Đổi mật khẩu & Thay mật khẩu hiện tại bằng mật khẩu mới. \\ \hline
+FR-MD01-11 & MD01 & Xem thông báo & Xem danh sách thông báo gửi đến tài khoản. \\ \hline
+FR-MD01-12 & MD01 & Đánh dấu thông báo đã đọc & Chuyển trạng thái thông báo từ chưa đọc sang đã đọc. \\ \hline
+FR-MD01-13 & MD01 & Thiết lập khóa ký đồng ý trên thiết bị & Tạo và gắn khóa ký điện tử trên thiết bị cá nhân (phối hợp với Node Agent). \\ \hline
+FR-MD01-14 & MD01 & Ký xác nhận bằng khóa trên thiết bị & Dùng khóa trên thiết bị để ký xác nhận các thao tác cần đồng thuận. \\ \hline
+FR-MD01-15 & MD01 & Đăng ký lại khóa ký đồng ý & Gửi yêu cầu cấp lại khóa ký khi đổi hoặc mất thiết bị cũ. \\ \hline
+FR-MD01-16 & MD01 & Hủy yêu cầu đăng ký lại khóa & Hủy yêu cầu đăng ký lại khóa ký đang chờ xử lý. \\ \hline
 FR-MD02-01 & MD02 & Xem danh sách hợp tác xã & Xem danh sách các HTX đang hoạt động trên hệ thống. \\ \hline
-FR-MD02-03 & MD02 & Lọc theo điều kiện & Lọc danh sách HTX theo khu vực, quy mô hoặc tiêu chí mong muốn. \\ \hline
-FR-MD02-05 & MD02 & Xem chi tiết thông tin hợp tác xã & Xem thông tin giới thiệu, lĩnh vực hoạt động và điều kiện tham gia của một HTX. \\ \hline
-FR-MD02-06 & MD02 & Gửi yêu cầu tham gia HTX & Nộp đơn xin gia nhập một HTX đã chọn. \\ \hline
-FR-MD02-07 & MD02 & Đính kèm hồ sơ được yêu cầu & Tải lên các giấy tờ cần thiết theo yêu cầu của HTX khi nộp đơn. \\ \hline
-FR-MD01-08 & MD02 & Xem trạng thái yêu cầu & Theo dõi đơn xin gia nhập đang chờ duyệt, đã duyệt hay bị từ chối. \\ \hline
-FR-MD02-09 & MD02 & Hủy yêu cầu tham gia HTX & Rút lại đơn xin gia nhập khi HTX chưa xác nhận. \\ \hline
-FR-MD02-10 & MD02 & Xem thông tin hợp tác xã đang tham gia & Xem thông tin các HTX mà nông dân hiện là thành viên. \\ \hline
-FR-MD02-11 & MD02 & Rời hợp tác xã đang tham gia & Gửi yêu cầu rút khỏi một HTX đang tham gia. \\ \hline
+FR-MD02-02 & MD02 & Lọc theo điều kiện & Lọc danh sách HTX theo khu vực, quy mô hoặc tiêu chí mong muốn. \\ \hline
+FR-MD02-03 & MD02 & Xem chi tiết thông tin hợp tác xã & Xem thông tin giới thiệu, lĩnh vực hoạt động và điều kiện tham gia của một HTX. \\ \hline
+FR-MD02-04 & MD02 & Gửi yêu cầu tham gia HTX & Nộp đơn xin gia nhập một HTX đã chọn. \\ \hline
+FR-MD02-05 & MD02 & Đính kèm hồ sơ được yêu cầu & Tải lên các giấy tờ cần thiết theo yêu cầu của HTX khi nộp đơn. \\ \hline
+FR-MD02-06 & MD02 & Xem trạng thái yêu cầu & Theo dõi đơn xin gia nhập đang chờ duyệt, đã duyệt hay bị từ chối. \\ \hline
+FR-MD02-07 & MD02 & Hủy yêu cầu tham gia HTX & Rút lại đơn xin gia nhập khi HTX chưa xác nhận. \\ \hline
+FR-MD02-08 & MD02 & Xem thông tin hợp tác xã đang tham gia & Xem thông tin các HTX mà nông dân hiện là thành viên. \\ \hline
+FR-MD02-09 & MD02 & Rời hợp tác xã đang tham gia & Gửi yêu cầu rút khỏi một HTX đang tham gia. \\ \hline
 FR-MD03-01 & MD03 & Thêm khu trồng mới & Khai báo khu trồng mới gồm vị trí, diện tích, giống cây và thông số kỹ thuật. \\ \hline
-FR-MD03-06 & MD03 & Xem danh sách khu trồng & Xem toàn bộ các khu trồng thuộc quyền quản lý. \\ \hline
-FR-MD03-07 & MD03 & Tìm kiếm và lọc khu trồng & Tìm nhanh khu trồng theo tên, trạng thái hoặc mùa vụ. \\ \hline
-FR-MD03-08 & MD03 & Xem chi tiết khu trồng & Xem thông tin đầy đủ của một khu trồng và dữ liệu sản xuất liên quan. \\ \hline
-FR-MD03-09 & MD03 & Cập nhật thông tin khu trồng & Chỉnh sửa diện tích, vị trí, giống cây khi thực tế thay đổi. \\ \hline
+FR-MD03-02 & MD03 & Vẽ ranh giới khu trồng trên bản đồ & Khoanh vùng tọa độ ranh giới khu trồng trực tiếp trên bản đồ khi tạo mới hoặc cập nhật. \\ \hline
+FR-MD03-03 & MD03 & Xem danh sách khu trồng & Xem toàn bộ các khu trồng thuộc quyền quản lý. \\ \hline
+FR-MD03-04 & MD03 & Xem chi tiết khu trồng & Xem thông tin đầy đủ của một khu trồng và dữ liệu sản xuất liên quan. \\ \hline
+FR-MD03-05 & MD03 & Cập nhật thông tin khu trồng & Chỉnh sửa diện tích, vị trí, giống cây khi thực tế thay đổi. \\ \hline
+FR-MD03-06 & MD03 & Quản lý mùa vụ canh tác & Tạo, theo dõi và cập nhật thông tin các mùa vụ. \\ \hline
+FR-MD03-07 & MD03 & Thêm nhật ký canh tác & Luồng ghi nhật ký chung, hỗ trợ chọn nhập tay hoặc nhập bằng giọng nói. \\ \hline
+FR-MD03-08 & MD03 & Thêm nhật ký canh tác thủ công & Nhập tay nội dung công việc, thời gian và vật tư đã dùng vào nhật ký. \\ \hline
+FR-MD03-09 & MD03 & Thêm nhật ký canh tác bằng giọng nói & Ghi âm công việc đã làm để hệ thống chuyển thành bản ghi nhật ký. \\ \hline
 FR-MD03-10 & MD03 & Xem nhật ký canh tác & Xem lại toàn bộ lịch sử chăm sóc đã ghi tại khu trồng. \\ \hline
-FR-MD03-11 & MD03 & Thêm nhật ký canh tác bằng giọng nói & Ghi âm công việc đã làm để hệ thống chuyển thành bản ghi nhật ký. \\ \hline
+FR-MD03-11 & MD03 & Sửa / xóa nhật ký canh tác & Chỉnh sửa hoặc xóa bản ghi nhật ký đã tạo trong khu trồng. \\ \hline
 FR-MD03-12 & MD03 & Nhận gợi ý công việc cần thực hiện theo giai đoạn & Xem danh sách việc nên làm ứng với giai đoạn sinh trưởng của cây. \\ \hline
-FR-MD03-13 & MD03 & Thêm nhật ký canh tác thủ công & Nhập tay nội dung công việc, thời gian và vật tư đã dùng vào nhật ký. \\ \hline
+FR-MD03-13 & MD03 & Xem thời tiết môi trường & Theo dõi thông tin thời tiết, độ ẩm và môi trường tại khu trồng. \\ \hline
 FR-MD03-14 & MD03 & Xem danh sách cảnh báo khu vực dịch bệnh & Xem các cảnh báo dịch bệnh đang xuất hiện gần khu vực canh tác. \\ \hline
 FR-MD03-15 & MD03 & Xem chi tiết cảnh báo khu vực dịch bệnh & Đọc thông tin mức độ, phạm vi và khuyến cáo của một cảnh báo cụ thể. \\ \hline
-FR-MD03-17 & MD03 & Xem thời tiết môi trường & Theo dõi thông tin thời tiết, độ ẩm và môi trường tại khu trồng. \\ \hline
-FR-MD03-18 & MD03 & Quản lý mùa vụ canh tác & Tạo, theo dõi và cập nhật thông tin các mùa vụ. \\ \hline
-FR-MD01-21 & MD03 & Thêm nhật ký canh tác & Luồng ghi nhật ký chung, hỗ trợ chọn nhập tay hoặc nhập bằng giọng nói. \\ \hline
-FR-MD03-22 & MD03 & Vẽ ranh giới khu trồng trên bản đồ & Khoanh vùng tọa độ ranh giới khu trồng trực tiếp trên bản đồ khi tạo mới hoặc cập nhật. \\ \hline
-FR-MD03-23 & MD03 & Sửa / xóa nhật ký canh tác & Chỉnh sửa hoặc xóa bản ghi nhật ký đã tạo trong khu trồng. \\ \hline
 FR-MD04-01 & MD04 & Yêu cầu sàng lọc sức khỏe bằng AI & Gửi yêu cầu phân tích sức khỏe cây trồng kèm dữ liệu quan sát. \\ \hline
 FR-MD04-02 & MD04 & Cung cấp ảnh cây & Chụp hoặc tải lên ảnh lá cây cần kiểm tra. \\ \hline
 FR-MD04-03 & MD04 & Xem hướng dẫn cung cấp ảnh & Xem hướng dẫn góc chụp, ánh sáng để ảnh đạt chuẩn đầu vào. \\ \hline
 FR-MD04-04 & MD04 & Bổ sung / thay ảnh & Thêm ảnh mới hoặc thay thế ảnh cũ bị mờ, thiếu góc. \\ \hline
 FR-MD04-05 & MD04 & Xem kết quả sàng lọc AI & Xem dự đoán tình trạng bệnh và độ tin cậy do AI trả về. \\ \hline
-FR-MD04-06 & MD04 & Yêu cầu chuyên gia xem xét & Chuyển ca sang chuyên gia khi độ tin cậy thấp hoặc nông dân muốn kiểm tra kỹ hơn. \\ \hline
+FR-MD04-06 & MD04 & Xem lịch sử kết quả kiểm tra & Xem lại các lần sàng lọc sức khỏe cây trước đây. \\ \hline
+FR-MD04-07 & MD04 & Yêu cầu chuyên gia xem xét & Chuyển ca sang chuyên gia khi độ tin cậy thấp hoặc nông dân muốn kiểm tra kỹ hơn. \\ \hline
 FR-MD04-08 & MD04 & Theo dõi tiến độ yêu cầu chuyên gia & Xem trạng thái xử lý ca từ lúc gửi đến khi có phản hồi. \\ \hline
-FR-MD04-09 & MD04 & Xem lịch sử kết quả kiểm tra & Xem lại các lần sàng lọc sức khỏe cây trước đây. \\ \hline
-FR-MD04-10 & MD04 & Tư vấn và hỏi đáp chatbot AI & Đặt câu hỏi và nhận giải đáp nhanh từ chatbot AI. \\ \hline
-FR-MD04-19 & MD04 & Xem yêu cầu bổ sung thông tin & Xem nội dung chuyên gia yêu cầu cung cấp thêm cho ca đang xét. \\ \hline
-FR-MD04-20 & MD04 & Bổ sung thông tin & Gửi thêm ảnh hoặc mô tả triệu chứng theo yêu cầu của chuyên gia. \\ \hline
-FR-MD04-21 & MD04 & Xem phản hồi xử lý chuyên gia & Đọc kết luận và hướng xử lý do chuyên gia gửi lại. \\ \hline
-FR-MD04-25 & MD04 & Chat với chuyên gia & Trao đổi trực tiếp qua tin nhắn với chuyên gia phụ trách ca. \\ \hline
+FR-MD04-09 & MD04 & Xem yêu cầu bổ sung thông tin & Xem nội dung chuyên gia yêu cầu cung cấp thêm cho ca đang xét. \\ \hline
+FR-MD04-10 & MD04 & Bổ sung thông tin & Gửi thêm ảnh hoặc mô tả triệu chứng theo yêu cầu của chuyên gia. \\ \hline
+FR-MD04-11 & MD04 & Xem phản hồi xử lý chuyên gia & Đọc kết luận và hướng xử lý do chuyên gia gửi lại. \\ \hline
+FR-MD04-33 & MD04 & Trao đổi trực tiếp nông dân - chuyên gia về ca (chat) & Trao đổi trực tiếp qua tin nhắn với chuyên gia phụ trách ca. \\ \hline
+FR-MD04-35 & MD04 & Tư vấn và hỏi đáp chatbot AI & Đặt câu hỏi và nhận giải đáp nhanh từ chatbot AI. \\ \hline
 FR-MD05-1 & MD05 & Truy cập thư viện tri thức & Mở kho bài viết, tài liệu kỹ thuật canh tác và phòng trừ sâu bệnh. \\ \hline
+FR-MD04-12 & MD04 & Đồng ý chia sẻ dữ liệu cho chuyên gia hệ thống & Cho phép chia sẻ dữ liệu ca bệnh ra ngoài HTX. \\ \hline
+FR-MD04-13 & MD04 & Xem nhật ký dữ liệu đã chia sẻ ra ngoài HTX & Tra cứu lịch sử chia sẻ dữ liệu của mình. \\ \hline
+FR-MD04-34 & MD04 & Nghe đọc nội dung bằng giọng nói (Text-to-Speech) & Nghe đọc khuyến nghị và nội dung tư vấn. \\ \hline
+FR-MD05-01 & MD05 & Truy cập thư viện tri thức & Mở thư viện tri thức chung của hệ thống. \\ \hline
 FR-MD05-02 & MD05 & Tìm kiếm trên thư viện tri thức & Tìm bài viết trong thư viện theo từ khóa hoặc chủ đề. \\ \hline
 \end{xltabular}
 \endgroup
@@ -272,48 +275,53 @@ FR-MD05-02 & MD05 & Tìm kiếm trên thư viện tri thức & Tìm bài viết 
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Module} & \hd \textbf{Tên chức năng} & \hd \textbf{Mô tả} \\ \hline
 \endhead
-FR-MD01-02 & MD01 & Đăng nhập bằng tài khoản và mật khẩu & Xác thực vào hệ thống bằng tài khoản và mật khẩu đã đăng ký. \\ \hline
-FR-MD01-03 & MD01 & Đăng nhập bằng tài khoản Google & Xác thực qua tài khoản Google (lần đầu cần xác minh OTP). \\ \hline
-FR-MD01-04 & MD01 & Đăng xuất khỏi hệ thống & Kết thúc phiên làm việc hiện tại. \\ \hline
-FR-MD01-05 & MD01 & Yêu cầu cấp lại mật khẩu & Khôi phục mật khẩu khi quên qua bước xác minh OTP. \\ \hline
-FR-MD01-06 & MD01 & Xem thông tin cá nhân & Xem thông tin hồ sơ đang lưu trong tài khoản. \\ \hline
-FR-MD01-07 & MD01 & Cập nhật thông tin cá nhân & Chỉnh sửa thông tin cá nhân khi có thay đổi. \\ \hline
-FR-MD01-08 & MD01 & Đổi mật khẩu & Thay mật khẩu hiện tại bằng mật khẩu mới. \\ \hline
-FR-MD01-21 & MD01 & Đăng nhập hệ thống & Luồng đăng nhập chung, điều hướng sang đăng nhập mật khẩu hoặc Google. \\ \hline
-FR-MD01-22 & MD01 & Xác minh số điện thoại bằng OTP & Nhập mã OTP để xác thực số điện thoại khi cần. \\ \hline
-FR-MD01-23 & MD01 & Xem thông báo & Xem danh sách thông báo gửi đến tài khoản. \\ \hline
-FR-MD01-24 & MD01 & Đánh dấu thông báo đã đọc & Chuyển trạng thái thông báo từ chưa đọc sang đã đọc. \\ \hline
-FR-MD01-09 & MD01 & Đăng ký hợp tác xã & Nộp hồ sơ đăng ký tham gia nền tảng cho HTX, có thể khai báo chuyên gia ban đầu. \\ \hline
-FR-MD01-27 & MD01 & Hủy yêu cầu đăng ký lại khóa & Hủy yêu cầu đăng ký lại khóa ký đồng ý trên thiết bị khi cần. \\ \hline
-FR-MD02-12 & MD02 & Xem danh sách yêu cầu tham gia & Xem các đơn xin gia nhập HTX do nông dân gửi lên. \\ \hline
-FR-MD02-13 & MD02 & Xem chi tiết yêu cầu tham gia & Kiểm tra hồ sơ và thông tin đính kèm trong từng đơn. \\ \hline
-FR-MD02-14 & MD02 & Phê duyệt yêu cầu tham gia & Chấp thuận nông dân trở thành thành viên chính thức của HTX. \\ \hline
-FR-MD02-15 & MD02 & Từ chối yêu cầu tham gia & Từ chối đơn xin gia nhập không đạt điều kiện. \\ \hline
-FR-MD02-16 & MD02 & Xem thông tin HTX & Xem hồ sơ thông tin hiện tại của HTX. \\ \hline
-FR-MD02-17 & MD02 & Cập nhật thông tin HTX & Chỉnh sửa thông tin liên hệ và mô tả nghiệp vụ của HTX. \\ \hline
-FR-MD02-18 & MD02 & Xem danh sách thành viên & Xem toàn bộ thành viên thuộc HTX. \\ \hline
-FR-MD02-19 & MD02 & Xem chi tiết thành viên & Xem hồ sơ chi tiết của một thành viên cụ thể. \\ \hline
-FR-MD02-20 & MD02 & Cập nhật trạng thái thành viên & Chuyển trạng thái hoạt động của thành viên theo quy định HTX. \\ \hline
-FR-MD02-29 & MD02 & Ghi danh node HTX & Đăng ký node biên của HTX vào hệ thống (phối hợp với Node Agent). \\ \hline
-FR-MD02-30 & MD02 & Xem trạng thái và sức khỏe node & Theo dõi tình trạng kết nối và tài nguyên của node HTX. \\ \hline
-FR-MD02-31 & MD02 & Xem nhật ký hoạt động node & Kiểm tra logs vận hành phát sinh tại node của HTX. \\ \hline
+FR-MD01-01 & MD01 & Đăng nhập hệ thống & Luồng đăng nhập chung, điều hướng sang đăng nhập mật khẩu hoặc Google. \\ \hline
+FR-MD01-03 & MD01 & Đăng nhập bằng tài khoản và mật khẩu & Xác thực vào hệ thống bằng tài khoản và mật khẩu đã đăng ký. \\ \hline
+FR-MD01-04 & MD01 & Đăng nhập bằng tài khoản Google & Xác thực qua tài khoản Google (lần đầu cần xác minh OTP). \\ \hline
+FR-MD01-05 & MD01 & Xác minh số điện thoại bằng OTP & Nhập mã OTP để xác thực số điện thoại khi cần. \\ \hline
+FR-MD01-06 & MD01 & Yêu cầu cấp lại mật khẩu & Khôi phục mật khẩu khi quên qua bước xác minh OTP. \\ \hline
+FR-MD01-07 & MD01 & Đăng xuất khỏi hệ thống & Kết thúc phiên làm việc hiện tại. \\ \hline
+FR-MD01-08 & MD01 & Xem thông tin cá nhân & Xem thông tin hồ sơ đang lưu trong tài khoản. \\ \hline
+FR-MD01-09 & MD01 & Cập nhật thông tin cá nhân & Chỉnh sửa thông tin cá nhân khi có thay đổi. \\ \hline
+FR-MD01-10 & MD01 & Đổi mật khẩu & Thay mật khẩu hiện tại bằng mật khẩu mới. \\ \hline
+FR-MD01-11 & MD01 & Xem thông báo & Xem danh sách thông báo gửi đến tài khoản. \\ \hline
+FR-MD01-12 & MD01 & Đánh dấu thông báo đã đọc & Chuyển trạng thái thông báo từ chưa đọc sang đã đọc. \\ \hline
+FR-MD01-16 & MD01 & Hủy yêu cầu đăng ký lại khóa & Hủy yêu cầu đăng ký lại khóa ký đồng ý trên thiết bị khi cần. \\ \hline
+FR-MD02-10 & MD02 & Xem danh sách yêu cầu tham gia & Xem các đơn xin gia nhập HTX do nông dân gửi lên. \\ \hline
+FR-MD02-11 & MD02 & Xem chi tiết yêu cầu tham gia & Kiểm tra hồ sơ và thông tin đính kèm trong từng đơn. \\ \hline
+FR-MD02-12 & MD02 & Phê duyệt yêu cầu tham gia & Chấp thuận nông dân trở thành thành viên chính thức của HTX. \\ \hline
+FR-MD02-13 & MD02 & Từ chối yêu cầu tham gia & Từ chối đơn xin gia nhập không đạt điều kiện. \\ \hline
+FR-MD02-14 & MD02 & Xem thông tin HTX & Xem hồ sơ thông tin hiện tại của HTX. \\ \hline
+FR-MD02-15 & MD02 & Cập nhật thông tin HTX & Chỉnh sửa thông tin liên hệ và mô tả nghiệp vụ của HTX. \\ \hline
+FR-MD02-16 & MD02 & Xem danh sách thành viên & Xem toàn bộ thành viên thuộc HTX. \\ \hline
+FR-MD02-17 & MD02 & Xem chi tiết thành viên & Xem hồ sơ chi tiết của một thành viên cụ thể. \\ \hline
+FR-MD02-18 & MD02 & Cập nhật trạng thái thành viên & Chuyển trạng thái hoạt động của thành viên theo quy định HTX. \\ \hline
+FR-MD02-28 & MD02 & Ghi danh node HTX & Đăng ký node biên của HTX vào hệ thống (phối hợp với Node Agent). \\ \hline
+FR-MD02-29 & MD02 & Xem trạng thái và sức khỏe node & Theo dõi tình trạng kết nối và tài nguyên của node HTX. \\ \hline
+FR-MD02-30 & MD02 & Xem nhật ký hoạt động node & Kiểm tra logs vận hành phát sinh tại node của HTX. \\ \hline
+FR-MD02-31 & MD02 & Duyệt bản cập nhật phần mềm node & Phê duyệt cài đặt phiên bản phần mềm mới cho node của HTX. \\ \hline
 FR-MD02-34 & MD02 & Khai báo chuyên gia ban đầu khi đăng ký HTX & Chỉ định chuyên gia phụ trách ngay trong bước đăng ký HTX. \\ \hline
-FR-MD02-35 & MD02 & Thêm chuyên gia cho HTX & Gắn thêm chuyên gia nông nghiệp vào danh sách hỗ trợ của HTX. \\ \hline
-FR-MD02-36 & MD02 & Gỡ chuyên gia khỏi HTX & Xóa chuyên gia khỏi phạm vi phụ trách của HTX. \\ \hline
-FR-MD02-37 & MD02 & Yêu cầu dùng chuyên gia hệ thống CoffeeFed & Gửi yêu cầu sử dụng đội ngũ chuyên gia chung từ nền tảng CoffeeFed. \\ \hline
-FR-MD02-40 & MD02 & Xem danh sách chuyên gia của HTX & Xem danh sách chuyên gia đang phụ trách HTX. \\ \hline
-FR-MD02-41 & MD02 & Duyệt bản cập nhật phần mềm node & Phê duyệt cài đặt phiên bản phần mềm mới cho node của HTX. \\ \hline
-FR-MD03-06 & MD03 & Xem danh sách khu trồng & Xem danh sách các khu trồng thuộc HTX. \\ \hline
-FR-MD03-07 & MD03 & Tìm kiếm và lọc khu trồng & Lọc khu trồng theo thành viên, giống cây hoặc mùa vụ. \\ \hline
-FR-MD03-08 & MD03 & Xem chi tiết khu trồng & Xem thông tin chi tiết của một khu trồng thuộc HTX. \\ \hline
+FR-MD02-35 & MD02 & Xem danh sách chuyên gia của HTX & Xem danh sách chuyên gia đang phụ trách HTX. \\ \hline
+FR-MD02-36 & MD02 & Thêm chuyên gia cho HTX & Gắn thêm chuyên gia nông nghiệp vào danh sách hỗ trợ của HTX. \\ \hline
+FR-MD02-37 & MD02 & Gỡ chuyên gia khỏi HTX & Xóa chuyên gia khỏi phạm vi phụ trách của HTX. \\ \hline
+FR-MD02-38 & MD02 & Yêu cầu dùng chuyên gia hệ thống CoffeeFed & Gửi yêu cầu sử dụng đội ngũ chuyên gia chung từ nền tảng CoffeeFed. \\ \hline
+FR-MD03-03 & MD03 & Xem danh sách khu trồng & Xem danh sách các khu trồng thuộc HTX. \\ \hline
+FR-MD03-04 & MD03 & Xem chi tiết khu trồng & Xem thông tin chi tiết của một khu trồng thuộc HTX. \\ \hline
 FR-MD03-10 & MD03 & Xem nhật ký canh tác & Xem lại lịch sử các hoạt động canh tác đã ghi nhận. \\ \hline
-FR-MD03-19 & MD03 & Giám sát canh tác liên nông trại & Theo dõi hoạt động sản xuất đồng thời trên nhiều nông trại thành viên. \\ \hline
-FR-MD03-20 & MD03 & Theo dõi dữ liệu tổng quan của HTX & Xem số liệu thống kê tổng hợp về diện tích, mùa vụ và chăm sóc. \\ \hline
-FR-MD04-09 & MD04 & Xem lịch sử kết quả kiểm tra & Theo dõi lịch sử các ca kiểm tra sức khỏe cây trong phạm vi HTX. \\ \hline
+FR-MD03-16 & MD03 & Giám sát canh tác liên nông trại & Theo dõi hoạt động sản xuất đồng thời trên nhiều nông trại thành viên. \\ \hline
+FR-MD03-17 & MD03 & Theo dõi dữ liệu tổng quan của HTX & Xem số liệu thống kê tổng hợp về diện tích, mùa vụ và chăm sóc. \\ \hline
+FR-MD04-06 & MD04 & Xem lịch sử kết quả kiểm tra & Theo dõi lịch sử các ca kiểm tra sức khỏe cây trong phạm vi HTX. \\ \hline
 FR-MD05-1 & MD05 & Truy cập thư viện tri thức & Mở kho tài liệu chuyên môn của hệ thống. \\ \hline
+FR-MD02-19 & MD02 & Đăng ký hợp tác xã & Nộp hồ sơ đăng ký tham gia nền tảng cho HTX. \\ \hline
+FR-MD04-30 & MD04 & Duyệt yêu cầu tham vấn khác cấp & Phê duyệt yêu cầu tham vấn vượt cấp của chuyên gia. \\ \hline
+FR-MD04-32 & MD04 & Chuyển ca lên cấp hệ thống & Đẩy ca vượt năng lực chuyên gia HTX lên cấp hệ thống. \\ \hline
+FR-MD04-36 & MD04 & Xem kết quả sàng lọc của thành viên & Theo dõi kết quả sàng lọc của các thành viên trong HTX. \\ \hline
+FR-MD05-01 & MD05 & Truy cập thư viện tri thức & Mở thư viện tri thức chung của hệ thống. \\ \hline
 FR-MD05-02 & MD05 & Tìm kiếm trên thư viện tri thức & Tìm kiếm nội dung trong thư viện theo từ khóa. \\ \hline
-FR-MD05-12 & MD05 & Gửi kết quả huấn luyện mô hình & Đẩy bản cập nhật mô hình cục bộ (Local Model Update) sau khi huấn luyện trên dữ liệu HTX lên máy chủ trung tâm. \\ \hline
-FR-MD05-13 & MD05 & Áp dụng mô hình mới vào HTX & Tải về và đưa Global Model mới vào sử dụng tại HTX sau khi tổng hợp xong. \\ \hline
+FR-MD05-16 & MD05 & Thiết lập tham gia huấn luyện liên kết của HTX & Bật hoặc tắt việc node HTX tham gia huấn luyện liên kết. \\ \hline
+FR-MD05-21 & MD05 & Áp dụng mô hình mới vào HTX & Tải về và đưa Global Model mới vào sử dụng tại HTX sau khi tổng hợp xong. \\ \hline
+FR-MD05-22 & MD05 & Quay lui mô hình đã áp dụng cho HTX & Trả HTX về phiên bản mô hình trước đó. \\ \hline
+FR-MD05-24 & MD05 & Duyệt yêu cầu xem ảnh phục vụ kiểm tra nhãn & Phê duyệt hoặc từ chối yêu cầu xem ảnh của kỹ sư AI. \\ \hline
 \end{xltabular}
 \endgroup
 
@@ -327,36 +335,42 @@ FR-MD05-13 & MD05 & Áp dụng mô hình mới vào HTX & Tải về và đưa G
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Module} & \hd \textbf{Tên chức năng} & \hd \textbf{Mô tả} \\ \hline
 \endhead
-FR-MD01-02 & MD01 & Đăng nhập bằng tài khoản và mật khẩu & Xác thực vào hệ thống bằng tài khoản và mật khẩu đã đăng ký. \\ \hline
-FR-MD01-03 & MD01 & Đăng nhập bằng tài khoản Google & Xác thực qua tài khoản Google (lần đầu cần xác minh OTP). \\ \hline
-FR-MD01-04 & MD01 & Đăng xuất khỏi hệ thống & Kết thúc phiên làm việc hiện tại. \\ \hline
-FR-MD01-05 & MD01 & Yêu cầu cấp lại mật khẩu & Khôi phục mật khẩu khi quên qua bước xác minh OTP. \\ \hline
-FR-MD01-06 & MD01 & Xem thông tin cá nhân & Xem thông tin hồ sơ đang lưu trong tài khoản. \\ \hline
-FR-MD01-07 & MD01 & Cập nhật thông tin cá nhân & Chỉnh sửa thông tin cá nhân khi có thay đổi. \\ \hline
-FR-MD01-08 & MD01 & Đổi mật khẩu & Thay mật khẩu hiện tại bằng mật khẩu mới. \\ \hline
-FR-MD01-21 & MD01 & Đăng nhập hệ thống & Luồng đăng nhập chung, điều hướng sang đăng nhập mật khẩu hoặc Google. \\ \hline
-FR-MD01-22 & MD01 & Xác minh số điện thoại bằng OTP & Nhập mã OTP để xác thực số điện thoại khi cần. \\ \hline
-FR-MD01-23 & MD01 & Xem thông báo & Xem danh sách thông báo gửi đến tài khoản. \\ \hline
-FR-MD01-24 & MD01 & Đánh dấu thông báo đã đọc & Chuyển trạng thái thông báo từ chưa đọc sang đã đọc. \\ \hline
-FR-MD04-11 & MD04 & Xem danh sách các trường hợp & Xem hàng đợi các ca được chuyển đến chuyên gia. \\ \hline
-FR-MD04-12 & MD04 & Tìm kiếm và lọc & Lọc danh sách ca theo trạng thái, mức độ hoặc thời gian. \\ \hline
-FR-MD04-13 & MD04 & Xử lý chi tiết trường hợp & Mở hồ sơ chi tiết của một ca để đánh giá và phản hồi. \\ \hline
-FR-MD04-14 & MD04 & Xem thông tin bổ sung & Xem dữ liệu nông dân mới gửi thêm cho ca. \\ \hline
-FR-MD04-15 & MD04 & Xem lịch sử kiểm tra và lịch sử canh tác & Đối chiếu các lần kiểm tra và nhật ký chăm sóc trước đó của cây. \\ \hline
-FR-MD04-16 & MD04 & Yêu cầu bổ sung thông tin & Gửi yêu cầu để nông dân chụp lại ảnh hoặc mô tả rõ hơn triệu chứng. \\ \hline
-FR-MD04-17 & MD04 & Tạo khuyến nghị chuyên môn & Viết nhận định và hướng dẫn xử lý gửi về cho nông dân. \\ \hline
-FR-MD04-18 & MD04 & Xác nhận hoặc điều chỉnh nhận định & Chốt lại kết quả chẩn đoán của AI (đúng hoặc sửa lại nhãn bệnh). \\ \hline
+FR-MD01-01 & MD01 & Đăng nhập hệ thống & Luồng đăng nhập chung, điều hướng sang đăng nhập mật khẩu hoặc Google. \\ \hline
+FR-MD01-03 & MD01 & Đăng nhập bằng tài khoản và mật khẩu & Xác thực vào hệ thống bằng tài khoản và mật khẩu đã đăng ký. \\ \hline
+FR-MD01-04 & MD01 & Đăng nhập bằng tài khoản Google & Xác thực qua tài khoản Google (lần đầu cần xác minh OTP). \\ \hline
+FR-MD01-05 & MD01 & Xác minh số điện thoại bằng OTP & Nhập mã OTP để xác thực số điện thoại khi cần. \\ \hline
+FR-MD01-06 & MD01 & Yêu cầu cấp lại mật khẩu & Khôi phục mật khẩu khi quên qua bước xác minh OTP. \\ \hline
+FR-MD01-07 & MD01 & Đăng xuất khỏi hệ thống & Kết thúc phiên làm việc hiện tại. \\ \hline
+FR-MD01-08 & MD01 & Xem thông tin cá nhân & Xem thông tin hồ sơ đang lưu trong tài khoản. \\ \hline
+FR-MD01-09 & MD01 & Cập nhật thông tin cá nhân & Chỉnh sửa thông tin cá nhân khi có thay đổi. \\ \hline
+FR-MD01-10 & MD01 & Đổi mật khẩu & Thay mật khẩu hiện tại bằng mật khẩu mới. \\ \hline
+FR-MD01-11 & MD01 & Xem thông báo & Xem danh sách thông báo gửi đến tài khoản. \\ \hline
+FR-MD01-12 & MD01 & Đánh dấu thông báo đã đọc & Chuyển trạng thái thông báo từ chưa đọc sang đã đọc. \\ \hline
+FR-MD04-14 & MD04 & Xem danh sách các trường hợp & Xem hàng đợi các ca được chuyển đến chuyên gia. \\ \hline
+FR-MD04-15 & MD04 & Tìm kiếm và lọc & Lọc danh sách ca theo trạng thái, mức độ hoặc thời gian. \\ \hline
+FR-MD04-16 & MD04 & Xử lý chi tiết trường hợp & Mở hồ sơ chi tiết của một ca để đánh giá và phản hồi. \\ \hline
+FR-MD04-17 & MD04 & Xem thông tin bổ sung & Xem dữ liệu nông dân mới gửi thêm cho ca. \\ \hline
+FR-MD04-18 & MD04 & Xem lịch sử kiểm tra và lịch sử canh tác & Đối chiếu các lần kiểm tra và nhật ký chăm sóc trước đó của cây. \\ \hline
+FR-MD04-19 & MD04 & Yêu cầu bổ sung thông tin & Gửi yêu cầu để nông dân chụp lại ảnh hoặc mô tả rõ hơn triệu chứng. \\ \hline
+FR-MD04-20 & MD04 & Tạo khuyến nghị chuyên môn & Viết nhận định và hướng dẫn xử lý gửi về cho nông dân. \\ \hline
+FR-MD04-21 & MD04 & Xác nhận hoặc điều chỉnh nhận định & Chốt lại kết quả chẩn đoán của AI (đúng hoặc sửa lại nhãn bệnh). \\ \hline
 FR-MD04-22 & MD04 & Xem lịch sử trường hợp đã xử lý & Tra cứu lại các ca đã hoàn thành trước đây. \\ \hline
-FR-MD04-23 & MD04 & Tham vấn ý kiến chuyên gia khác trong cùng cấp & Gửi ca khó sang chuyên gia cùng cấp để xin thêm ý kiến chuyên môn. \\ \hline
-FR-MD04-24 & MD04 & Tái gán nhãn dữ liệu cho trường hợp & Sửa lại nhãn bệnh chuẩn cho dữ liệu ảnh của ca để phục vụ huấn luyện. \\ \hline
-FR-MD04-25 & MD04 & Chat với chuyên gia & Nhắn tin trao đổi trực tiếp với nông dân về ca đang xử lý. \\ \hline
-FR-MD04-33 & MD04 & Xem và trả lời yêu cầu tham vấn & Tiếp nhận và phản hồi các ca do chuyên gia khác gửi sang tham vấn. \\ \hline
+FR-MD04-23 & MD04 & Tái gán nhãn dữ liệu cho trường hợp & Sửa lại nhãn bệnh chuẩn cho dữ liệu ảnh của ca để phục vụ huấn luyện. \\ \hline
+FR-MD04-25 & MD04 & Tham vấn ý kiến chuyên gia khác & Gửi ca khó sang chuyên gia cùng cấp để xin thêm ý kiến chuyên môn. \\ \hline
+FR-MD04-31 & MD04 & Xem và trả lời yêu cầu tham vấn & Tiếp nhận và phản hồi các ca do chuyên gia khác gửi sang tham vấn. \\ \hline
+FR-MD04-33 & MD04 & Trao đổi trực tiếp nông dân - chuyên gia về ca (chat) & Nhắn tin trao đổi trực tiếp với nông dân về ca đang xử lý. \\ \hline
 FR-MD05-1 & MD05 & Truy cập thư viện tri thức & Mở kho tài liệu chuyên môn của hệ thống. \\ \hline
+FR-MD04-24 & MD04 & Nhận ca từ hàng chờ hệ thống & Nhận ca cần xử lý từ hàng chờ chung của nền tảng. \\ \hline
+FR-MD04-26 & MD04 & Tham vấn trong phạm vi cấp của mình & Gửi yêu cầu tham vấn tới chuyên gia cùng cấp. \\ \hline
+FR-MD04-27 & MD04 & Tham vấn chuyên gia cụ thể & Gửi yêu cầu tham vấn tới một chuyên gia được chỉ định. \\ \hline
+FR-MD04-28 & MD04 & Chọn chuyên gia & Chọn chuyên gia sẽ nhận yêu cầu tham vấn. \\ \hline
+FR-MD04-29 & MD04 & Tham vấn chuyên gia khác cấp & Gửi yêu cầu tham vấn tới chuyên gia ở cấp khác. \\ \hline
+FR-MD05-01 & MD05 & Truy cập thư viện tri thức & Mở thư viện tri thức chung của hệ thống. \\ \hline
 FR-MD05-02 & MD05 & Tìm kiếm trên thư viện tri thức & Tìm kiếm nội dung trong thư viện theo từ khóa. \\ \hline
-FR-MD05-03 & MD05 & Cập nhật nội dung chuyên môn & Chỉnh sửa bài viết chuyên môn đã đăng trong thư viện. \\ \hline
-FR-MD05-04 & MD05 & Thêm nội dung chuyên môn & Tạo mới bài viết, hướng dẫn kỹ thuật đưa vào kho tri thức. \\ \hline
+FR-MD05-03 & MD05 & Thêm nội dung chuyên môn & Tạo mới bài viết, hướng dẫn kỹ thuật đưa vào kho tri thức. \\ \hline
+FR-MD05-04 & MD05 & Cập nhật nội dung chuyên môn & Chỉnh sửa bài viết chuyên môn đã đăng trong thư viện. \\ \hline
 FR-MD05-05 & MD05 & Xóa nội dung chuyên môn & Gỡ bỏ các bài viết lỗi thời hoặc không còn chính xác. \\ \hline
-FR-MD05-06 & MD05 & Kiểm thử mô hình toàn cục & Chạy thử và đánh giá chất lượng Global Model dưới góc độ chuyên môn. \\ \hline
+FR-MD05-18 & MD05 & Kiểm thử mô hình toàn cục & Chạy thử và đánh giá chất lượng Global Model dưới góc độ chuyên môn. \\ \hline
 \end{xltabular}
 \endgroup
 
@@ -370,26 +384,27 @@ FR-MD05-06 & MD05 & Kiểm thử mô hình toàn cục & Chạy thử và đánh
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Module} & \hd \textbf{Tên chức năng} & \hd \textbf{Mô tả} \\ \hline
 \endhead
-FR-MD01-02 & MD01 & Đăng nhập bằng tài khoản và mật khẩu & Xác thực vào hệ thống bằng tài khoản và mật khẩu đã đăng ký. \\ \hline
-FR-MD01-03 & MD01 & Đăng nhập bằng tài khoản Google & Xác thực qua tài khoản Google (lần đầu cần xác minh OTP). \\ \hline
-FR-MD01-04 & MD01 & Đăng xuất khỏi hệ thống & Kết thúc phiên làm việc hiện tại. \\ \hline
-FR-MD01-05 & MD01 & Yêu cầu cấp lại mật khẩu & Khôi phục mật khẩu khi quên qua bước xác minh OTP. \\ \hline
-FR-MD01-06 & MD01 & Xem thông tin cá nhân & Xem thông tin hồ sơ đang lưu trong tài khoản. \\ \hline
-FR-MD01-07 & MD01 & Cập nhật thông tin cá nhân & Chỉnh sửa thông tin cá nhân khi có thay đổi. \\ \hline
-FR-MD01-08 & MD01 & Đổi mật khẩu & Thay mật khẩu hiện tại bằng mật khẩu mới. \\ \hline
-FR-MD01-21 & MD01 & Đăng nhập hệ thống & Luồng đăng nhập chung, điều hướng sang đăng nhập mật khẩu hoặc Google. \\ \hline
-FR-MD01-22 & MD01 & Xác minh số điện thoại bằng OTP & Nhập mã OTP để xác thực số điện thoại khi cần. \\ \hline
-FR-MD01-23 & MD01 & Xem thông báo & Xem danh sách thông báo gửi đến tài khoản. \\ \hline
-FR-MD01-24 & MD01 & Đánh dấu thông báo đã đọc & Chuyển trạng thái thông báo từ chưa đọc sang đã đọc. \\ \hline
-FR-MD01-12 & MD01 & Xem chi tiết tài khoản & Xem thông tin cá nhân, vai trò và trạng thái của một tài khoản. \\ \hline
-FR-MD02-21 & MD02 & Xem danh sách hồ sơ đăng ký HTX & Xem các hồ sơ đăng ký tham gia nền tảng của các HTX. \\ \hline
-FR-MD02-22 & MD02 & Xem chi tiết hồ sơ đăng ký HTX & Kiểm tra thông tin pháp lý và tài liệu đính kèm của hồ sơ đăng ký. \\ \hline
-FR-MD02-23 & MD02 & Phê duyệt hồ sơ đăng ký & Chấp thuận hồ sơ hợp lệ để kích hoạt HTX và mở bước ghi danh node. \\ \hline
-FR-MD02-24 & MD02 & Từ chối hồ sơ đăng ký & Từ chối hồ sơ đăng ký HTX không đạt yêu cầu. \\ \hline
-FR-MD02-25 & MD02 & Xem danh sách HTX & Xem danh sách các HTX đang được quản lý trên hệ thống. \\ \hline
-FR-MD02-26 & MD02 & Xem chi tiết HTX & Xem thông tin cơ bản và trạng thái hoạt động của một HTX. \\ \hline
-FR-MD02-27 & MD02 & Xem chi tiết hoạt động HTX & Theo dõi số liệu vận hành thực tế của một HTX. \\ \hline
-FR-MD02-28 & MD02 & Kích hoạt / Tạm ngưng HTX & Chuyển trạng thái hoạt động của HTX giữa đang chạy và tạm ngưng. \\ \hline
+FR-MD01-01 & MD01 & Đăng nhập hệ thống & Luồng đăng nhập chung, điều hướng sang đăng nhập mật khẩu hoặc Google. \\ \hline
+FR-MD01-03 & MD01 & Đăng nhập bằng tài khoản và mật khẩu & Xác thực vào hệ thống bằng tài khoản và mật khẩu đã đăng ký. \\ \hline
+FR-MD01-04 & MD01 & Đăng nhập bằng tài khoản Google & Xác thực qua tài khoản Google (lần đầu cần xác minh OTP). \\ \hline
+FR-MD01-05 & MD01 & Xác minh số điện thoại bằng OTP & Nhập mã OTP để xác thực số điện thoại khi cần. \\ \hline
+FR-MD01-06 & MD01 & Yêu cầu cấp lại mật khẩu & Khôi phục mật khẩu khi quên qua bước xác minh OTP. \\ \hline
+FR-MD01-07 & MD01 & Đăng xuất khỏi hệ thống & Kết thúc phiên làm việc hiện tại. \\ \hline
+FR-MD01-08 & MD01 & Xem thông tin cá nhân & Xem thông tin hồ sơ đang lưu trong tài khoản. \\ \hline
+FR-MD01-09 & MD01 & Cập nhật thông tin cá nhân & Chỉnh sửa thông tin cá nhân khi có thay đổi. \\ \hline
+FR-MD01-10 & MD01 & Đổi mật khẩu & Thay mật khẩu hiện tại bằng mật khẩu mới. \\ \hline
+FR-MD01-11 & MD01 & Xem thông báo & Xem danh sách thông báo gửi đến tài khoản. \\ \hline
+FR-MD01-12 & MD01 & Đánh dấu thông báo đã đọc & Chuyển trạng thái thông báo từ chưa đọc sang đã đọc. \\ \hline
+FR-MD01-18 & MD01 & Xem danh sách người dùng & Xem danh sách tài khoản người dùng phục vụ công tác vận hành. \\ \hline
+FR-MD01-19 & MD01 & Xem chi tiết tài khoản & Xem thông tin cá nhân, vai trò và trạng thái của một tài khoản. \\ \hline
+FR-MD02-20 & MD02 & Xem danh sách hồ sơ đăng ký HTX & Xem các hồ sơ đăng ký tham gia nền tảng của các HTX. \\ \hline
+FR-MD02-21 & MD02 & Xem chi tiết hồ sơ đăng ký HTX & Kiểm tra thông tin pháp lý và tài liệu đính kèm của hồ sơ đăng ký. \\ \hline
+FR-MD02-22 & MD02 & Phê duyệt hồ sơ đăng ký & Chấp thuận hồ sơ hợp lệ để kích hoạt HTX và mở bước ghi danh node. \\ \hline
+FR-MD02-23 & MD02 & Từ chối hồ sơ đăng ký & Từ chối hồ sơ đăng ký HTX không đạt yêu cầu. \\ \hline
+FR-MD02-24 & MD02 & Xem danh sách HTX & Xem danh sách các HTX đang được quản lý trên hệ thống. \\ \hline
+FR-MD02-25 & MD02 & Xem chi tiết HTX & Xem thông tin cơ bản và trạng thái hoạt động của một HTX. \\ \hline
+FR-MD02-26 & MD02 & Xem chi tiết hoạt động HTX & Theo dõi số liệu vận hành thực tế của một HTX. \\ \hline
+FR-MD02-27 & MD02 & Kích hoạt / Tạm ngưng HTX & Chuyển trạng thái hoạt động của HTX giữa đang chạy và tạm ngưng. \\ \hline
 FR-MD02-33 & MD02 & Xem danh sách node toàn hệ thống & Theo dõi danh sách tất cả node của các HTX trên toàn nền tảng. \\ \hline
 \end{xltabular}
 \endgroup
@@ -404,33 +419,33 @@ FR-MD02-33 & MD02 & Xem danh sách node toàn hệ thống & Theo dõi danh sác
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Module} & \hd \textbf{Tên chức năng} & \hd \textbf{Mô tả} \\ \hline
 \endhead
-FR-MD01-02 & MD01 & Đăng nhập bằng tài khoản và mật khẩu & Xác thực vào hệ thống bằng tài khoản và mật khẩu đã đăng ký. \\ \hline
-FR-MD01-03 & MD01 & Đăng nhập bằng tài khoản Google & Xác thực qua tài khoản Google (lần đầu cần xác minh OTP). \\ \hline
-FR-MD01-04 & MD01 & Đăng xuất khỏi hệ thống & Kết thúc phiên làm việc hiện tại. \\ \hline
-FR-MD01-05 & MD01 & Yêu cầu cấp lại mật khẩu & Khôi phục mật khẩu khi quên qua bước xác minh OTP. \\ \hline
-FR-MD01-06 & MD01 & Xem thông tin cá nhân & Xem thông tin hồ sơ đang lưu trong tài khoản. \\ \hline
-FR-MD01-07 & MD01 & Cập nhật thông tin cá nhân & Chỉnh sửa thông tin cá nhân khi có thay đổi. \\ \hline
-FR-MD01-08 & MD01 & Đổi mật khẩu & Thay mật khẩu hiện tại bằng mật khẩu mới. \\ \hline
-FR-MD01-21 & MD01 & Đăng nhập hệ thống & Luồng đăng nhập chung, điều hướng sang đăng nhập mật khẩu hoặc Google. \\ \hline
-FR-MD01-22 & MD01 & Xác minh số điện thoại bằng OTP & Nhập mã OTP để xác thực số điện thoại khi cần. \\ \hline
-FR-MD01-23 & MD01 & Xem thông báo & Xem danh sách thông báo gửi đến tài khoản. \\ \hline
-FR-MD01-24 & MD01 & Đánh dấu thông báo đã đọc & Chuyển trạng thái thông báo từ chưa đọc sang đã đọc. \\ \hline
-FR-MD01-10 & MD01 & Tạo mới tài khoản người dùng & Tạo tài khoản trực tiếp cho người dùng mới trên hệ thống. \\ \hline
-FR-MD01-11 & MD01 & Xem danh sách người dùng & Xem toàn bộ danh sách tài khoản hiện có. \\ \hline
-FR-MD01-12 & MD01 & Xem chi tiết tài khoản & Xem đầy đủ hồ sơ, vai trò và trạng thái tài khoản. \\ \hline
-FR-MD01-13 & MD01 & Thiết lập vai trò & Gán hoặc thay đổi vai trò cho tài khoản người dùng. \\ \hline
-FR-MD01-14 & MD01 & Khóa / Mở tài khoản đã có & Chuyển trạng thái khóa hoặc mở khóa truy cập của tài khoản. \\ \hline
-FR-MD01-15 & MD01 & Đặt lại mật khẩu & Cấp lại mật khẩu cho tài khoản người dùng khi có yêu cầu kỹ thuật. \\ \hline
-FR-MD01-16 & MD01 & Xem cấu hình hệ thống & Xem các tham số cấu hình đang áp dụng. \\ \hline
-FR-MD01-17 & MD01 & Cập nhật cấu hình hệ thống & Thay đổi tham số cấu hình theo nhu cầu vận hành. \\ \hline
-FR-MD01-18 & MD01 & Khôi phục về cấu hình mặc định & Đưa các thông số cấu hình về giá trị gốc ban đầu. \\ \hline
-FR-MD01-19 & MD01 & Xem nhật ký hoạt động của hệ thống (Logs) & Kiểm tra lịch sử truy cập, thao tác và lỗi hệ thống. \\ \hline
-FR-MD01-20 & MD01 & Thực hiện sao lưu và khôi phục hệ thống & Tạo bản sao lưu dữ liệu/cấu hình và khôi phục khi xảy ra sự cố. \\ \hline
-FR-MD02-30 & MD02 & Xem trạng thái và sức khỏe node & Kiểm tra tình trạng hoạt động của từng node trên hệ thống. \\ \hline
-FR-MD02-31 & MD02 & Xem nhật ký hoạt động node & Đọc logs chi tiết từ các node biên để xử lý lỗi. \\ \hline
+FR-MD01-01 & MD01 & Đăng nhập hệ thống & Luồng đăng nhập chung, điều hướng sang đăng nhập mật khẩu hoặc Google. \\ \hline
+FR-MD01-03 & MD01 & Đăng nhập bằng tài khoản và mật khẩu & Xác thực vào hệ thống bằng tài khoản và mật khẩu đã đăng ký. \\ \hline
+FR-MD01-04 & MD01 & Đăng nhập bằng tài khoản Google & Xác thực qua tài khoản Google (lần đầu cần xác minh OTP). \\ \hline
+FR-MD01-05 & MD01 & Xác minh số điện thoại bằng OTP & Nhập mã OTP để xác thực số điện thoại khi cần. \\ \hline
+FR-MD01-06 & MD01 & Yêu cầu cấp lại mật khẩu & Khôi phục mật khẩu khi quên qua bước xác minh OTP. \\ \hline
+FR-MD01-07 & MD01 & Đăng xuất khỏi hệ thống & Kết thúc phiên làm việc hiện tại. \\ \hline
+FR-MD01-08 & MD01 & Xem thông tin cá nhân & Xem thông tin hồ sơ đang lưu trong tài khoản. \\ \hline
+FR-MD01-09 & MD01 & Cập nhật thông tin cá nhân & Chỉnh sửa thông tin cá nhân khi có thay đổi. \\ \hline
+FR-MD01-10 & MD01 & Đổi mật khẩu & Thay mật khẩu hiện tại bằng mật khẩu mới. \\ \hline
+FR-MD01-11 & MD01 & Xem thông báo & Xem danh sách thông báo gửi đến tài khoản. \\ \hline
+FR-MD01-12 & MD01 & Đánh dấu thông báo đã đọc & Chuyển trạng thái thông báo từ chưa đọc sang đã đọc. \\ \hline
+FR-MD01-17 & MD01 & Tạo mới tài khoản người dùng & Tạo tài khoản trực tiếp cho người dùng mới trên hệ thống. \\ \hline
+FR-MD01-18 & MD01 & Xem danh sách người dùng & Xem toàn bộ danh sách tài khoản hiện có. \\ \hline
+FR-MD01-19 & MD01 & Xem chi tiết tài khoản & Xem đầy đủ hồ sơ, vai trò và trạng thái tài khoản. \\ \hline
+FR-MD01-20 & MD01 & Thiết lập vai trò & Gán hoặc thay đổi vai trò cho tài khoản người dùng. \\ \hline
+FR-MD01-21 & MD01 & Khóa / Mở tài khoản đã có & Chuyển trạng thái khóa hoặc mở khóa truy cập của tài khoản. \\ \hline
+FR-MD01-22 & MD01 & Đặt lại mật khẩu & Cấp lại mật khẩu cho tài khoản người dùng khi có yêu cầu kỹ thuật. \\ \hline
+FR-MD01-23 & MD01 & Xem cấu hình hệ thống & Xem các tham số cấu hình đang áp dụng. \\ \hline
+FR-MD01-24 & MD01 & Cập nhật cấu hình hệ thống & Thay đổi tham số cấu hình theo nhu cầu vận hành. \\ \hline
+FR-MD01-25 & MD01 & Khôi phục về cấu hình mặc định & Đưa các thông số cấu hình về giá trị gốc ban đầu. \\ \hline
+FR-MD01-26 & MD01 & Xem nhật ký hoạt động của hệ thống (Logs) & Kiểm tra lịch sử truy cập, thao tác và lỗi hệ thống. \\ \hline
+FR-MD01-27 & MD01 & Thực hiện sao lưu và khôi phục hệ thống & Tạo bản sao lưu dữ liệu/cấu hình và khôi phục khi xảy ra sự cố. \\ \hline
+FR-MD02-29 & MD02 & Xem trạng thái và sức khỏe node & Kiểm tra tình trạng hoạt động của từng node trên hệ thống. \\ \hline
+FR-MD02-30 & MD02 & Xem nhật ký hoạt động node & Đọc logs chi tiết từ các node biên để xử lý lỗi. \\ \hline
+FR-MD02-31 & MD02 & Duyệt bản cập nhật phần mềm node & Kiểm duyệt và cho phép triển khai bản cập nhật phần mềm xuống node. \\ \hline
 FR-MD02-32 & MD02 & Thu hồi / cấp lại chứng chỉ node & Thu hồi chứng chỉ bảo mật cũ hoặc cấp chứng chỉ mới cho node. \\ \hline
 FR-MD02-33 & MD02 & Xem danh sách node toàn hệ thống & Quản lý danh sách toàn bộ node đang kết nối với hệ thống. \\ \hline
-FR-MD02-41 & MD02 & Duyệt bản cập nhật phần mềm node & Kiểm duyệt và cho phép triển khai bản cập nhật phần mềm xuống node. \\ \hline
 \end{xltabular}
 \endgroup
 
@@ -444,24 +459,32 @@ FR-MD02-41 & MD02 & Duyệt bản cập nhật phần mềm node & Kiểm duyệ
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Module} & \hd \textbf{Tên chức năng} & \hd \textbf{Mô tả} \\ \hline
 \endhead
-FR-MD01-02 & MD01 & Đăng nhập bằng tài khoản và mật khẩu & Xác thực vào hệ thống bằng tài khoản và mật khẩu đã đăng ký. \\ \hline
-FR-MD01-03 & MD01 & Đăng nhập bằng tài khoản Google & Xác thực qua tài khoản Google (lần đầu cần xác minh OTP). \\ \hline
-FR-MD01-04 & MD01 & Đăng xuất khỏi hệ thống & Kết thúc phiên làm việc hiện tại. \\ \hline
-FR-MD01-05 & MD01 & Yêu cầu cấp lại mật khẩu & Khôi phục mật khẩu khi quên qua bước xác minh OTP. \\ \hline
-FR-MD01-06 & MD01 & Xem thông tin cá nhân & Xem thông tin hồ sơ đang lưu trong tài khoản. \\ \hline
-FR-MD01-07 & MD01 & Cập nhật thông tin cá nhân & Chỉnh sửa thông tin cá nhân khi có thay đổi. \\ \hline
-FR-MD01-08 & MD01 & Đổi mật khẩu & Thay mật khẩu hiện tại bằng mật khẩu mới. \\ \hline
-FR-MD01-21 & MD01 & Đăng nhập hệ thống & Luồng đăng nhập chung, điều hướng sang đăng nhập mật khẩu hoặc Google. \\ \hline
-FR-MD01-22 & MD01 & Xác minh số điện thoại bằng OTP & Nhập mã OTP để xác thực số điện thoại khi cần. \\ \hline
-FR-MD01-23 & MD01 & Xem thông báo & Xem danh sách thông báo gửi đến tài khoản. \\ \hline
-FR-MD01-24 & MD01 & Đánh dấu thông báo đã đọc & Chuyển trạng thái thông báo từ chưa đọc sang đã đọc. \\ \hline
-FR-MD05-06 & MD05 & Kiểm thử mô hình toàn cục & Đánh giá độ chính xác và khả năng vận hành của Global Model trước khi phát hành. \\ \hline
-FR-MD05-07 & MD05 & Khởi tạo vòng lặp huấn luyện liên kết & Tạo vòng huấn luyện Federated Learning từ mô hình cơ sở và phân phối xuống các node được chọn. \\ \hline
-FR-MD05-08 & MD05 & Khởi tạo huấn luyện mô phỏng & Chạy thử nghiệm một vòng huấn luyện liên kết trong môi trường mô phỏng. \\ \hline
+FR-MD01-01 & MD01 & Đăng nhập hệ thống & Luồng đăng nhập chung, điều hướng sang đăng nhập mật khẩu hoặc Google. \\ \hline
+FR-MD01-03 & MD01 & Đăng nhập bằng tài khoản và mật khẩu & Xác thực vào hệ thống bằng tài khoản và mật khẩu đã đăng ký. \\ \hline
+FR-MD01-04 & MD01 & Đăng nhập bằng tài khoản Google & Xác thực qua tài khoản Google (lần đầu cần xác minh OTP). \\ \hline
+FR-MD01-05 & MD01 & Xác minh số điện thoại bằng OTP & Nhập mã OTP để xác thực số điện thoại khi cần. \\ \hline
+FR-MD01-06 & MD01 & Yêu cầu cấp lại mật khẩu & Khôi phục mật khẩu khi quên qua bước xác minh OTP. \\ \hline
+FR-MD01-07 & MD01 & Đăng xuất khỏi hệ thống & Kết thúc phiên làm việc hiện tại. \\ \hline
+FR-MD01-08 & MD01 & Xem thông tin cá nhân & Xem thông tin hồ sơ đang lưu trong tài khoản. \\ \hline
+FR-MD01-09 & MD01 & Cập nhật thông tin cá nhân & Chỉnh sửa thông tin cá nhân khi có thay đổi. \\ \hline
+FR-MD01-10 & MD01 & Đổi mật khẩu & Thay mật khẩu hiện tại bằng mật khẩu mới. \\ \hline
+FR-MD01-11 & MD01 & Xem thông báo & Xem danh sách thông báo gửi đến tài khoản. \\ \hline
+FR-MD01-12 & MD01 & Đánh dấu thông báo đã đọc & Chuyển trạng thái thông báo từ chưa đọc sang đã đọc. \\ \hline
+FR-MD05-06 & MD05 & Quản lý danh mục nhãn bệnh & Thêm, sửa, gỡ nhãn bệnh trong danh mục dùng chung. \\ \hline
+FR-MD05-07 & MD05 & Mở rộng kiến trúc đầu ra cho bệnh mới & Điều chỉnh lớp đầu ra của mô hình để nhận diện thêm nhãn bệnh mới. \\ \hline
+FR-MD05-08 & MD05 & Khởi tạo vòng lặp huấn luyện liên kết & Tạo vòng huấn luyện Federated Learning từ mô hình cơ sở và phân phối xuống các node được chọn. \\ \hline
 FR-MD05-09 & MD05 & Chọn phiên bản mô hình cơ sở & Chỉ định phiên bản Global Model làm điểm xuất phát cho vòng huấn luyện. \\ \hline
 FR-MD05-10 & MD05 & Đánh giá - Tuyển chọn node & Đánh giá dữ liệu, năng lực và chọn các node đủ điều kiện tham gia huấn luyện. \\ \hline
 FR-MD05-11 & MD05 & Thiết lập chiến lược gộp và siêu tham số & Cấu hình thuật toán tổng hợp (Aggregation Strategy) và các siêu tham số huấn luyện. \\ \hline
-FR-MD05-14 & MD05 & Mở rộng kiến trúc đầu ra cho bệnh mới & Điều chỉnh lớp đầu ra của mô hình để nhận diện thêm nhãn bệnh mới. \\ \hline
+FR-MD05-12 & MD05 & Khởi tạo huấn luyện mô phỏng & Chạy thử nghiệm một vòng huấn luyện liên kết trong môi trường mô phỏng. \\ \hline
+FR-MD05-13 & MD05 & Theo dõi tình trạng node trong vòng huấn luyện & Giám sát trạng thái và tiến độ từng node. \\ \hline
+FR-MD05-14 & MD05 & Xem chỉ số đánh giá liên kết theo vòng & Xem chỉ số đánh giá mô hình sau mỗi vòng. \\ \hline
+FR-MD05-15 & MD05 & Hủy vòng huấn luyện & Dừng vòng huấn luyện đang chạy khi có sự cố. \\ \hline
+FR-MD05-17 & MD05 & Quản lý tập kiểm thử hệ thống & Tạo và cập nhật tập dữ liệu kiểm thử mô hình. \\ \hline
+FR-MD05-18 & MD05 & Kiểm thử mô hình toàn cục & Đánh giá độ chính xác và khả năng vận hành của Global Model trước khi phát hành. \\ \hline
+FR-MD05-19 & MD05 & Phát hành phiên bản mô hình & Đưa phiên bản mô hình đã kiểm thử vào phát hành. \\ \hline
+FR-MD05-20 & MD05 & Đặt deployment mặc định toàn hệ thống & Chọn phiên bản mô hình mặc định cho toàn bộ node. \\ \hline
+FR-MD05-23 & MD05 & Yêu cầu xem ảnh phục vụ kiểm tra nhãn & Gửi yêu cầu truy cập ảnh gốc để kiểm tra nhãn. \\ \hline
 \end{xltabular}
 \endgroup
 
@@ -477,34 +500,33 @@ FR-MD05-14 & MD05 & Mở rộng kiến trúc đầu ra cho bệnh mới & Điề
 \hline
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Tên chức năng} & \hd \textbf{Actor chính} & \hd \textbf{Mô tả} & \hd \textbf{Độ ưu tiên} & \hd \textbf{Độ khả thi} & \hd \textbf{Độ khả kiểm tra} \\ \hline
 \endhead
-FR-MD01-01 & Đăng ký tài khoản & Khách & Tạo tài khoản mới kèm thông tin cơ bản và bước xác minh OTP. & Cao & Cao & Cao \\ \hline
-FR-MD01-02 & Đăng nhập bằng tài khoản và mật khẩu & Khách, Người dùng có tài khoản & Xác thực bằng tên đăng nhập và mật khẩu đã đăng ký. & Cao & Cao & Cao \\ \hline
-FR-MD01-03 & Đăng nhập bằng tài khoản Google & Khách, Người dùng có tài khoản & Xác thực qua Google OAuth; lần đầu đăng nhập phải xác minh số điện thoại bằng OTP. & Trung bình & Trung bình & Cao \\ \hline
-FR-MD01-04 & Đăng xuất khỏi hệ thống & Người dùng có tài khoản & Kết thúc phiên đăng nhập hiện tại. & Cao & Cao & Cao \\ \hline
-FR-MD01-05 & Yêu cầu cấp lại mật khẩu & Người dùng có tài khoản & Đặt lại mật khẩu khi quên thông qua xác minh OTP. & Cao & Trung bình & Cao \\ \hline
-FR-MD01-06 & Xem thông tin cá nhân & Người dùng có tài khoản & Hiển thị thông tin hồ sơ hiện tại của tài khoản. & Trung bình & Cao & Cao \\ \hline
-FR-MD01-07 & Cập nhật thông tin cá nhân & Người dùng có tài khoản & Chỉnh sửa thông tin cá nhân lưu trong hệ thống. & Trung bình & Cao & Cao \\ \hline
-FR-MD01-08 & Đổi mật khẩu & Người dùng có tài khoản & Thay mật khẩu hiện tại bằng mật khẩu mới. & Cao & Cao & Cao \\ \hline
-FR-MD01-09 & Đăng ký hợp tác xã & Quản lý HTX & Nộp hồ sơ đăng ký HTX lên nền tảng (tham chiếu từ MD02). & Cao & Cao & Cao \\ \hline
-FR-MD01-10 & Tạo mới tài khoản người dùng & Quản trị hệ thống & Tạo tài khoản trực tiếp cho người dùng mới và gán vai trò ban đầu. & Cao & Cao & Cao \\ \hline
-FR-MD01-11 & Xem danh sách người dùng & Quản trị hệ thống & Xem toàn bộ danh sách tài khoản trong hệ thống. & Cao & Cao & Cao \\ \hline
-FR-MD01-12 & Xem chi tiết tài khoản & Quản trị hệ thống, Quản lý vận hành & Xem đầy đủ hồ sơ, vai trò và trạng thái của một tài khoản. & Trung bình & Cao & Cao \\ \hline
-FR-MD01-13 & Thiết lập vai trò & Quản trị hệ thống & Gán hoặc thay đổi vai trò phân quyền cho tài khoản. & Cao & Cao & Cao \\ \hline
-FR-MD01-14 & Khóa / Mở tài khoản đã có & Quản trị hệ thống & Chuyển trạng thái khóa hoặc mở khóa truy cập của tài khoản. & Cao & Cao & Cao \\ \hline
-FR-MD01-15 & Đặt lại mật khẩu & Quản trị hệ thống & Cấp lại mật khẩu cho người dùng khi có yêu cầu kỹ thuật. & Cao & Cao & Cao \\ \hline
-FR-MD01-16 & Xem cấu hình hệ thống & Quản trị hệ thống & Xem các tham số cấu hình đang vận hành. & Trung bình & Cao & Cao \\ \hline
-FR-MD01-17 & Cập nhật cấu hình hệ thống & Quản trị hệ thống & Điều chỉnh tham số cấu hình theo yêu cầu vận hành. & Cao & Trung bình & Cao \\ \hline
-FR-MD01-18 & Khôi phục về cấu hình mặc định & Quản trị hệ thống & Đặt lại các tham số cấu hình về giá trị ban đầu. & Trung bình & Cao & Cao \\ \hline
-FR-MD01-19 & Xem nhật ký hoạt động của hệ thống (Logs) & Quản trị hệ thống & Tra cứu logs thao tác và sự kiện lỗi của hệ thống. & Trung bình & Cao & Cao \\ \hline
-FR-MD01-20 & Thực hiện sao lưu và khôi phục hệ thống & Quản trị hệ thống & Tạo bản sao lưu dữ liệu/cấu hình và khôi phục lại khi có sự cố. & Cao & Trung bình & Trung bình \\ \hline
-FR-MD01-21 & Đăng nhập hệ thống & Người dùng có tài khoản & Luồng đăng nhập tổng quát, điều hướng sang đăng nhập mật khẩu hoặc Google. & Cao & Cao & Cao \\ \hline
-FR-MD01-22 & Xác minh số điện thoại bằng OTP & Khách, Người dùng có tài khoản & Xác thực số điện thoại qua mã OTP khi đăng ký, quên mật khẩu hoặc đăng nhập Google lần đầu. & Cao & Cao & Cao \\ \hline
-FR-MD01-23 & Xem thông báo & Người dùng có tài khoản & Xem danh sách thông báo gửi đến tài khoản. & Trung bình & Cao & Cao \\ \hline
-FR-MD01-24 & Đánh dấu thông báo đã đọc & Người dùng có tài khoản & Chuyển trạng thái thông báo từ chưa đọc sang đã đọc. & Thấp & Cao & Cao \\ \hline
-FR-MD01-25 & Thiết lập khóa ký đồng ý trên thiết bị & Nông dân, Node Agent & Khởi tạo và lưu khóa ký điện tử trên thiết bị người dùng. & Cao & Trung bình & Cao \\ \hline
-FR-MD01-26 & Đăng ký lại khóa ký đồng ý & Nông dân, Node Agent, Bộ định thời & Yêu cầu cấp lại khóa ký khi đổi thiết bị, có kiểm soát thời gian chờ. & Trung bình & Trung bình & Cao \\ \hline
-FR-MD01-27 & Hủy yêu cầu đăng ký lại khóa & Nông dân, Quản lý HTX & Hủy yêu cầu cấp lại khóa đang ở trạng thái chờ. & Trung bình & Cao & Cao \\ \hline
-FR-MD01-28 & Ký xác nhận bằng khóa trên thiết bị & Nông dân & Dùng khóa thiết bị để ký xác nhận các thao tác cần đồng ý. & Cao & Trung bình & Cao \\ \hline
+FR-MD01-01 & Đăng nhập hệ thống & Người dùng có tài khoản & Luồng đăng nhập tổng quát, điều hướng sang đăng nhập mật khẩu hoặc Google. & Cao & Cao & Cao \\ \hline
+FR-MD01-02 & Đăng ký tài khoản & Khách & Tạo tài khoản mới kèm thông tin cơ bản và bước xác minh OTP. & Cao & Cao & Cao \\ \hline
+FR-MD01-03 & Đăng nhập bằng tài khoản và mật khẩu & Khách, Người dùng có tài khoản & Xác thực bằng tên đăng nhập và mật khẩu đã đăng ký. & Cao & Cao & Cao \\ \hline
+FR-MD01-04 & Đăng nhập bằng tài khoản Google & Khách, Người dùng có tài khoản & Xác thực qua Google OAuth; lần đầu đăng nhập phải xác minh số điện thoại bằng OTP. & Trung bình & Trung bình & Cao \\ \hline
+FR-MD01-05 & Xác minh số điện thoại bằng OTP & Khách, Người dùng có tài khoản & Xác thực số điện thoại qua mã OTP khi đăng ký, quên mật khẩu hoặc đăng nhập Google lần đầu. & Cao & Cao & Cao \\ \hline
+FR-MD01-06 & Yêu cầu cấp lại mật khẩu & Người dùng có tài khoản & Đặt lại mật khẩu khi quên thông qua xác minh OTP. & Cao & Trung bình & Cao \\ \hline
+FR-MD01-07 & Đăng xuất khỏi hệ thống & Người dùng có tài khoản & Kết thúc phiên đăng nhập hiện tại. & Cao & Cao & Cao \\ \hline
+FR-MD01-08 & Xem thông tin cá nhân & Người dùng có tài khoản & Hiển thị thông tin hồ sơ hiện tại của tài khoản. & Trung bình & Cao & Cao \\ \hline
+FR-MD01-09 & Cập nhật thông tin cá nhân & Người dùng có tài khoản & Chỉnh sửa thông tin cá nhân lưu trong hệ thống. & Trung bình & Cao & Cao \\ \hline
+FR-MD01-10 & Đổi mật khẩu & Người dùng có tài khoản & Thay mật khẩu hiện tại bằng mật khẩu mới. & Cao & Cao & Cao \\ \hline
+FR-MD01-11 & Xem thông báo & Người dùng có tài khoản & Xem danh sách thông báo gửi đến tài khoản. & Trung bình & Cao & Cao \\ \hline
+FR-MD01-12 & Đánh dấu thông báo đã đọc & Người dùng có tài khoản & Chuyển trạng thái thông báo từ chưa đọc sang đã đọc. & Thấp & Cao & Cao \\ \hline
+FR-MD01-13 & Thiết lập khóa ký đồng ý trên thiết bị & Nông dân, Node Agent & Khởi tạo và lưu khóa ký điện tử trên thiết bị người dùng. & Cao & Trung bình & Cao \\ \hline
+FR-MD01-14 & Ký xác nhận bằng khóa trên thiết bị & Nông dân & Dùng khóa thiết bị để ký xác nhận các thao tác cần đồng ý. & Cao & Trung bình & Cao \\ \hline
+FR-MD01-15 & Đăng ký lại khóa ký đồng ý & Nông dân, Node Agent, Bộ định thời & Yêu cầu cấp lại khóa ký khi đổi thiết bị, có kiểm soát thời gian chờ. & Trung bình & Trung bình & Cao \\ \hline
+FR-MD01-16 & Hủy yêu cầu đăng ký lại khóa & Nông dân, Quản lý HTX & Hủy yêu cầu cấp lại khóa đang ở trạng thái chờ. & Trung bình & Cao & Cao \\ \hline
+FR-MD01-17 & Tạo mới tài khoản người dùng & Quản trị hệ thống & Tạo tài khoản trực tiếp cho người dùng mới và gán vai trò ban đầu. & Cao & Cao & Cao \\ \hline
+FR-MD01-18 & Xem danh sách người dùng & Quản trị hệ thống, Quản lý vận hành & Xem toàn bộ danh sách tài khoản trong hệ thống. & Cao & Cao & Cao \\ \hline
+FR-MD01-19 & Xem chi tiết tài khoản & Quản trị hệ thống, Quản lý vận hành & Xem đầy đủ hồ sơ, vai trò và trạng thái của một tài khoản. & Trung bình & Cao & Cao \\ \hline
+FR-MD01-20 & Thiết lập vai trò & Quản trị hệ thống & Gán hoặc thay đổi vai trò phân quyền cho tài khoản. & Cao & Cao & Cao \\ \hline
+FR-MD01-21 & Khóa / Mở tài khoản đã có & Quản trị hệ thống & Chuyển trạng thái khóa hoặc mở khóa truy cập của tài khoản. & Cao & Cao & Cao \\ \hline
+FR-MD01-22 & Đặt lại mật khẩu & Quản trị hệ thống & Cấp lại mật khẩu cho người dùng khi có yêu cầu kỹ thuật. & Cao & Cao & Cao \\ \hline
+FR-MD01-23 & Xem cấu hình hệ thống & Quản trị hệ thống & Xem các tham số cấu hình đang vận hành. & Trung bình & Cao & Cao \\ \hline
+FR-MD01-24 & Cập nhật cấu hình hệ thống & Quản trị hệ thống & Điều chỉnh tham số cấu hình theo yêu cầu vận hành. & Cao & Trung bình & Cao \\ \hline
+FR-MD01-25 & Khôi phục về cấu hình mặc định & Quản trị hệ thống & Đặt lại các tham số cấu hình về giá trị ban đầu. & Trung bình & Cao & Cao \\ \hline
+FR-MD01-26 & Xem nhật ký hoạt động của hệ thống (Logs) & Quản trị hệ thống & Tra cứu logs thao tác và sự kiện lỗi của hệ thống. & Trung bình & Cao & Cao \\ \hline
+FR-MD01-27 & Thực hiện sao lưu và khôi phục hệ thống & Quản trị hệ thống & Tạo bản sao lưu dữ liệu/cấu hình và khôi phục lại khi có sự cố. & Cao & Trung bình & Trung bình \\ \hline
 \end{xltabular}
 \endgroup
 
@@ -519,42 +541,43 @@ FR-MD01-28 & Ký xác nhận bằng khóa trên thiết bị & Nông dân & Dùn
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Tên chức năng} & \hd \textbf{Actor chính} & \hd \textbf{Mô tả} & \hd \textbf{Độ ưu tiên} & \hd \textbf{Độ khả thi} & \hd \textbf{Độ khả kiểm tra} \\ \hline
 \endhead
 FR-MD02-01 & Xem danh sách hợp tác xã & Nông dân & Hiển thị các HTX đang hoạt động trên nền tảng. & Trung bình & Cao & Cao \\ \hline
-FR-MD02-03 & Lọc theo điều kiện & Nông dân & Lọc danh sách HTX theo khu vực, quy mô hoặc tiêu chí phù hợp. & Trung bình & Cao & Cao \\ \hline
-FR-MD02-05 & Xem chi tiết thông tin hợp tác xã & Nông dân & Xem thông tin giới thiệu, lĩnh vực hoạt động của HTX đã chọn. & Cao & Cao & Cao \\ \hline
-FR-MD02-06 & Gửi yêu cầu tham gia HTX & Nông dân & Gửi đơn xin gia nhập một HTX cụ thể. & Cao & Cao & Cao \\ \hline
-FR-MD02-07 & Đính kèm hồ sơ được yêu cầu & Nông dân & Tải lên tài liệu đính kèm theo quy định của HTX khi nộp đơn. & Trung bình & Trung bình & Cao \\ \hline
-FR-MD01-08 & Xem trạng thái yêu cầu & Nông dân & Theo dõi đơn xin gia nhập đang chờ duyệt, đã duyệt hoặc bị từ chối. & Cao & Cao & Cao \\ \hline
-FR-MD02-09 & Hủy yêu cầu tham gia HTX & Nông dân & Hủy đơn xin gia nhập khi HTX chưa xác nhận. & Trung bình & Cao & Cao \\ \hline
-FR-MD02-10 & Xem thông tin hợp tác xã đang tham gia & Nông dân & Xem thông tin các HTX mà nông dân đang là thành viên. & Trung bình & Cao & Cao \\ \hline
-FR-MD02-11 & Rời hợp tác xã đang tham gia & Nông dân & Gửi yêu cầu rút khỏi HTX hiện tại. & Trung bình & Cao & Cao \\ \hline
-FR-MD02-12 & Xem danh sách yêu cầu tham gia & Quản lý HTX & Xem các đơn xin gia nhập do nông dân gửi tới HTX. & Cao & Cao & Cao \\ \hline
-FR-MD02-13 & Xem chi tiết yêu cầu tham gia & Quản lý HTX & Kiểm tra nội dung và hồ sơ đính kèm của một đơn xin gia nhập. & Cao & Cao & Cao \\ \hline
-FR-MD02-14 & Phê duyệt yêu cầu tham gia & Quản lý HTX & Chấp thuận nông dân vào danh sách thành viên HTX. & Cao & Cao & Cao \\ \hline
-FR-MD02-15 & Từ chối yêu cầu tham gia & Quản lý HTX & Từ chối đơn xin gia nhập không đạt yêu cầu. & Cao & Cao & Cao \\ \hline
-FR-MD02-16 & Xem thông tin HTX & Quản lý HTX & Xem hồ sơ thông tin hiện tại của HTX. & Cao & Cao & Cao \\ \hline
-FR-MD02-17 & Cập nhật thông tin HTX & Quản lý HTX & Chỉnh sửa thông tin liên hệ và mô tả của HTX. & Cao & Cao & Cao \\ \hline
-FR-MD02-18 & Xem danh sách thành viên & Quản lý HTX & Xem toàn bộ thành viên đang tham gia HTX. & Cao & Cao & Cao \\ \hline
-FR-MD02-19 & Xem chi tiết thành viên & Quản lý HTX & Xem thông tin chi tiết của một thành viên cụ thể. & Trung bình & Cao & Cao \\ \hline
-FR-MD02-20 & Cập nhật trạng thái thành viên & Quản lý HTX & Điều chỉnh trạng thái thành viên theo tình hình thực tế. & Cao & Cao & Cao \\ \hline
-FR-MD02-21 & Xem danh sách hồ sơ đăng ký HTX & Quản lý vận hành & Xem các hồ sơ đăng ký tham gia nền tảng của các HTX. & Cao & Cao & Cao \\ \hline
-FR-MD02-22 & Xem chi tiết hồ sơ đăng ký HTX & Quản lý vận hành & Kiểm tra thông tin và tài liệu đính kèm trong hồ sơ đăng ký HTX. & Cao & Trung bình & Cao \\ \hline
-FR-MD02-23 & Phê duyệt hồ sơ đăng ký & Quản lý vận hành & Duyệt hồ sơ hợp lệ, kích hoạt HTX và mở quy trình ghi danh node. & Cao & Cao & Cao \\ \hline
-FR-MD02-24 & Từ chối hồ sơ đăng ký & Quản lý vận hành & Từ chối hồ sơ đăng ký HTX không đạt điều kiện. & Cao & Cao & Cao \\ \hline
-FR-MD02-25 & Xem danh sách HTX & Quản lý vận hành & Xem các HTX đang hoạt động hoặc tạm ngưng trên hệ thống. & Cao & Cao & Cao \\ \hline
-FR-MD02-26 & Xem chi tiết HTX & Quản lý vận hành & Xem thông tin cơ bản và trạng thái của một HTX. & Cao & Cao & Cao \\ \hline
-FR-MD02-27 & Xem chi tiết hoạt động HTX & Quản lý vận hành & Theo dõi dữ liệu vận hành của một HTX cụ thể. & Trung bình & Trung bình & Cao \\ \hline
-FR-MD02-28 & Kích hoạt / Tạm ngưng HTX & Quản lý vận hành & Bật hoặc tạm dừng quyền hoạt động của HTX trên nền tảng. & Cao & Cao & Cao \\ \hline
-FR-MD02-29 & Ghi danh node HTX & Quản lý HTX, Node Agent & Đăng ký node biên của HTX vào hệ thống sau khi HTX được duyệt. & Cao & Trung bình & Cao \\ \hline
-FR-MD02-30 & Xem trạng thái và sức khỏe node & Quản lý HTX, Quản trị hệ thống & Theo dõi tình trạng kết nối, tài nguyên và hoạt động của node. & Cao & Trung bình & Cao \\ \hline
-FR-MD02-31 & Xem nhật ký hoạt động node & Quản lý HTX, Quản trị hệ thống & Đọc logs vận hành chi tiết từ node. & Trung bình & Cao & Cao \\ \hline
+FR-MD02-02 & Lọc theo điều kiện & Nông dân & Lọc danh sách HTX theo khu vực, quy mô hoặc tiêu chí phù hợp. & Trung bình & Cao & Cao \\ \hline
+FR-MD02-03 & Xem chi tiết thông tin hợp tác xã & Nông dân & Xem thông tin giới thiệu, lĩnh vực hoạt động của HTX đã chọn. & Cao & Cao & Cao \\ \hline
+FR-MD02-04 & Gửi yêu cầu tham gia HTX & Nông dân & Gửi đơn xin gia nhập một HTX cụ thể. & Cao & Cao & Cao \\ \hline
+FR-MD02-05 & Đính kèm hồ sơ được yêu cầu & Nông dân & Tải lên tài liệu đính kèm theo quy định của HTX khi nộp đơn. & Trung bình & Trung bình & Cao \\ \hline
+FR-MD02-06 & Xem trạng thái yêu cầu & Nông dân & Theo dõi đơn xin gia nhập đang chờ duyệt, đã duyệt hoặc bị từ chối. & Cao & Cao & Cao \\ \hline
+FR-MD02-07 & Hủy yêu cầu tham gia HTX & Nông dân & Hủy đơn xin gia nhập khi HTX chưa xác nhận. & Trung bình & Cao & Cao \\ \hline
+FR-MD02-08 & Xem thông tin hợp tác xã đang tham gia & Nông dân & Xem thông tin các HTX mà nông dân đang là thành viên. & Trung bình & Cao & Cao \\ \hline
+FR-MD02-09 & Rời hợp tác xã đang tham gia & Nông dân & Gửi yêu cầu rút khỏi HTX hiện tại. & Trung bình & Cao & Cao \\ \hline
+FR-MD02-10 & Xem danh sách yêu cầu tham gia & Quản lý HTX & Xem các đơn xin gia nhập do nông dân gửi tới HTX. & Cao & Cao & Cao \\ \hline
+FR-MD02-11 & Xem chi tiết yêu cầu tham gia & Quản lý HTX & Kiểm tra nội dung và hồ sơ đính kèm của một đơn xin gia nhập. & Cao & Cao & Cao \\ \hline
+FR-MD02-12 & Phê duyệt yêu cầu tham gia & Quản lý HTX & Chấp thuận nông dân vào danh sách thành viên HTX. & Cao & Cao & Cao \\ \hline
+FR-MD02-13 & Từ chối yêu cầu tham gia & Quản lý HTX & Từ chối đơn xin gia nhập không đạt yêu cầu. & Cao & Cao & Cao \\ \hline
+FR-MD02-14 & Xem thông tin HTX & Quản lý HTX & Xem hồ sơ thông tin hiện tại của HTX. & Cao & Cao & Cao \\ \hline
+FR-MD02-15 & Cập nhật thông tin HTX & Quản lý HTX & Chỉnh sửa thông tin liên hệ và mô tả của HTX. & Cao & Cao & Cao \\ \hline
+FR-MD02-16 & Xem danh sách thành viên & Quản lý HTX & Xem toàn bộ thành viên đang tham gia HTX. & Cao & Cao & Cao \\ \hline
+FR-MD02-17 & Xem chi tiết thành viên & Quản lý HTX & Xem thông tin chi tiết của một thành viên cụ thể. & Trung bình & Cao & Cao \\ \hline
+FR-MD02-18 & Cập nhật trạng thái thành viên & Quản lý HTX & Điều chỉnh trạng thái thành viên theo tình hình thực tế. & Cao & Cao & Cao \\ \hline
+FR-MD02-19 & Đăng ký hợp tác xã & Quản lý HTX & Nộp hồ sơ đăng ký tham gia nền tảng cho HTX, có thể khai báo chuyên gia ban đầu. & Cao & Cao & Cao \\ \hline
+FR-MD02-20 & Xem danh sách hồ sơ đăng ký HTX & Quản lý vận hành & Xem các hồ sơ đăng ký tham gia nền tảng của các HTX. & Cao & Cao & Cao \\ \hline
+FR-MD02-21 & Xem chi tiết hồ sơ đăng ký HTX & Quản lý vận hành & Kiểm tra thông tin và tài liệu đính kèm trong hồ sơ đăng ký HTX. & Cao & Trung bình & Cao \\ \hline
+FR-MD02-22 & Phê duyệt hồ sơ đăng ký & Quản lý vận hành & Duyệt hồ sơ hợp lệ, kích hoạt HTX và mở quy trình ghi danh node. & Cao & Cao & Cao \\ \hline
+FR-MD02-23 & Từ chối hồ sơ đăng ký & Quản lý vận hành & Từ chối hồ sơ đăng ký HTX không đạt điều kiện. & Cao & Cao & Cao \\ \hline
+FR-MD02-24 & Xem danh sách HTX & Quản lý vận hành & Xem các HTX đang hoạt động hoặc tạm ngưng trên hệ thống. & Cao & Cao & Cao \\ \hline
+FR-MD02-25 & Xem chi tiết HTX & Quản lý vận hành & Xem thông tin cơ bản và trạng thái của một HTX. & Cao & Cao & Cao \\ \hline
+FR-MD02-26 & Xem chi tiết hoạt động HTX & Quản lý vận hành & Theo dõi dữ liệu vận hành của một HTX cụ thể. & Trung bình & Trung bình & Cao \\ \hline
+FR-MD02-27 & Kích hoạt / Tạm ngưng HTX & Quản lý vận hành & Bật hoặc tạm dừng quyền hoạt động của HTX trên nền tảng. & Cao & Cao & Cao \\ \hline
+FR-MD02-28 & Ghi danh node HTX & Quản lý HTX, Node Agent & Đăng ký node biên của HTX vào hệ thống sau khi HTX được duyệt. & Cao & Trung bình & Cao \\ \hline
+FR-MD02-29 & Xem trạng thái và sức khỏe node & Quản lý HTX, Quản trị hệ thống & Theo dõi tình trạng kết nối, tài nguyên và hoạt động của node. & Cao & Trung bình & Cao \\ \hline
+FR-MD02-30 & Xem nhật ký hoạt động node & Quản lý HTX, Quản trị hệ thống & Đọc logs vận hành chi tiết từ node. & Trung bình & Cao & Cao \\ \hline
+FR-MD02-31 & Duyệt bản cập nhật phần mềm node & Quản lý HTX, Quản trị hệ thống, Node Agent & Phê duyệt cài đặt phiên bản phần mềm mới cho node biên. & Trung bình & Trung bình & Cao \\ \hline
 FR-MD02-32 & Thu hồi / cấp lại chứng chỉ node & Quản trị hệ thống & Thu hồi chứng chỉ cũ hoặc cấp lại chứng chỉ xác thực cho node. & Cao & Trung bình & Cao \\ \hline
 FR-MD02-33 & Xem danh sách node toàn hệ thống & Quản lý vận hành, Quản trị hệ thống & Xem tổng hợp các node đang kết nối trên toàn nền tảng. & Cao & Cao & Cao \\ \hline
 FR-MD02-34 & Khai báo chuyên gia ban đầu khi đăng ký HTX & Quản lý HTX & Khai báo thông tin chuyên gia phụ trách ngay khi đăng ký HTX. & Trung bình & Cao & Cao \\ \hline
-FR-MD02-35 & Thêm chuyên gia cho HTX & Quản lý HTX & Gắn thêm chuyên gia nông nghiệp vào danh sách hỗ trợ HTX. & Trung bình & Cao & Cao \\ \hline
-FR-MD02-36 & Gỡ chuyên gia khỏi HTX & Quản lý HTX & Xóa chuyên gia khỏi danh sách phụ trách HTX. & Trung bình & Cao & Cao \\ \hline
-FR-MD02-37 & Yêu cầu dùng chuyên gia hệ thống CoffeeFed & Quản lý HTX & Đăng ký sử dụng chuyên gia chung từ nền tảng CoffeeFed. & Trung bình & Cao & Cao \\ \hline
-FR-MD02-40 & Xem danh sách chuyên gia của HTX & Quản lý HTX & Xem danh sách chuyên gia đang hỗ trợ HTX. & Trung bình & Cao & Cao \\ \hline
-FR-MD02-41 & Duyệt bản cập nhật phần mềm node & Quản lý HTX, Quản trị hệ thống, Node Agent & Phê duyệt cài đặt phiên bản phần mềm mới cho node biên. & Trung bình & Trung bình & Cao \\ \hline
+FR-MD02-35 & Xem danh sách chuyên gia của HTX & Quản lý HTX & Xem danh sách chuyên gia đang hỗ trợ HTX. & Trung bình & Cao & Cao \\ \hline
+FR-MD02-36 & Thêm chuyên gia cho HTX & Quản lý HTX & Gắn thêm chuyên gia nông nghiệp vào danh sách hỗ trợ HTX. & Trung bình & Cao & Cao \\ \hline
+FR-MD02-37 & Gỡ chuyên gia khỏi HTX & Quản lý HTX & Xóa chuyên gia khỏi danh sách phụ trách HTX. & Trung bình & Cao & Cao \\ \hline
+FR-MD02-38 & Yêu cầu dùng chuyên gia hệ thống CoffeeFed & Quản lý HTX & Đăng ký sử dụng chuyên gia chung từ nền tảng CoffeeFed. & Trung bình & Cao & Cao \\ \hline
 \end{xltabular}
 \endgroup
 
@@ -569,23 +592,22 @@ FR-MD02-41 & Duyệt bản cập nhật phần mềm node & Quản lý HTX, Qu�
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Tên chức năng} & \hd \textbf{Actor chính} & \hd \textbf{Mô tả} & \hd \textbf{Độ ưu tiên} & \hd \textbf{Độ khả thi} & \hd \textbf{Độ khả kiểm tra} \\ \hline
 \endhead
 FR-MD03-01 & Thêm khu trồng mới & Nông dân & Khai báo khu trồng mới gồm vị trí, diện tích, giống cây và thông tin kỹ thuật. & Cao & Cao & Cao \\ \hline
-FR-MD03-06 & Xem danh sách khu trồng & Nông dân, Quản lý HTX & Xem danh sách các khu trồng thuộc phạm vi quản lý. & Cao & Cao & Cao \\ \hline
-FR-MD03-07 & Tìm kiếm và lọc khu trồng & Nông dân, Quản lý HTX & Lọc danh sách khu trồng theo tên, trạng thái hoặc mùa vụ. & Trung bình & Cao & Cao \\ \hline
-FR-MD03-08 & Xem chi tiết khu trồng & Nông dân, Quản lý HTX & Xem thông tin vị trí, giống cây, mùa vụ và nhật ký của một khu trồng. & Cao & Cao & Cao \\ \hline
-FR-MD03-09 & Cập nhật thông tin khu trồng & Nông dân & Chỉnh sửa thông tin khu trồng khi có thay đổi thực tế. & Cao & Cao & Cao \\ \hline
+FR-MD03-02 & Vẽ ranh giới khu trồng trên bản đồ & Nông dân & Khoanh vùng tọa độ ranh giới khu trồng trực tiếp trên bản đồ. & Trung bình & Trung bình & Cao \\ \hline
+FR-MD03-03 & Xem danh sách khu trồng & Nông dân, Quản lý HTX & Xem danh sách các khu trồng thuộc phạm vi quản lý. & Cao & Cao & Cao \\ \hline
+FR-MD03-04 & Xem chi tiết khu trồng & Nông dân, Quản lý HTX & Xem thông tin vị trí, giống cây, mùa vụ và nhật ký của một khu trồng. & Cao & Cao & Cao \\ \hline
+FR-MD03-05 & Cập nhật thông tin khu trồng & Nông dân & Chỉnh sửa thông tin khu trồng khi có thay đổi thực tế. & Cao & Cao & Cao \\ \hline
+FR-MD03-06 & Quản lý mùa vụ canh tác & Nông dân & Tạo mới, theo dõi và cập nhật thông tin các mùa vụ. & Cao & Cao & Cao \\ \hline
+FR-MD03-07 & Thêm nhật ký canh tác & Nông dân & Luồng ghi nhật ký chung, cho phép chọn nhập tay hoặc nhập bằng giọng nói. & Cao & Cao & Cao \\ \hline
+FR-MD03-08 & Thêm nhật ký canh tác thủ công & Nông dân & Nhập tay nội dung công việc, thời gian và vật tư đã sử dụng. & Cao & Cao & Cao \\ \hline
+FR-MD03-09 & Thêm nhật ký canh tác bằng giọng nói & Nông dân & Ghi âm hoạt động chăm sóc để hệ thống chuyển thành bản ghi nhật ký. & Trung bình & Trung bình & Trung bình \\ \hline
 FR-MD03-10 & Xem nhật ký canh tác & Nông dân, Quản lý HTX & Xem lại toàn bộ lịch sử công việc chăm sóc đã ghi tại khu trồng. & Trung bình & Cao & Cao \\ \hline
-FR-MD03-11 & Thêm nhật ký canh tác bằng giọng nói & Nông dân & Ghi âm hoạt động chăm sóc để hệ thống chuyển thành bản ghi nhật ký. & Trung bình & Trung bình & Trung bình \\ \hline
+FR-MD03-11 & Sửa / xóa nhật ký canh tác & Nông dân & Chỉnh sửa hoặc xóa bản ghi nhật ký đã lưu trong khu trồng. & Trung bình & Cao & Cao \\ \hline
 FR-MD03-12 & Nhận gợi ý công việc cần thực hiện theo giai đoạn & Nông dân & Nhận đề xuất công việc phù hợp với từng giai đoạn sinh trưởng của cây. & Trung bình & Trung bình & Trung bình \\ \hline
-FR-MD03-13 & Thêm nhật ký canh tác thủ công & Nông dân & Nhập tay nội dung công việc, thời gian và vật tư đã sử dụng. & Cao & Cao & Cao \\ \hline
+FR-MD03-13 & Xem thời tiết môi trường & Nông dân & Xem thông tin thời tiết, lượng mưa và độ ẩm tại khu vực canh tác. & Trung bình & Trung bình & Cao \\ \hline
 FR-MD03-14 & Xem danh sách cảnh báo khu vực dịch bệnh & Nông dân & Xem các cảnh báo dịch bệnh đang có trong khu vực canh tác. & Cao & Trung bình & Cao \\ \hline
 FR-MD03-15 & Xem chi tiết cảnh báo khu vực dịch bệnh & Nông dân & Đọc thông tin chi tiết về phạm vi và khuyến cáo của cảnh báo dịch bệnh. & Trung bình & Trung bình & Cao \\ \hline
-FR-MD03-17 & Xem thời tiết môi trường & Nông dân & Xem thông tin thời tiết, lượng mưa và độ ẩm tại khu vực canh tác. & Trung bình & Trung bình & Cao \\ \hline
-FR-MD03-18 & Quản lý mùa vụ canh tác & Nông dân & Tạo mới, theo dõi và cập nhật thông tin các mùa vụ. & Cao & Cao & Cao \\ \hline
-FR-MD03-19 & Giám sát canh tác liên nông trại & Quản lý HTX & Theo dõi tình hình canh tác trên nhiều nông trại thuộc HTX. & Cao & Trung bình & Trung bình \\ \hline
-FR-MD03-20 & Theo dõi dữ liệu tổng quan của HTX & Quản lý HTX & Xem báo cáo và số liệu tổng hợp về sản xuất của HTX. & Trung bình & Cao & Cao \\ \hline
-FR-MD01-21 & Thêm nhật ký canh tác & Nông dân & Luồng ghi nhật ký chung, cho phép chọn nhập tay hoặc nhập bằng giọng nói. & Cao & Cao & Cao \\ \hline
-FR-MD03-22 & Vẽ ranh giới khu trồng trên bản đồ & Nông dân & Khoanh vùng tọa độ ranh giới khu trồng trực tiếp trên bản đồ. & Trung bình & Trung bình & Cao \\ \hline
-FR-MD03-23 & Sửa / xóa nhật ký canh tác & Nông dân & Chỉnh sửa hoặc xóa bản ghi nhật ký đã lưu trong khu trồng. & Trung bình & Cao & Cao \\ \hline
+FR-MD03-16 & Giám sát canh tác liên nông trại & Quản lý HTX & Theo dõi tình hình canh tác trên nhiều nông trại thuộc HTX. & Cao & Trung bình & Trung bình \\ \hline
+FR-MD03-17 & Theo dõi dữ liệu tổng quan của HTX & Quản lý HTX & Xem báo cáo và số liệu tổng hợp về sản xuất của HTX. & Trung bình & Cao & Cao \\ \hline
 \end{xltabular}
 \endgroup
 
@@ -604,26 +626,37 @@ FR-MD04-02 & Cung cấp ảnh cây & Nông dân, Node Agent & Chụp hoặc tả
 FR-MD04-03 & Xem hướng dẫn cung cấp ảnh & Nông dân & Xem hướng dẫn cách chụp ảnh lá cây rõ nét, đúng góc. & Trung bình & Cao & Cao \\ \hline
 FR-MD04-04 & Bổ sung / thay ảnh & Nông dân & Thêm hoặc đổi ảnh khác khi ảnh cũ chưa đạt yêu cầu. & Trung bình & Cao & Cao \\ \hline
 FR-MD04-05 & Xem kết quả sàng lọc AI & Nông dân & Xem dự đoán bệnh cây và mức độ tin cậy do AI trả về. & Cao & Trung bình & Trung bình \\ \hline
-FR-MD04-06 & Yêu cầu chuyên gia xem xét & Nông dân & Chuyển ca sang chuyên gia khi kết quả AI chưa đủ tin cậy hoặc cần kiểm tra kỹ hơn. & Cao & Trung bình & Cao \\ \hline
+FR-MD04-06 & Xem lịch sử kết quả kiểm tra & Nông dân, Quản lý HTX & Xem lại kết quả các lần kiểm tra sức khỏe cây trước đó. & Trung bình & Cao & Cao \\ \hline
+FR-MD04-07 & Yêu cầu chuyên gia xem xét & Nông dân & Chuyển ca sang chuyên gia khi kết quả AI chưa đủ tin cậy hoặc cần kiểm tra kỹ hơn. & Cao & Trung bình & Cao \\ \hline
 FR-MD04-08 & Theo dõi tiến độ yêu cầu chuyên gia & Nông dân & Theo dõi trạng thái xử lý ca từ lúc gửi đến khi có phản hồi. & Trung bình & Cao & Cao \\ \hline
-FR-MD04-09 & Xem lịch sử kết quả kiểm tra & Nông dân, Quản lý HTX & Xem lại kết quả các lần kiểm tra sức khỏe cây trước đó. & Trung bình & Cao & Cao \\ \hline
-FR-MD04-10 & Tư vấn và hỏi đáp chatbot AI & Nông dân & Trao đổi với chatbot AI để hỏi đáp nhanh về kỹ thuật canh tác và sâu bệnh. & Trung bình & Trung bình & Trung bình \\ \hline
-FR-MD04-11 & Xem danh sách các trường hợp & Chuyên gia nông nghiệp & Xem danh sách các ca đang chờ chuyên gia đánh giá. & Cao & Cao & Cao \\ \hline
-FR-MD04-12 & Tìm kiếm và lọc & Chuyên gia nông nghiệp & Lọc danh sách ca theo mức độ ưu tiên, trạng thái hoặc thời gian. & Trung bình & Cao & Cao \\ \hline
-FR-MD04-13 & Xử lý chi tiết trường hợp & Chuyên gia nông nghiệp & Mở hồ sơ chi tiết của một ca để kiểm tra và phản hồi. & Cao & Cao & Cao \\ \hline
-FR-MD04-14 & Xem thông tin bổ sung & Chuyên gia nông nghiệp & Xem ảnh và dữ liệu nông dân vừa gửi bổ sung. & Trung bình & Cao & Cao \\ \hline
-FR-MD04-15 & Xem lịch sử kiểm tra và lịch sử canh tác & Chuyên gia nông nghiệp & Đối chiếu các lần kiểm tra và nhật ký chăm sóc trước đó của cây. & Cao & Trung bình & Trung bình \\ \hline
-FR-MD04-16 & Yêu cầu bổ sung thông tin & Chuyên gia nông nghiệp & Gửi yêu cầu để nông dân cung cấp thêm ảnh hoặc mô tả triệu chứng. & Cao & Cao & Cao \\ \hline
-FR-MD04-17 & Tạo khuyến nghị chuyên môn & Chuyên gia nông nghiệp & Viết nhận định và hướng dẫn xử lý gửi cho nông dân. & Cao & Trung bình & Trung bình \\ \hline
-FR-MD04-18 & Xác nhận hoặc điều chỉnh nhận định & Chuyên gia nông nghiệp & Chấp nhận kết luận của AI hoặc sửa lại nhận định bệnh trước khi khuyến nghị. & Cao & Trung bình & Cao \\ \hline
-FR-MD04-19 & Xem yêu cầu bổ sung thông tin & Nông dân & Xem nội dung chuyên gia cần cung cấp thêm cho ca đang xét. & Trung bình & Cao & Cao \\ \hline
-FR-MD04-20 & Bổ sung thông tin & Nông dân & Gửi thêm dữ liệu hoặc hình ảnh theo yêu cầu của chuyên gia. & Cao & Cao & Cao \\ \hline
-FR-MD04-21 & Xem phản hồi xử lý chuyên gia & Nông dân & Đọc kết luận và khuyến nghị do chuyên gia phản hồi. & Cao & Cao & Cao \\ \hline
+FR-MD04-09 & Xem yêu cầu bổ sung thông tin & Nông dân & Xem nội dung chuyên gia cần cung cấp thêm cho ca đang xét. & Trung bình & Cao & Cao \\ \hline
+FR-MD04-10 & Bổ sung thông tin & Nông dân & Gửi thêm dữ liệu hoặc hình ảnh theo yêu cầu của chuyên gia. & Cao & Cao & Cao \\ \hline
+FR-MD04-11 & Xem phản hồi xử lý chuyên gia & Nông dân & Đọc kết luận và khuyến nghị do chuyên gia phản hồi. & Cao & Cao & Cao \\ \hline
+FR-MD04-12 & Đồng ý chia sẻ dữ liệu cho chuyên gia hệ thống & Nông dân & Xác nhận cho phép chia sẻ dữ liệu ca bệnh ra ngoài HTX cho chuyên gia hệ thống. & Cao & Trung bình & Cao \\ \hline
+FR-MD04-13 & Xem nhật ký dữ liệu đã chia sẻ ra ngoài HTX & Nông dân & Tra cứu lịch sử các lần dữ liệu của mình được chia sẻ ra ngoài HTX. & Trung bình & Cao & Cao \\ \hline
+FR-MD04-14 & Xem danh sách các trường hợp & Chuyên gia nông nghiệp & Xem danh sách các ca đang chờ chuyên gia đánh giá. & Cao & Cao & Cao \\ \hline
+FR-MD04-15 & Tìm kiếm và lọc & Chuyên gia nông nghiệp & Lọc danh sách ca theo mức độ ưu tiên, trạng thái hoặc thời gian. & Trung bình & Cao & Cao \\ \hline
+FR-MD04-16 & Xử lý chi tiết trường hợp & Chuyên gia nông nghiệp & Mở hồ sơ chi tiết của một ca để kiểm tra và phản hồi. & Cao & Cao & Cao \\ \hline
+FR-MD04-17 & Xem thông tin bổ sung & Chuyên gia nông nghiệp & Xem ảnh và dữ liệu nông dân vừa gửi bổ sung. & Trung bình & Cao & Cao \\ \hline
+FR-MD04-18 & Xem lịch sử kiểm tra và lịch sử canh tác & Chuyên gia nông nghiệp & Đối chiếu các lần kiểm tra và nhật ký chăm sóc trước đó của cây. & Cao & Trung bình & Trung bình \\ \hline
+FR-MD04-19 & Yêu cầu bổ sung thông tin & Chuyên gia nông nghiệp & Gửi yêu cầu để nông dân cung cấp thêm ảnh hoặc mô tả triệu chứng. & Cao & Cao & Cao \\ \hline
+FR-MD04-20 & Tạo khuyến nghị chuyên môn & Chuyên gia nông nghiệp & Viết nhận định và hướng dẫn xử lý gửi cho nông dân. & Cao & Trung bình & Trung bình \\ \hline
+FR-MD04-21 & Xác nhận hoặc điều chỉnh nhận định & Chuyên gia nông nghiệp & Chấp nhận kết luận của AI hoặc sửa lại nhận định bệnh trước khi khuyến nghị. & Cao & Trung bình & Cao \\ \hline
 FR-MD04-22 & Xem lịch sử trường hợp đã xử lý & Chuyên gia nông nghiệp & Tra cứu lại các ca chuyên gia đã hoàn thành trước đây. & Trung bình & Cao & Cao \\ \hline
-FR-MD04-23 & Tham vấn ý kiến chuyên gia khác trong cùng cấp & Chuyên gia nông nghiệp & Chuyển hoặc chia sẻ ca phức tạp để hỏi ý kiến chuyên gia đồng cấp. & Thấp & Thấp & Thấp \\ \hline
-FR-MD04-24 & Tái gán nhãn dữ liệu cho trường hợp & Chuyên gia nông nghiệp & Gán lại nhãn bệnh chuẩn cho dữ liệu ảnh của ca để phục vụ huấn luyện lại. & Trung bình & Trung bình & Trung bình \\ \hline
-FR-MD04-25 & Chat với chuyên gia & Nông dân, Chuyên gia nông nghiệp & Nhắn tin trao đổi trực tiếp giữa nông dân và chuyên gia về ca đang xử lý. & Trung bình & Cao & Cao \\ \hline
-FR-MD04-33 & Xem và trả lời yêu cầu tham vấn & Chuyên gia nông nghiệp & Tiếp nhận và phản hồi ý kiến chuyên môn cho các yêu cầu tham vấn từ đồng nghiệp. & Thấp & Thấp & Thấp \\ \hline
+FR-MD04-23 & Tái gán nhãn dữ liệu cho trường hợp & Chuyên gia nông nghiệp & Gán lại nhãn bệnh chuẩn cho dữ liệu ảnh của ca để phục vụ huấn luyện lại. & Trung bình & Trung bình & Trung bình \\ \hline
+FR-MD04-24 & Nhận ca từ hàng chờ hệ thống & Chuyên gia hệ thống & Nhận ca cần xử lý từ hàng chờ chung của nền tảng. & Cao & Trung bình & Cao \\ \hline
+FR-MD04-25 & Tham vấn ý kiến chuyên gia khác & Chuyên gia nông nghiệp & Chuyển hoặc chia sẻ ca phức tạp để hỏi ý kiến chuyên gia đồng cấp. & Thấp & Thấp & Thấp \\ \hline
+FR-MD04-26 & Tham vấn trong phạm vi cấp của mình & Chuyên gia nông nghiệp & Gửi yêu cầu tham vấn tới các chuyên gia cùng cấp. & Trung bình & Cao & Cao \\ \hline
+FR-MD04-27 & Tham vấn chuyên gia cụ thể & Chuyên gia nông nghiệp & Gửi yêu cầu tham vấn tới một chuyên gia được chỉ định. & Trung bình & Cao & Cao \\ \hline
+FR-MD04-28 & Chọn chuyên gia & Chuyên gia nông nghiệp & Chọn chuyên gia sẽ nhận yêu cầu tham vấn. & Trung bình & Cao & Cao \\ \hline
+FR-MD04-29 & Tham vấn chuyên gia khác cấp & Chuyên gia nông nghiệp & Gửi yêu cầu tham vấn tới chuyên gia ở cấp khác, cần được duyệt. & Trung bình & Trung bình & Cao \\ \hline
+FR-MD04-30 & Duyệt yêu cầu tham vấn khác cấp & Quản lý HTX & Phê duyệt yêu cầu tham vấn vượt cấp, có ký xác nhận bằng khóa thiết bị. & Cao & Trung bình & Cao \\ \hline
+FR-MD04-31 & Xem và trả lời yêu cầu tham vấn & Chuyên gia nông nghiệp & Tiếp nhận và phản hồi ý kiến chuyên môn cho các yêu cầu tham vấn từ đồng nghiệp. & Thấp & Thấp & Thấp \\ \hline
+FR-MD04-32 & Chuyển ca lên cấp hệ thống & Quản lý HTX & Đẩy ca vượt năng lực chuyên gia HTX lên hàng chờ cấp hệ thống. & Cao & Cao & Cao \\ \hline
+FR-MD04-33 & Trao đổi trực tiếp nông dân - chuyên gia về ca (chat) & Nông dân, Chuyên gia nông nghiệp & Nhắn tin trao đổi trực tiếp giữa nông dân và chuyên gia về ca đang xử lý. & Trung bình & Cao & Cao \\ \hline
+FR-MD04-34 & Nghe đọc nội dung bằng giọng nói (Text-to-Speech) & Nông dân & Đọc to khuyến nghị và nội dung tư vấn cho người dùng ít đọc chữ. & Thấp & Trung bình & Trung bình \\ \hline
+FR-MD04-35 & Tư vấn và hỏi đáp chatbot AI & Nông dân & Trao đổi với chatbot AI để hỏi đáp nhanh về kỹ thuật canh tác và sâu bệnh. & Trung bình & Trung bình & Trung bình \\ \hline
+FR-MD04-36 & Xem kết quả sàng lọc của thành viên & Quản lý HTX & Theo dõi kết quả sàng lọc sức khỏe cây của các thành viên trong HTX. & Trung bình & Cao & Cao \\ \hline
 \end{xltabular}
 \endgroup
 
@@ -638,19 +671,30 @@ FR-MD04-33 & Xem và trả lời yêu cầu tham vấn & Chuyên gia nông nghi�
 \rowcolor{headbg} \hd \textbf{Mã chức năng} & \hd \textbf{Tên chức năng} & \hd \textbf{Actor chính} & \hd \textbf{Mô tả} & \hd \textbf{Độ ưu tiên} & \hd \textbf{Độ khả thi} & \hd \textbf{Độ khả kiểm tra} \\ \hline
 \endhead
 FR-MD05-1 & Truy cập thư viện tri thức & Nông dân, Quản lý HTX, Chuyên gia nông nghiệp & Mở kho tài liệu kỹ thuật về cây trồng, sâu bệnh và quy trình chăm sóc. & Trung bình & Cao & Cao \\ \hline
+FR-MD05-01 & Truy cập thư viện tri thức & Nông dân, Quản lý HTX, Chuyên gia nông nghiệp & Mở thư viện tri thức chung của hệ thống; là điểm vào cho tìm kiếm và biên tập nội dung. & Cao & Cao & Cao \\ \hline
 FR-MD05-02 & Tìm kiếm trên thư viện tri thức & Nông dân, Quản lý HTX, Chuyên gia nông nghiệp & Tìm bài viết trong thư viện theo từ khóa hoặc chủ đề. & Trung bình & Cao & Cao \\ \hline
-FR-MD05-03 & Cập nhật nội dung chuyên môn & Chuyên gia nông nghiệp & Chỉnh sửa các bài viết chuyên môn đã đăng trong kho tri thức. & Trung bình & Cao & Cao \\ \hline
-FR-MD05-04 & Thêm nội dung chuyên môn & Chuyên gia nông nghiệp & Đăng tải bài viết, tài liệu kỹ thuật mới vào thư viện. & Trung bình & Cao & Cao \\ \hline
+FR-MD05-03 & Thêm nội dung chuyên môn & Chuyên gia nông nghiệp & Đăng tải bài viết, tài liệu kỹ thuật mới vào thư viện. & Trung bình & Cao & Cao \\ \hline
+FR-MD05-04 & Cập nhật nội dung chuyên môn & Chuyên gia nông nghiệp & Chỉnh sửa các bài viết chuyên môn đã đăng trong kho tri thức. & Trung bình & Cao & Cao \\ \hline
 FR-MD05-05 & Xóa nội dung chuyên môn & Chuyên gia nông nghiệp & Gỡ bỏ các bài viết cũ, sai lệch hoặc không còn dùng. & Thấp & Cao & Cao \\ \hline
-FR-MD05-06 & Kiểm thử mô hình toàn cục & Kỹ sư AI, Chuyên gia nông nghiệp & Chạy kiểm thử và đánh giá độ chính xác của Global Model trước khi triển khai. & Cao & Trung bình & Cao \\ \hline
-FR-MD05-07 & Khởi tạo vòng lặp huấn luyện liên kết & Kỹ sư AI & Khởi tạo vòng huấn luyện Federated Learning, phân phối mô hình cơ sở xuống các node được chọn. & Cao & Thấp & Trung bình \\ \hline
-FR-MD05-08 & Khởi tạo huấn luyện mô phỏng & Kỹ sư AI & Chạy thử nghiệm một vòng Federated Learning trên môi trường mô phỏng trước khi chạy thật. & Trung bình & Thấp & Trung bình \\ \hline
+FR-MD05-06 & Quản lý danh mục nhãn bệnh & Kỹ sư AI & Thêm, sửa, gỡ nhãn bệnh trong danh mục dùng chung của hệ thống. & Cao & Cao & Cao \\ \hline
+FR-MD05-07 & Mở rộng kiến trúc đầu ra cho bệnh mới & Kỹ sư AI & Điều chỉnh lớp đầu ra của mô hình để hỗ trợ phân loại thêm bệnh mới. & Thấp & Thấp & Trung bình \\ \hline
+FR-MD05-08 & Khởi tạo vòng lặp huấn luyện liên kết & Kỹ sư AI & Khởi tạo vòng huấn luyện Federated Learning, phân phối mô hình cơ sở xuống các node được chọn. & Cao & Thấp & Trung bình \\ \hline
 FR-MD05-09 & Chọn phiên bản mô hình cơ sở & Kỹ sư AI & Chọn phiên bản Global Model làm mô hình khởi đầu cho vòng huấn luyện. & Trung bình & Cao & Cao \\ \hline
 FR-MD05-10 & Đánh giá - Tuyển chọn node & Kỹ sư AI & Đánh giá dữ liệu, năng lực tính toán và chọn các node tham gia vòng huấn luyện. & Cao & Trung bình & Trung bình \\ \hline
 FR-MD05-11 & Thiết lập chiến lược gộp và siêu tham số & Kỹ sư AI & Cấu hình thuật toán tổng hợp (Aggregation Strategy) và siêu tham số cho vòng huấn luyện. & Cao & Thấp & Trung bình \\ \hline
-FR-MD05-12 & Gửi kết quả huấn luyện mô hình & Quản lý HTX & Gửi bản cập nhật mô hình cục bộ (Local Model Update) từ node HTX lên hệ thống trung tâm. & Cao & Trung bình & Cao \\ \hline
-FR-MD05-13 & Áp dụng mô hình mới vào HTX & Quản lý HTX & Nhận và triển khai Global Model mới tại HTX sau khi quá trình tổng hợp hoàn tất. & Cao & Trung bình & Cao \\ \hline
-FR-MD05-14 & Mở rộng kiến trúc đầu ra cho bệnh mới & Kỹ sư AI & Điều chỉnh lớp đầu ra của mô hình để hỗ trợ phân loại thêm bệnh mới. & Thấp & Thấp & Trung bình \\ \hline
+FR-MD05-12 & Khởi tạo huấn luyện mô phỏng & Kỹ sư AI & Chạy thử nghiệm một vòng Federated Learning trên môi trường mô phỏng trước khi chạy thật. & Trung bình & Thấp & Trung bình \\ \hline
+FR-MD05-13 & Theo dõi tình trạng node trong vòng huấn luyện & Kỹ sư AI & Giám sát trạng thái tham gia và tiến độ của từng node trong vòng huấn luyện. & Cao & Trung bình & Cao \\ \hline
+FR-MD05-14 & Xem chỉ số đánh giá liên kết theo vòng & Kỹ sư AI & Xem các chỉ số đánh giá mô hình tổng hợp sau mỗi vòng liên kết. & Cao & Trung bình & Cao \\ \hline
+FR-MD05-15 & Hủy vòng huấn luyện & Kỹ sư AI & Dừng vòng huấn luyện đang chạy khi phát hiện sự cố. & Trung bình & Cao & Cao \\ \hline
+FR-MD05-16 & Thiết lập tham gia huấn luyện liên kết của HTX & Quản lý HTX & Bật hoặc tắt việc node của HTX tham gia các vòng huấn luyện liên kết. & Cao & Cao & Cao \\ \hline
+FR-MD05-17 & Quản lý tập kiểm thử hệ thống & Kỹ sư AI & Tạo và cập nhật tập dữ liệu dùng để kiểm thử mô hình toàn cục. & Cao & Trung bình & Cao \\ \hline
+FR-MD05-18 & Kiểm thử mô hình toàn cục & Kỹ sư AI, Chuyên gia nông nghiệp & Chạy kiểm thử và đánh giá độ chính xác của Global Model trước khi triển khai. & Cao & Trung bình & Cao \\ \hline
+FR-MD05-19 & Phát hành phiên bản mô hình & Kỹ sư AI & Đưa một phiên bản mô hình đã kiểm thử vào trạng thái phát hành. & Cao & Trung bình & Cao \\ \hline
+FR-MD05-20 & Đặt deployment mặc định toàn hệ thống & Kỹ sư AI, Node Agent & Chọn phiên bản mô hình áp dụng mặc định cho toàn bộ node. & Cao & Trung bình & Cao \\ \hline
+FR-MD05-21 & Áp dụng mô hình mới vào HTX & Quản lý HTX & Nhận và triển khai Global Model mới tại HTX sau khi quá trình tổng hợp hoàn tất. & Cao & Trung bình & Cao \\ \hline
+FR-MD05-22 & Quay lui mô hình đã áp dụng cho HTX & Quản lý HTX & Trả HTX về phiên bản mô hình trước khi cập nhật. & Trung bình & Cao & Cao \\ \hline
+FR-MD05-23 & Yêu cầu xem ảnh phục vụ kiểm tra nhãn & Kỹ sư AI & Gửi yêu cầu truy cập ảnh gốc để kiểm tra chất lượng nhãn. & Trung bình & Trung bình & Cao \\ \hline
+FR-MD05-24 & Duyệt yêu cầu xem ảnh phục vụ kiểm tra nhãn & Quản lý HTX & Phê duyệt hoặc từ chối yêu cầu xem ảnh của kỹ sư AI. & Trung bình & Cao & Cao \\ \hline
 \end{xltabular}
 \endgroup
 
